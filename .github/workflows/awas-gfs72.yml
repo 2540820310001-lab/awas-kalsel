@@ -1,0 +1,63 @@
+name: AWAS Kalsel - Alert Hujan 72 Jam
+
+on:
+  schedule:
+    # UTC. GFS dijalankan 00/06/12/18 UTC dan masuk GEE ± 4–6 jam kemudian.
+    # 05:23, 11:23, 17:23, 23:23 UTC = 13:23, 19:23, 01:23, 07:23 WITA
+    - cron: "23 5,11,17,23 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Proses ulang walau run GFS sama (1 = ya)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: awas-gfs72
+  cancel-in-progress: false
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependensi
+        run: pip install -r requirements.txt
+
+      - name: Jalankan AWAS GFS72
+        env:
+          GEE_SERVICE_ACCOUNT_KEY: ${{ secrets.GEE_SERVICE_ACCOUNT_KEY }}
+          GEE_PROJECT: awas-kalsel
+          BOUNDARY_ASSET: ${{ vars.BOUNDARY_ASSET }}
+          NAME_FIELD: ${{ vars.NAME_FIELD }}
+          ACCUM_MODE: auto
+          ALERT_MIN_STATUS: "2"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: python scripts/awas_gfs72.py
+
+      - name: Simpan hasil ke repo
+        run: |
+          git config user.name "awas-kalsel-bot"
+          git config user.email "awas-kalsel-bot@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Tidak ada data baru"
+          else
+            git commit -m "AWAS GFS72 $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase
+            git push
+          fi
