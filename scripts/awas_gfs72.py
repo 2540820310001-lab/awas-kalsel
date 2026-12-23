@@ -1,0 +1,360 @@
+#!/usr/bin/env python3
+"""
+AWAS Kalsel — Alert hujan 72 jam (NOAA GFS 0.25° via Google Earth Engine)
+
+Dijalankan otomatis oleh GitHub Actions setiap 6 jam:
+  1. Ambil run GFS terbaru yang sudah lengkap sampai jam ke-72
+  2. Hitung hujan H+1, H+2, H+3, akumulasi 72 jam, dan hujan anteseden 3 hari (GSMaP)
+  3. Tentukan status AMAN / WASPADA / SIAGA / AWAS per kabupaten/kota Kalsel
+  4. Tulis data/latest.json, data/latest.csv, dan arsip data/history/
+  5. Kirim notifikasi Telegram bila ada wilayah yang naik status atau kembali aman
+
+Variabel lingkungan:
+  GEE_SERVICE_ACCOUNT_KEY  isi JSON key service account (GitHub Secret)
+  GEE_PROJECT              ID Google Cloud project (default: awas-kalsel)
+  BOUNDARY_ASSET           opsional, asset batas BIG 13 kab/kota
+  NAME_FIELD               kolom nama wilayah di asset (default: NAMOBJ)
+  ACCUM_MODE               auto | cumulative | bucket6h (default: auto)
+  TELEGRAM_BOT_TOKEN       opsional
+  TELEGRAM_CHAT_ID         opsional
+  ALERT_MIN_STATUS         status minimum yang dikirim: 1 Waspada, 2 Siaga, 3 Awas (default 2)
+  FORCE                    1 = proses ulang walau run GFS sama dengan sebelumnya
+"""
+
+import csv
+import json
+import os
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import ee
+import requests
+
+# ---------------------------------------------------------------------------
+# KONFIGURASI
+# ---------------------------------------------------------------------------
+CFG = {
+    "LOOKBACK_DAYS": 2,
+    "SCALE_GFS": 27830,
+    "SCALE_STATS": 5000,
+    # Ambang hujan harian (mm/hari) — kategori intensitas BMKG
+    "T_SEDANG": 20,
+    "T_WASPADA": 50,
+    "T_SIAGA": 100,
+    "T_AWAS": 150,
+    # Ambang akumulasi 72 jam (mm) — NILAI AWAL, perlu kalibrasi
+    "T72_WASPADA": 100,
+    "T72_SIAGA": 150,
+    "T72_AWAS": 200,
+    # Hujan anteseden 3 hari yang menaikkan status 1 tingkat
+    "T_ANTECEDENT": 100,
+}
+
+STATUS_LABEL = ["AMAN", "WASPADA", "SIAGA", "AWAS"]
+STATUS_ICON = ["🟢", "🟡", "🟠", "🔴"]
+WITA = timezone(timedelta(hours=8))
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+LATEST_JSON = DATA / "latest.json"
+LATEST_CSV = DATA / "latest.csv"
+
+PRECIP = "total_precipitation_surface"
+
+
+def log(msg):
+    print(f"[AWAS] {msg}", flush=True)
+
+
+# ---------------------------------------------------------------------------
+# EARTH ENGINE
+# ---------------------------------------------------------------------------
+def init_ee():
+    project = os.environ.get("GEE_PROJECT", "awas-kalsel")
+    key = os.environ.get("GEE_SERVICE_ACCOUNT_KEY", "").strip()
+    if key:
+        info = json.loads(key)
+        creds = ee.ServiceAccountCredentials(info["client_email"], key_data=key)
+        ee.Initialize(creds, project=project)
+        log(f"EE login sebagai {info['client_email']} (project {project})")
+    else:
+        # Untuk uji lokal setelah `earthengine authenticate`
+        ee.Initialize(project=project)
+        log(f"EE login kredensial lokal (project {project})")
+
+
+def load_regions():
+    asset = os.environ.get("BOUNDARY_ASSET", "").strip()
+    if asset:
+        field = os.environ.get("NAME_FIELD", "NAMOBJ")
+        fc = ee.FeatureCollection(asset)
+        log(f"Batas wilayah: asset {asset} (kolom {field})")
+    else:
+        field = "ADM2_NAME"
+        fc = ee.FeatureCollection("FAO/GAUL/2015/level2").filter(
+            ee.Filter.eq("ADM1_NAME", "Kalimantan Selatan"))
+        log("Batas wilayah: FAO GAUL 2015 level 2 (cadangan)")
+    return fc.map(lambda f: ee.Feature(f.geometry(), {"wilayah": f.get(field)}))
+
+
+def latest_complete_run():
+    now = ee.Date(int(time.time() * 1000))
+    gfs = ee.ImageCollection("NOAA/GFS0P25").filterDate(
+        now.advance(-CFG["LOOKBACK_DAYS"], "day"), now.advance(1, "day"))
+    creation = gfs.filter(ee.Filter.eq("forecast_hours", 72)).aggregate_max("creation_time").getInfo()
+    if creation is None:
+        raise RuntimeError("Tidak ada run GFS dengan jam ke-72 dalam rentang pencarian.")
+    run = (gfs.filter(ee.Filter.eq("creation_time", creation))
+              .filter(ee.Filter.lte("forecast_hours", 72))
+              .select(PRECIP))
+    hours = sorted(run.aggregate_array("forecast_hours").getInfo())
+    return int(creation), run, hours
+
+
+def p_at(run, h):
+    return ee.Image(run.filter(ee.Filter.eq("forecast_hours", h)).first())
+
+
+def detect_accum_mode(run, hours):
+    """Cumulative: nilai tidak pernah turun. Bucket 6 jam: turun tajam dari jam 6 ke jam 7."""
+    forced = os.environ.get("ACCUM_MODE", "auto").strip().lower()
+    if forced in ("cumulative", "bucket6h"):
+        return forced
+    if 6 not in hours or 7 not in hours:
+        log("Peringatan: jam 6/7 tidak tersedia, deteksi gagal → pakai 'cumulative'")
+        return "cumulative"
+    box = ee.Geometry.Rectangle([95, -11, 141, 6], None, False)  # Maritime Continent
+    diff = p_at(run, 7).subtract(p_at(run, 6))
+    mn = diff.reduceRegion(ee.Reducer.min(), box, CFG["SCALE_GFS"],
+                           bestEffort=True, maxPixels=1e9).get(PRECIP).getInfo()
+    mode = "bucket6h" if (mn is not None and mn < -0.5) else "cumulative"
+    log(f"Deteksi akumulasi: min(jam7 − jam6) = {mn} → {mode}")
+    return mode
+
+
+def accum(run, mode, a, b):
+    if mode == "cumulative":
+        img = p_at(run, b) if a == 0 else p_at(run, b).subtract(p_at(run, a))
+    else:
+        hours = list(range(a + 6, b + 1, 6))
+        img = run.filter(ee.Filter.inList("forecast_hours", hours)).sum()
+    return img.max(0).rename("mm")
+
+
+def antecedent_3day():
+    now = ee.Date(int(time.time() * 1000))
+    for cid in ("JAXA/GPM_L3/GSMaP/v8/operational", "JAXA/GPM_L3/GSMaP/v7/operational"):
+        try:
+            col = ee.ImageCollection(cid).filterDate(now.advance(-3, "day"), now)
+            n = col.size().getInfo()
+            if n > 0:
+                log(f"Anteseden: {cid} ({n} citra per jam)")
+                return col.select("hourlyPrecipRate").sum().rename("mm"), cid
+        except ee.EEException as e:
+            log(f"Lewati {cid}: {e}")
+    log("Peringatan: GSMaP tidak tersedia, anteseden = 0")
+    return ee.Image.constant(0).rename("mm"), None
+
+
+# ---------------------------------------------------------------------------
+# PROSES UTAMA
+# ---------------------------------------------------------------------------
+def compute():
+    regions = load_regions()
+    creation_ms, run_raw, hours = latest_complete_run()
+    run_utc = datetime.fromtimestamp(creation_ms / 1000, tz=timezone.utc)
+    log(f"Run GFS: {run_utc:%Y-%m-%d %H:%M} UTC, {len(hours)} langkah waktu")
+
+    for h in (24, 48, 72):
+        if h not in hours:
+            raise RuntimeError(f"Run GFS belum lengkap: jam {h} tidak ada")
+
+    mode = detect_accum_mode(run_raw, hours)
+    run = run_raw.map(lambda i: i.resample("bilinear"))
+
+    h1, h2, h3 = accum(run, mode, 0, 24), accum(run, mode, 24, 48), accum(run, mode, 48, 72)
+    t72 = accum(run, mode, 0, 72)
+    max_daily = h1.max(h2).max(h3)
+    ante, ante_src = antecedent_3day()
+    ante = ante.resample("bilinear") if ante_src else ante
+
+    s_daily = (max_daily.gte(CFG["T_WASPADA"]).add(max_daily.gte(CFG["T_SIAGA"]))
+               .add(max_daily.gte(CFG["T_AWAS"])))
+    s_72 = (t72.gte(CFG["T72_WASPADA"]).add(t72.gte(CFG["T72_SIAGA"]))
+            .add(t72.gte(CFG["T72_AWAS"])))
+    bump = ante.gte(CFG["T_ANTECEDENT"]).And(max_daily.gte(CFG["T_SEDANG"]))
+    status = s_daily.max(s_72).add(bump).min(3)
+
+    stack = (h1.rename("h1").addBands(h2.rename("h2")).addBands(h3.rename("h3"))
+             .addBands(t72.rename("t72")).addBands(ante.rename("ante"))
+             .addBands(status.toFloat().rename("status")))
+
+    stats = stack.reduceRegions(
+        collection=regions,
+        reducer=ee.Reducer.mean().combine(ee.Reducer.max(), "", True),
+        scale=CFG["SCALE_STATS"],
+    ).getInfo()
+
+    rows = []
+    for f in stats["features"]:
+        p = f["properties"]
+
+        def g(k):
+            v = p.get(k)
+            return round(float(v), 1) if v is not None else None
+
+        st = int(round(p.get("status_max") or 0))
+        daily = {"H+1": g("h1_max"), "H+2": g("h2_max"), "H+3": g("h3_max")}
+        peak_day = max(daily, key=lambda k: daily[k] or -1)
+        rows.append({
+            "wilayah": p.get("wilayah"),
+            "status": st,
+            "status_label": STATUS_LABEL[st],
+            "h1_mean": g("h1_mean"), "h1_max": g("h1_max"),
+            "h2_mean": g("h2_mean"), "h2_max": g("h2_max"),
+            "h3_mean": g("h3_mean"), "h3_max": g("h3_max"),
+            "t72_mean": g("t72_mean"), "t72_max": g("t72_max"),
+            "ante_mean": g("ante_mean"),
+            "puncak_hari": peak_day,
+            "puncak_mm": daily[peak_day],
+        })
+
+    rows.sort(key=lambda r: (-r["status"], -(r["t72_max"] or 0)))
+
+    run_wita = run_utc.astimezone(WITA)
+    meta = {
+        "sistem": "AWAS Kalsel — alert hujan 72 jam",
+        "run_gfs_utc": run_utc.strftime("%Y-%m-%d %H:%M"),
+        "run_gfs_wita": run_wita.strftime("%Y-%m-%d %H:%M"),
+        "berlaku_sampai_wita": (run_wita + timedelta(hours=72)).strftime("%Y-%m-%d %H:%M"),
+        "dibuat_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"),
+        "accum_mode": mode,
+        "sumber": ["NOAA GFS 0.25° (NOAA/GFS0P25)", ante_src or "anteseden tidak tersedia"],
+        "ambang": CFG,
+        "catatan": "Ambang awal, belum dikalibrasi dengan kejadian banjir historis.",
+    }
+    return meta, rows, run_utc
+
+
+# ---------------------------------------------------------------------------
+# OUTPUT
+# ---------------------------------------------------------------------------
+CSV_FIELDS = ["wilayah", "status", "status_label", "puncak_hari", "puncak_mm",
+              "h1_mean", "h1_max", "h2_mean", "h2_max", "h3_mean", "h3_max",
+              "t72_mean", "t72_max", "ante_mean"]
+
+
+def write_csv(path, meta, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=["run_gfs_wita", "berlaku_sampai_wita"] + CSV_FIELDS)
+        w.writeheader()
+        for r in rows:
+            w.writerow({"run_gfs_wita": meta["run_gfs_wita"],
+                        "berlaku_sampai_wita": meta["berlaku_sampai_wita"],
+                        **{k: r[k] for k in CSV_FIELDS}})
+
+
+def write_outputs(meta, rows, run_utc):
+    DATA.mkdir(parents=True, exist_ok=True)
+    with open(LATEST_JSON, "w", encoding="utf-8") as fh:
+        json.dump({"meta": meta, "wilayah": rows}, fh, ensure_ascii=False, indent=2)
+    write_csv(LATEST_CSV, meta, rows)
+    hist = DATA / "history" / f"{run_utc:%Y}" / f"awas_gfs72_{run_utc:%Y%m%d%H}.csv"
+    write_csv(hist, meta, rows)
+    log(f"Tersimpan: {LATEST_JSON.name}, {LATEST_CSV.name}, {hist.relative_to(ROOT)}")
+
+
+def load_previous():
+    if LATEST_JSON.exists():
+        try:
+            return json.loads(LATEST_JSON.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            return None
+    return None
+
+
+# ---------------------------------------------------------------------------
+# TELEGRAM
+# ---------------------------------------------------------------------------
+def build_message(meta, rows, prev_status, min_status):
+    naik = [r for r in rows if r["status"] >= min_status
+            and r["status"] > prev_status.get(r["wilayah"], 0)]
+    turun = [r for r in rows if r["status"] < min_status
+             and prev_status.get(r["wilayah"], 0) >= min_status]
+    if not naik and not turun:
+        return None
+
+    aktif = [r for r in rows if r["status"] >= 1]
+    lines = [
+        "<b>⚠️ AWAS Kalsel — Prakiraan Hujan 72 Jam</b>",
+        f"Run GFS: {meta['run_gfs_wita']} WITA",
+        f"Berlaku s.d.: {meta['berlaku_sampai_wita']} WITA",
+        "",
+    ]
+    if aktif:
+        for r in aktif:
+            mark = " ⬆️" if r in naik else ""
+            lines.append(
+                f"{STATUS_ICON[r['status']]} <b>{r['status_label']}</b> — {r['wilayah']}{mark}\n"
+                f"    puncak {r['puncak_mm']} mm ({r['puncak_hari']}), "
+                f"72 jam {r['t72_max']} mm, anteseden {r['ante_mean']} mm"
+            )
+    else:
+        lines.append("🟢 Semua kabupaten/kota AMAN")
+    if turun:
+        lines.append("")
+        lines.append("✅ Kembali di bawah ambang: " + ", ".join(r["wilayah"] for r in turun))
+    lines += ["", "<i>Ambang awal, belum dikalibrasi. Sumber: NOAA GFS via GEE, JAXA GSMaP.</i>"]
+    return "\n".join(lines)
+
+
+def send_telegram(text):
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat:
+        log("Telegram tidak dikonfigurasi, notifikasi dilewati")
+        return
+    r = requests.post(
+        f"https://api.telegram.org/bot{token}/sendMessage",
+        json={"chat_id": chat, "text": text, "parse_mode": "HTML",
+              "disable_web_page_preview": True},
+        timeout=30,
+    )
+    if r.ok:
+        log("Notifikasi Telegram terkirim")
+    else:
+        log(f"Telegram gagal: {r.status_code} {r.text[:200]}")
+
+
+# ---------------------------------------------------------------------------
+def main():
+    init_ee()
+    prev = load_previous()
+    meta, rows, run_utc = compute()
+
+    if (prev and prev.get("meta", {}).get("run_gfs_utc") == meta["run_gfs_utc"]
+            and os.environ.get("FORCE") != "1"):
+        log("Run GFS sama dengan sebelumnya — tidak ada pembaruan.")
+        return 0
+
+    prev_status = {r["wilayah"]: r["status"] for r in (prev or {}).get("wilayah", [])}
+    write_outputs(meta, rows, run_utc)
+
+    for r in rows:
+        log(f"  {r['status_label']:<8} {r['wilayah']:<25} puncak {r['puncak_mm']} mm "
+            f"({r['puncak_hari']}), 72j {r['t72_max']} mm")
+
+    min_status = int(os.environ.get("ALERT_MIN_STATUS", "2"))
+    msg = build_message(meta, rows, prev_status, min_status)
+    if msg:
+        send_telegram(msg)
+    else:
+        log("Tidak ada perubahan status di atas ambang — tanpa notifikasi")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
