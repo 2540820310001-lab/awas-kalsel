@@ -48,9 +48,17 @@ CFG = {
     "T72_WASPADA": 100,
     "T72_SIAGA": 150,
     "T72_AWAS": 200,
-    # Hujan anteseden 3 hari yang menaikkan status 1 tingkat
+    # Hujan anteseden 3 hari (tanah jenuh)
     "T_ANTECEDENT": 100,
+    # Bila status dasar AMAN, tanah jenuh baru menaikkan ke WASPADA
+    # kalau akumulasi ramalan 72 jam ≥ nilai ini (70% ambang Waspada)
+    "T72_ANTE_MIN": 70,
+    # Status kab/kota = level tertinggi yang dilampaui ≥ fraksi luas ini
+    "AREA_FRAC": 0.10,
 }
+
+T_DAILY_LVL = {1: CFG["T_WASPADA"], 2: CFG["T_SIAGA"], 3: CFG["T_AWAS"]}
+T_72_LVL = {1: CFG["T72_WASPADA"], 2: CFG["T72_SIAGA"], 3: CFG["T72_AWAS"]}
 
 STATUS_LABEL = ["AMAN", "WASPADA", "SIAGA", "AWAS"]
 STATUS_ICON = ["🟢", "🟡", "🟠", "🔴"]
@@ -158,6 +166,45 @@ def antecedent_3day():
     return ee.Image.constant(0).rename("mm"), None
 
 
+def classify(p):
+    """Status kab/kota dari fraksi luas, plus alasan pemicunya.
+
+    p berisi <band>_mean (fraksi luas 0–1) dan <band>_max dari reduceRegions.
+    Mengembalikan (status, status_piksel_maks, luas_pct, alasan).
+    """
+    def fr(k):
+        v = p.get(f"{k}_mean")
+        return float(v) if v is not None else 0.0
+
+    st = 0
+    for k in (3, 2, 1):
+        if fr(f"st{k}") >= CFG["AREA_FRAC"]:
+            st = k
+            break
+
+    st_px = 0
+    for k in (3, 2, 1):
+        if (p.get(f"st{k}_max") or 0) >= 1:
+            st_px = k
+            break
+
+    lvl = st if st > 0 else 1
+    luas_pct = round(100 * fr(f"st{lvl}"))
+
+    alasan = ""
+    if st > 0:
+        kandidat = [
+            (f"hujan harian ≥{T_DAILY_LVL[st]} mm", fr(f"d{st}")),
+            (f"akumulasi 72 jam ≥{T_72_LVL[st]} mm", fr(f"a{st}")),
+            (f"tanah jenuh (hujan 3 hari ≥{CFG['T_ANTECEDENT']} mm)", fr(f"j{st}")),
+        ]
+        kandidat = sorted([c for c in kandidat if c[1] > 0], key=lambda c: -c[1])
+        if kandidat:
+            top = kandidat[0][1]
+            alasan = "; ".join(c[0] for c in kandidat if c[1] >= 0.25 * top)
+    return st, st_px, luas_pct, alasan
+
+
 # ---------------------------------------------------------------------------
 # PROSES UTAMA
 # ---------------------------------------------------------------------------
@@ -184,12 +231,30 @@ def compute():
                .add(max_daily.gte(CFG["T_AWAS"])))
     s_72 = (t72.gte(CFG["T72_WASPADA"]).add(t72.gte(CFG["T72_SIAGA"]))
             .add(t72.gte(CFG["T72_AWAS"])))
-    bump = ante.gte(CFG["T_ANTECEDENT"]).And(max_daily.gte(CFG["T_SEDANG"]))
-    status = s_daily.max(s_72).add(bump).min(3)
+    # Status dasar dari ramalan hujan
+    base = s_daily.max(s_72)
+    # Tanah jenuh (anteseden):
+    #  - status dasar ≥ WASPADA → naik 1 tingkat
+    #  - status dasar AMAN      → WASPADA hanya bila akumulasi 72 jam ≥ T72_ANTE_MIN
+    wet = ante.gte(CFG["T_ANTECEDENT"])
+    bump_up = wet.And(base.gte(1))
+    bump_new = wet.And(base.eq(0)).And(t72.gte(CFG["T72_ANTE_MIN"]))
+    status = base.add(bump_up).add(bump_new).min(3)
+
+    # Fraksi luas per level: status (st), pemicu hujan harian (d),
+    # pemicu akumulasi 72 jam (a), dan kenaikan karena tanah jenuh (j)
+    frac_bands = []
+    for k in (1, 2, 3):
+        frac_bands += [
+            status.gte(k).rename(f"st{k}"),
+            s_daily.gte(k).rename(f"d{k}"),
+            s_72.gte(k).rename(f"a{k}"),
+            status.gte(k).And(base.lt(k)).rename(f"j{k}"),
+        ]
 
     stack = (h1.rename("h1").addBands(h2.rename("h2")).addBands(h3.rename("h3"))
              .addBands(t72.rename("t72")).addBands(ante.rename("ante"))
-             .addBands(status.toFloat().rename("status")))
+             .addBands(ee.Image.cat(frac_bands)).toFloat())
 
     stats = stack.reduceRegions(
         collection=regions,
@@ -205,13 +270,16 @@ def compute():
             v = p.get(k)
             return round(float(v), 1) if v is not None else None
 
-        st = int(round(p.get("status_max") or 0))
+        st, st_px, luas_pct, alasan = classify(p)
         daily = {"H+1": g("h1_max"), "H+2": g("h2_max"), "H+3": g("h3_max")}
         peak_day = max(daily, key=lambda k: daily[k] or -1)
         rows.append({
             "wilayah": p.get("wilayah"),
             "status": st,
             "status_label": STATUS_LABEL[st],
+            "luas_pct": luas_pct,
+            "alasan": alasan,
+            "status_piksel_maks": STATUS_LABEL[st_px],
             "h1_mean": g("h1_mean"), "h1_max": g("h1_max"),
             "h2_mean": g("h2_mean"), "h2_max": g("h2_max"),
             "h3_mean": g("h3_mean"), "h3_max": g("h3_max"),
@@ -233,6 +301,10 @@ def compute():
         "accum_mode": mode,
         "sumber": ["NOAA GFS 0.25° (NOAA/GFS0P25)", ante_src or "anteseden tidak tersedia"],
         "ambang": CFG,
+        "skala": "Peringatan tingkat kabupaten/kota (resolusi GFS ±28 km), bukan per kecamatan.",
+        "aturan_status": (f"Status kab/kota = level tertinggi yang dilampaui ≥{int(CFG['AREA_FRAC'] * 100)}% "
+                          f"luas wilayah. Tanah jenuh menaikkan 1 tingkat; dari AMAN ke WASPADA hanya "
+                          f"bila akumulasi 72 jam ≥{CFG['T72_ANTE_MIN']} mm."),
         "catatan": "Ambang awal, belum dikalibrasi dengan kejadian banjir historis.",
     }
     return meta, rows, run_utc
@@ -241,7 +313,8 @@ def compute():
 # ---------------------------------------------------------------------------
 # OUTPUT
 # ---------------------------------------------------------------------------
-CSV_FIELDS = ["wilayah", "status", "status_label", "puncak_hari", "puncak_mm",
+CSV_FIELDS = ["wilayah", "status", "status_label", "luas_pct", "alasan", "status_piksel_maks",
+              "puncak_hari", "puncak_mm",
               "h1_mean", "h1_max", "h2_mean", "h2_max", "h3_mean", "h3_max",
               "t72_mean", "t72_max", "ante_mean"]
 
@@ -290,6 +363,7 @@ def build_message(meta, rows, prev_status, min_status):
     aktif = [r for r in rows if r["status"] >= 1]
     lines = [
         "<b>⚠️ AWAS Kalsel — Prakiraan Hujan 72 Jam</b>",
+        "<i>Peringatan tingkat kabupaten/kota</i>",
         f"Run GFS: {meta['run_gfs_wita']} WITA",
         f"Berlaku s.d.: {meta['berlaku_sampai_wita']} WITA",
         "",
@@ -298,7 +372,9 @@ def build_message(meta, rows, prev_status, min_status):
         for r in aktif:
             mark = " ⬆️" if r in naik else ""
             lines.append(
-                f"{STATUS_ICON[r['status']]} <b>{r['status_label']}</b> — {r['wilayah']}{mark}\n"
+                f"{STATUS_ICON[r['status']]} <b>{r['status_label']}</b> — {r['wilayah']}{mark} "
+                f"(±{r['luas_pct']}% wilayah)\n"
+                f"    alasan: {r['alasan'] or '-'}\n"
                 f"    puncak {r['puncak_mm']} mm ({r['puncak_hari']}), "
                 f"72 jam {r['t72_max']} mm, anteseden {r['ante_mean']} mm"
             )
@@ -344,8 +420,9 @@ def main():
     write_outputs(meta, rows, run_utc)
 
     for r in rows:
-        log(f"  {r['status_label']:<8} {r['wilayah']:<25} puncak {r['puncak_mm']} mm "
-            f"({r['puncak_hari']}), 72j {r['t72_max']} mm")
+        log(f"  {r['status_label']:<8} {r['wilayah']:<22} luas {r['luas_pct']:>3}% | "
+            f"puncak {r['puncak_mm']} mm ({r['puncak_hari']}), 72j {r['t72_max']} mm | "
+            f"{r['alasan'] or '-'}")
 
     min_status = int(os.environ.get("ALERT_MIN_STATUS", "2"))
     msg = build_message(meta, rows, prev_status, min_status)
