@@ -352,17 +352,19 @@ def load_previous():
 # ---------------------------------------------------------------------------
 # TELEGRAM
 # ---------------------------------------------------------------------------
-def build_message(meta, rows, prev_status, min_status):
+def build_message(meta, rows, prev_status, min_status, force_send=False):
     naik = [r for r in rows if r["status"] >= min_status
             and r["status"] > prev_status.get(r["wilayah"], 0)]
     turun = [r for r in rows if r["status"] < min_status
              and prev_status.get(r["wilayah"], 0) >= min_status]
-    if not naik and not turun:
+    if not naik and not turun and not force_send:
         return None
 
     aktif = [r for r in rows if r["status"] >= 1]
+    judul = ("<b>📋 AWAS Kalsel — Ringkasan Hujan 72 Jam</b>" if force_send and not naik and not turun
+             else "<b>⚠️ AWAS Kalsel — Prakiraan Hujan 72 Jam</b>")
     lines = [
-        "<b>⚠️ AWAS Kalsel — Prakiraan Hujan 72 Jam</b>",
+        judul,
         "<i>Peringatan tingkat kabupaten/kota</i>",
         f"Run GFS: {meta['run_gfs_wita']} WITA",
         f"Berlaku s.d.: {meta['berlaku_sampai_wita']} WITA",
@@ -380,6 +382,13 @@ def build_message(meta, rows, prev_status, min_status):
             )
     else:
         lines.append("🟢 Semua kabupaten/kota AMAN")
+    if force_send:
+        teratas = sorted(rows, key=lambda r: -(r["t72_max"] or 0))[:3]
+        lines.append("")
+        lines.append("Akumulasi 72 jam tertinggi:")
+        for r in teratas:
+            lines.append(f"  • {r['wilayah']}: {r['t72_max']} mm "
+                         f"(puncak {r['puncak_mm']} mm, {r['puncak_hari']})")
     if turun:
         lines.append("")
         lines.append("✅ Kembali di bawah ambang: " + ", ".join(r["wilayah"] for r in turun))
@@ -411,8 +420,9 @@ def main():
     prev = load_previous()
     meta, rows, run_utc = compute()
 
+    notify_now = os.environ.get("NOTIFY_NOW") == "1"
     if (prev and prev.get("meta", {}).get("run_gfs_utc") == meta["run_gfs_utc"]
-            and os.environ.get("FORCE") != "1"):
+            and os.environ.get("FORCE") != "1" and not notify_now):
         log("Run GFS sama dengan sebelumnya — tidak ada pembaruan.")
         return 0
 
@@ -425,7 +435,7 @@ def main():
             f"{r['alasan'] or '-'}")
 
     min_status = int(os.environ.get("ALERT_MIN_STATUS", "2"))
-    msg = build_message(meta, rows, prev_status, min_status)
+    msg = build_message(meta, rows, prev_status, min_status, force_send=notify_now)
     if msg:
         send_telegram(msg)
     else:
