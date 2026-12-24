@@ -1,0 +1,52 @@
+name: AWAS Kalsel - Sel Indeks Banjir H0-H7
+
+on:
+  schedule:
+    # UTC. 06:41 dan 18:41 UTC = 14:41 dan 02:41 WITA
+    - cron: "41 6,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: awas-cells
+  cancel-in-progress: false
+
+jobs:
+  cells:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependensi
+        run: pip install -r requirements.txt
+
+      - name: Hitung sel indeks H0-H7
+        env:
+          GEE_SERVICE_ACCOUNT_KEY: ${{ secrets.GEE_SERVICE_ACCOUNT_KEY }}
+          GEE_PROJECT: ee-helioscopejay
+          ACCUM_MODE: auto
+        run: python scripts/awas_cells.py
+
+      - name: Terbitkan ke branch data-cells (tanpa riwayat)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out_cells
+          git init -q
+          git checkout -q -b data-cells
+          git config user.name "awas-kalsel-bot"
+          git config user.email "awas-kalsel-bot@users.noreply.github.com"
+          git add .
+          git commit -qm "Sel indeks $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data-cells
+          echo "Terbit: https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data-cells/cells_h0.geojson"
