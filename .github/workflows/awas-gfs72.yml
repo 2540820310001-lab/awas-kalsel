@@ -39,7 +39,7 @@ jobs:
       - name: Jalankan AWAS GFS72
         env:
           GEE_SERVICE_ACCOUNT_KEY: ${{ secrets.GEE_SERVICE_ACCOUNT_KEY }}
-          GEE_PROJECT: awas-kalsel
+          GEE_PROJECT: ee-helioscopejay
           BOUNDARY_ASSET: ${{ vars.BOUNDARY_ASSET }}
           NAME_FIELD: ${{ vars.NAME_FIELD }}
           ACCUM_MODE: auto
