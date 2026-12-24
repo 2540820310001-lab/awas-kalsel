@@ -4,7 +4,7 @@
     "run_gfs_utc": "2026-12-23 18:00",
     "run_gfs_wita": "2026-12-24 02:00",
     "berlaku_sampai_wita": "2026-12-27 02:00",
-    "dibuat_utc": "2026-12-24 01:35",
+    "dibuat_utc": "2026-12-24 03:29",
     "accum_mode": "bucket6h",
     "sumber": [
       "NOAA GFS 0.25° (NOAA/GFS0P25)",
@@ -45,7 +45,7 @@
       "h3_max": 45.8,
       "t72_mean": 59.8,
       "t72_max": 86.6,
-      "ante_mean": 87.5,
+      "ante_mean": 86.9,
       "puncak_hari": "H+3",
       "puncak_mm": 45.8
     },
@@ -64,7 +64,7 @@
       "h3_max": 41.7,
       "t72_mean": 75.8,
       "t72_max": 86.6,
-      "ante_mean": 58.6,
+      "ante_mean": 57.8,
       "puncak_hari": "H+3",
       "puncak_mm": 41.7
     },
@@ -83,7 +83,7 @@
       "h3_max": 43.3,
       "t72_mean": 49.2,
       "t72_max": 81.0,
-      "ante_mean": 64.2,
+      "ante_mean": 63.8,
       "puncak_hari": "H+3",
       "puncak_mm": 43.3
     },
@@ -102,7 +102,7 @@
       "h3_max": 31.3,
       "t72_mean": 39.4,
       "t72_max": 75.6,
-      "ante_mean": 41.8,
+      "ante_mean": 41.2,
       "puncak_hari": "H+3",
       "puncak_mm": 31.3
     },
@@ -121,7 +121,7 @@
       "h3_max": 30.6,
       "t72_mean": 47.0,
       "t72_max": 68.7,
-      "ante_mean": 37.3,
+      "ante_mean": 36.7,
       "puncak_hari": "H+2",
       "puncak_mm": 43.8
     },
@@ -140,7 +140,7 @@
       "h3_max": 25.5,
       "t72_mean": 54.2,
       "t72_max": 61.4,
-      "ante_mean": 43.9,
+      "ante_mean": 43.0,
       "puncak_hari": "H+2",
       "puncak_mm": 27.8
     },
@@ -159,7 +159,7 @@
       "h3_max": 18.0,
       "t72_mean": 41.3,
       "t72_max": 55.0,
-      "ante_mean": 42.5,
+      "ante_mean": 42.2,
       "puncak_hari": "H+2",
       "puncak_mm": 40.2
     },
@@ -178,7 +178,7 @@
       "h3_max": 19.4,
       "t72_mean": 40.9,
       "t72_max": 54.4,
-      "ante_mean": 21.7,
+      "ante_mean": 21.6,
       "puncak_hari": "H+2",
       "puncak_mm": 40.3
     },
@@ -197,7 +197,7 @@
       "h3_max": 15.8,
       "t72_mean": 38.2,
       "t72_max": 54.4,
-      "ante_mean": 35.6,
+      "ante_mean": 35.4,
       "puncak_hari": "H+2",
       "puncak_mm": 40.2
     },
@@ -216,7 +216,7 @@
       "h3_max": 24.3,
       "t72_mean": 41.6,
       "t72_max": 51.7,
-      "ante_mean": 20.7,
+      "ante_mean": 20.6,
       "puncak_hari": "H+3",
       "puncak_mm": 24.3
     },
@@ -235,7 +235,7 @@
       "h3_max": 11.8,
       "t72_mean": 38.3,
       "t72_max": 49.0,
-      "ante_mean": 73.9,
+      "ante_mean": 73.7,
       "puncak_hari": "H+2",
       "puncak_mm": 28.5
     },
@@ -254,7 +254,7 @@
       "h3_max": 22.9,
       "t72_mean": 37.6,
       "t72_max": 42.3,
-      "ante_mean": 23.4,
+      "ante_mean": 23.2,
       "puncak_hari": "H+3",
       "puncak_mm": 22.9
     },
