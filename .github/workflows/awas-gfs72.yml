@@ -11,6 +11,10 @@ on:
         description: "Proses ulang walau run GFS sama (1 = ya)"
         required: false
         default: "0"
+      notify:
+        description: "Kirim ringkasan ke Telegram sekarang (1 = ya)"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
@@ -47,6 +51,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FORCE: ${{ github.event.inputs.force }}
+          NOTIFY_NOW: ${{ github.event.inputs.notify }}
         run: python scripts/awas_gfs72.py
 
       - name: Simpan hasil ke repo
