@@ -1,0 +1,77 @@
+name: AWAS Kalsel - Kalibrasi Ambang (DIBI)
+
+# Dijalankan manual dari tab Actions. Sekali jalan penuh 2018–2026 ± 45–90 menit.
+on:
+  workflow_dispatch:
+    inputs:
+      rain_source:
+        description: "Sumber hujan teramati: chirps atau gsmap"
+        required: false
+        default: "chirps"
+      start:
+        description: "Tanggal mulai (YYYY-MM-DD)"
+        required: false
+        default: "2018-01-01"
+      end:
+        description: "Tanggal akhir (kosong = data hujan terakhir)"
+        required: false
+        default: ""
+      analyze_only:
+        description: "1 = hanya hitung ulang skor dari CSV yang sudah ada (tanpa GEE)"
+        required: false
+        default: "0"
+      chunk_days:
+        description: "Jumlah hari per permintaan GEE (kecilkan bila sering timeout)"
+        required: false
+        default: "92"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: awas-kalibrasi
+  cancel-in-progress: false
+
+jobs:
+  kalibrasi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependensi
+        run: pip install -r requirements.txt
+
+      - name: Jalankan kalibrasi
+        env:
+          GEE_SERVICE_ACCOUNT_KEY: ${{ secrets.GEE_SERVICE_ACCOUNT_KEY }}
+          GEE_PROJECT: ee-helioscopejay
+          RAIN_SOURCE: ${{ github.event.inputs.rain_source }}
+          START: ${{ github.event.inputs.start }}
+          END: ${{ github.event.inputs.end }}
+          ANALYZE_ONLY: ${{ github.event.inputs.analyze_only }}
+          CHUNK_DAYS: ${{ github.event.inputs.chunk_days }}
+        run: python scripts/awas_kalibrasi.py
+
+      # Tetap disimpan walau langkah di atas gagal di tengah jalan,
+      # supaya jalankan berikutnya melanjutkan dari hari terakhir yang sudah ada.
+      - name: Simpan hasil ke repo
+        if: always()
+        run: |
+          git config user.name "awas-kalsel-bot"
+          git config user.email "awas-kalsel-bot@users.noreply.github.com"
+          git add data/kalibrasi/
+          if git diff --cached --quiet; then
+            echo "Tidak ada hasil baru"
+          else
+            git commit -m "AWAS kalibrasi $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase
+            git push
+          fi
