@@ -1,0 +1,2189 @@
+{
+ "sumber_hujan": "chirps",
+ "rentang": [
+  "2018-01-01",
+  "2026-11-30"
+ ],
+ "cfg": {
+  "T_DAILY": {
+   "1": 50,
+   "2": 100,
+   "3": 150
+  },
+  "T_72": {
+   "1": 100,
+   "2": 150,
+   "3": 200
+  },
+  "T_ANTECEDENT": 100,
+  "T72_ANTE_MIN": 70,
+  "AREA_FRAC": 0.1,
+  "MERGE_DAYS": 3,
+  "HIT_BEFORE": 1,
+  "HIT_AFTER": 1,
+  "QUIET_DAYS": 3,
+  "SEVERITY": {
+   "1": 1,
+   "2": 1000,
+   "3": 10000
+  },
+  "EXCLUDE_KODE": [
+   "63.03"
+  ],
+  "EXCLUDE_JENIS": [
+   "Banjir Rob"
+  ],
+  "SWEEP_DAILY": [
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100,
+   110,
+   120,
+   130,
+   140,
+   150,
+   160,
+   170,
+   180,
+   190,
+   200
+  ],
+  "SWEEP_72": [
+   40,
+   60,
+   80,
+   100,
+   120,
+   140,
+   160,
+   180,
+   200,
+   220,
+   240,
+   260,
+   280,
+   300
+  ],
+  "MIN_POD": {
+   "1": 0.7,
+   "2": 0.7,
+   "3": 0.7
+  },
+  "CHUNK_DAYS": 15,
+  "SCALE": 5000
+ },
+ "aturan_sekarang": {
+  "WASPADA": {
+   "episode": 237,
+   "tertangkap": 29,
+   "terlewat": 208,
+   "peringatan_palsu": 264,
+   "rangkaian_peringatan": 297,
+   "POD": 0.12236286919831224,
+   "FAR": 0.9010238907849829,
+   "CSI": 0.05788423153692615
+  },
+  "SIAGA": {
+   "episode": 112,
+   "tertangkap": 5,
+   "terlewat": 107,
+   "peringatan_palsu": 6,
+   "rangkaian_peringatan": 20,
+   "POD": 0.044642857142857144,
+   "FAR": 0.5454545454545454,
+   "CSI": 0.0423728813559322
+  },
+  "AWAS": {
+   "episode": 30,
+   "tertangkap": 0,
+   "terlewat": 30,
+   "peringatan_palsu": 1,
+   "rangkaian_peringatan": 1,
+   "POD": 0.0,
+   "FAR": 1.0,
+   "CSI": 0.0
+  }
+ },
+ "sapuan": {
+  "WASPADA": {
+   "terbaik": {
+    "T_harian": 20,
+    "T_72jam": 40,
+    "episode": 237,
+    "tertangkap": 214,
+    "terlewat": 23,
+    "peringatan_palsu": 2926,
+    "rangkaian_peringatan": 3184,
+    "POD": 0.9029535864978903,
+    "FAR": 0.9318471337579618,
+    "CSI": 0.06765728738539362
+   },
+   "top10": [
+    {
+     "T_harian": 20,
+     "T_72jam": 40,
+     "episode": 237,
+     "tertangkap": 214,
+     "terlewat": 23,
+     "peringatan_palsu": 2926,
+     "rangkaian_peringatan": 3184,
+     "POD": 0.9029535864978903,
+     "FAR": 0.9318471337579618,
+     "CSI": 0.06765728738539362
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 60,
+     "episode": 237,
+     "tertangkap": 207,
+     "terlewat": 30,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8734177215189873,
+     "FAR": 0.9317732366512854,
+     "CSI": 0.06755874673629243
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 80,
+     "episode": 237,
+     "tertangkap": 207,
+     "terlewat": 30,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8734177215189873,
+     "FAR": 0.9317732366512854,
+     "CSI": 0.06755874673629243
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 100,
+     "episode": 237,
+     "tertangkap": 207,
+     "terlewat": 30,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8734177215189873,
+     "FAR": 0.9317732366512854,
+     "CSI": 0.06755874673629243
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 120,
+     "episode": 237,
+     "tertangkap": 207,
+     "terlewat": 30,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8734177215189873,
+     "FAR": 0.9317732366512854,
+     "CSI": 0.06755874673629243
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 140,
+     "episode": 237,
+     "tertangkap": 207,
+     "terlewat": 30,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8734177215189873,
+     "FAR": 0.9317732366512854,
+     "CSI": 0.06755874673629243
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 160,
+     "episode": 237,
+     "tertangkap": 207,
+     "terlewat": 30,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8734177215189873,
+     "FAR": 0.9317732366512854,
+     "CSI": 0.06755874673629243
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 180,
+     "episode": 237,
+     "tertangkap": 207,
+     "terlewat": 30,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8734177215189873,
+     "FAR": 0.9317732366512854,
+     "CSI": 0.06755874673629243
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 200,
+     "episode": 237,
+     "tertangkap": 207,
+     "terlewat": 30,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8734177215189873,
+     "FAR": 0.9317732366512854,
+     "CSI": 0.06755874673629243
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 220,
+     "episode": 237,
+     "tertangkap": 207,
+     "terlewat": 30,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8734177215189873,
+     "FAR": 0.9317732366512854,
+     "CSI": 0.06755874673629243
+    }
+   ]
+  },
+  "SIAGA": {
+   "terbaik": {
+    "T_harian": 20,
+    "T_72jam": 60,
+    "episode": 112,
+    "tertangkap": 100,
+    "terlewat": 12,
+    "peringatan_palsu": 2827,
+    "rangkaian_peringatan": 3076,
+    "POD": 0.8928571428571429,
+    "FAR": 0.9658353262726341,
+    "CSI": 0.03402517863218782
+   },
+   "top10": [
+    {
+     "T_harian": 20,
+     "T_72jam": 60,
+     "episode": 112,
+     "tertangkap": 100,
+     "terlewat": 12,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8928571428571429,
+     "FAR": 0.9658353262726341,
+     "CSI": 0.03402517863218782
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 80,
+     "episode": 112,
+     "tertangkap": 100,
+     "terlewat": 12,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8928571428571429,
+     "FAR": 0.9658353262726341,
+     "CSI": 0.03402517863218782
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 100,
+     "episode": 112,
+     "tertangkap": 100,
+     "terlewat": 12,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8928571428571429,
+     "FAR": 0.9658353262726341,
+     "CSI": 0.03402517863218782
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 120,
+     "episode": 112,
+     "tertangkap": 100,
+     "terlewat": 12,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8928571428571429,
+     "FAR": 0.9658353262726341,
+     "CSI": 0.03402517863218782
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 140,
+     "episode": 112,
+     "tertangkap": 100,
+     "terlewat": 12,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8928571428571429,
+     "FAR": 0.9658353262726341,
+     "CSI": 0.03402517863218782
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 160,
+     "episode": 112,
+     "tertangkap": 100,
+     "terlewat": 12,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8928571428571429,
+     "FAR": 0.9658353262726341,
+     "CSI": 0.03402517863218782
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 180,
+     "episode": 112,
+     "tertangkap": 100,
+     "terlewat": 12,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8928571428571429,
+     "FAR": 0.9658353262726341,
+     "CSI": 0.03402517863218782
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 200,
+     "episode": 112,
+     "tertangkap": 100,
+     "terlewat": 12,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8928571428571429,
+     "FAR": 0.9658353262726341,
+     "CSI": 0.03402517863218782
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 220,
+     "episode": 112,
+     "tertangkap": 100,
+     "terlewat": 12,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8928571428571429,
+     "FAR": 0.9658353262726341,
+     "CSI": 0.03402517863218782
+    },
+    {
+     "T_harian": 20,
+     "T_72jam": 240,
+     "episode": 112,
+     "tertangkap": 100,
+     "terlewat": 12,
+     "peringatan_palsu": 2827,
+     "rangkaian_peringatan": 3076,
+     "POD": 0.8928571428571429,
+     "FAR": 0.9658353262726341,
+     "CSI": 0.03402517863218782
+    }
+   ]
+  },
+  "AWAS": {
+   "terbaik": {
+    "T_harian": 30,
+    "T_72jam": 80,
+    "episode": 30,
+    "tertangkap": 23,
+    "terlewat": 7,
+    "peringatan_palsu": 1693,
+    "rangkaian_peringatan": 1882,
+    "POD": 0.7666666666666667,
+    "FAR": 0.9865967365967366,
+    "CSI": 0.013348810214741729
+   },
+   "top10": [
+    {
+     "T_harian": 30,
+     "T_72jam": 80,
+     "episode": 30,
+     "tertangkap": 23,
+     "terlewat": 7,
+     "peringatan_palsu": 1693,
+     "rangkaian_peringatan": 1882,
+     "POD": 0.7666666666666667,
+     "FAR": 0.9865967365967366,
+     "CSI": 0.013348810214741729
+    },
+    {
+     "T_harian": 30,
+     "T_72jam": 100,
+     "episode": 30,
+     "tertangkap": 23,
+     "terlewat": 7,
+     "peringatan_palsu": 1693,
+     "rangkaian_peringatan": 1882,
+     "POD": 0.7666666666666667,
+     "FAR": 0.9865967365967366,
+     "CSI": 0.013348810214741729
+    },
+    {
+     "T_harian": 30,
+     "T_72jam": 120,
+     "episode": 30,
+     "tertangkap": 23,
+     "terlewat": 7,
+     "peringatan_palsu": 1693,
+     "rangkaian_peringatan": 1882,
+     "POD": 0.7666666666666667,
+     "FAR": 0.9865967365967366,
+     "CSI": 0.013348810214741729
+    },
+    {
+     "T_harian": 30,
+     "T_72jam": 140,
+     "episode": 30,
+     "tertangkap": 23,
+     "terlewat": 7,
+     "peringatan_palsu": 1693,
+     "rangkaian_peringatan": 1882,
+     "POD": 0.7666666666666667,
+     "FAR": 0.9865967365967366,
+     "CSI": 0.013348810214741729
+    },
+    {
+     "T_harian": 30,
+     "T_72jam": 160,
+     "episode": 30,
+     "tertangkap": 23,
+     "terlewat": 7,
+     "peringatan_palsu": 1693,
+     "rangkaian_peringatan": 1882,
+     "POD": 0.7666666666666667,
+     "FAR": 0.9865967365967366,
+     "CSI": 0.013348810214741729
+    },
+    {
+     "T_harian": 30,
+     "T_72jam": 180,
+     "episode": 30,
+     "tertangkap": 23,
+     "terlewat": 7,
+     "peringatan_palsu": 1693,
+     "rangkaian_peringatan": 1882,
+     "POD": 0.7666666666666667,
+     "FAR": 0.9865967365967366,
+     "CSI": 0.013348810214741729
+    },
+    {
+     "T_harian": 30,
+     "T_72jam": 200,
+     "episode": 30,
+     "tertangkap": 23,
+     "terlewat": 7,
+     "peringatan_palsu": 1693,
+     "rangkaian_peringatan": 1882,
+     "POD": 0.7666666666666667,
+     "FAR": 0.9865967365967366,
+     "CSI": 0.013348810214741729
+    },
+    {
+     "T_harian": 30,
+     "T_72jam": 220,
+     "episode": 30,
+     "tertangkap": 23,
+     "terlewat": 7,
+     "peringatan_palsu": 1693,
+     "rangkaian_peringatan": 1882,
+     "POD": 0.7666666666666667,
+     "FAR": 0.9865967365967366,
+     "CSI": 0.013348810214741729
+    },
+    {
+     "T_harian": 30,
+     "T_72jam": 240,
+     "episode": 30,
+     "tertangkap": 23,
+     "terlewat": 7,
+     "peringatan_palsu": 1693,
+     "rangkaian_peringatan": 1882,
+     "POD": 0.7666666666666667,
+     "FAR": 0.9865967365967366,
+     "CSI": 0.013348810214741729
+    },
+    {
+     "T_harian": 30,
+     "T_72jam": 260,
+     "episode": 30,
+     "tertangkap": 23,
+     "terlewat": 7,
+     "peringatan_palsu": 1693,
+     "rangkaian_peringatan": 1882,
+     "POD": 0.7666666666666667,
+     "FAR": 0.9865967365967366,
+     "CSI": 0.013348810214741729
+    }
+   ]
+  }
+ },
+ "terlewat": [
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2021-01-13",
+   "jiwa": 99521,
+   "maxd_p90": 31.2,
+   "s3_p90": 59.0
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2021-01-14",
+   "jiwa": 72831,
+   "maxd_p90": 34.8,
+   "s3_p90": 75.9
+  },
+  {
+   "kode": "63.06",
+   "kabupaten": "Hulu Sungai Selatan",
+   "mulai": "2021-01-17",
+   "jiwa": 66749,
+   "maxd_p90": 42.0,
+   "s3_p90": 70.2
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2020-02-08",
+   "jiwa": 53642,
+   "maxd_p90": 35.4,
+   "s3_p90": 69.5
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2023-02-20",
+   "jiwa": 43366,
+   "maxd_p90": 20.9,
+   "s3_p90": 39.1
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2023-03-29",
+   "jiwa": 37026,
+   "maxd_p90": 20.8,
+   "s3_p90": 43.1
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2021-12-01",
+   "jiwa": 28395,
+   "maxd_p90": 20.3,
+   "s3_p90": 37.9
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2021-11-27",
+   "jiwa": 25106,
+   "maxd_p90": 23.0,
+   "s3_p90": 48.5
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2021-01-16",
+   "jiwa": 24927,
+   "maxd_p90": 37.2,
+   "s3_p90": 88.4
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2025-12-27",
+   "jiwa": 20559,
+   "maxd_p90": 31.9,
+   "s3_p90": 57.2
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2025-01-21",
+   "jiwa": 20152,
+   "maxd_p90": 36.4,
+   "s3_p90": 74.3
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2024-12-30",
+   "jiwa": 18266,
+   "maxd_p90": 19.6,
+   "s3_p90": 44.2
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2025-12-27",
+   "jiwa": 14604,
+   "maxd_p90": 30.4,
+   "s3_p90": 60.4
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2023-03-15",
+   "jiwa": 13972,
+   "maxd_p90": 39.3,
+   "s3_p90": 53.7
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2025-12-27",
+   "jiwa": 13825,
+   "maxd_p90": 34.9,
+   "s3_p90": 61.5
+  },
+  {
+   "kode": "63.10",
+   "kabupaten": "Tanah Bumbu",
+   "mulai": "2021-08-14",
+   "jiwa": 13334,
+   "maxd_p90": 43.9,
+   "s3_p90": 75.4
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2022-10-29",
+   "jiwa": 13175,
+   "maxd_p90": 25.1,
+   "s3_p90": 28.7
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2020-02-06",
+   "jiwa": 12956,
+   "maxd_p90": 45.7,
+   "s3_p90": 92.5
+  },
+  {
+   "kode": "63.04",
+   "kabupaten": "Barito Kuala",
+   "mulai": "2023-02-17",
+   "jiwa": 10722,
+   "maxd_p90": 25.4,
+   "s3_p90": 52.4
+  },
+  {
+   "kode": "63.04",
+   "kabupaten": "Barito Kuala",
+   "mulai": "2025-04-19",
+   "jiwa": 10701,
+   "maxd_p90": 31.8,
+   "s3_p90": 50.7
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2025-12-31",
+   "jiwa": 10025,
+   "maxd_p90": 40.8,
+   "s3_p90": 81.8
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2026-05-18",
+   "jiwa": 8332,
+   "maxd_p90": 38.6,
+   "s3_p90": 85.9
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2021-11-30",
+   "jiwa": 7341,
+   "maxd_p90": 22.8,
+   "s3_p90": 38.1
+  },
+  {
+   "kode": "63.04",
+   "kabupaten": "Barito Kuala",
+   "mulai": "2023-03-14",
+   "jiwa": 7092,
+   "maxd_p90": 39.6,
+   "s3_p90": 70.1
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2018-01-06",
+   "jiwa": 6500,
+   "maxd_p90": 37.4,
+   "s3_p90": 63.6
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2024-12-25",
+   "jiwa": 6340,
+   "maxd_p90": 49.3,
+   "s3_p90": 87.9
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2022-08-30",
+   "jiwa": 5919,
+   "maxd_p90": 44.1,
+   "s3_p90": 80.1
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2022-04-16",
+   "jiwa": 5545,
+   "maxd_p90": 19.7,
+   "s3_p90": 35.4
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2021-04-01",
+   "jiwa": 5388,
+   "maxd_p90": 23.7,
+   "s3_p90": 47.5
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2025-12-15",
+   "jiwa": 5292,
+   "maxd_p90": 30.9,
+   "s3_p90": 70.1
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2025-01-24",
+   "jiwa": 5227,
+   "maxd_p90": 42.8,
+   "s3_p90": 64.2
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2020-02-05",
+   "jiwa": 5191,
+   "maxd_p90": 39.3,
+   "s3_p90": 83.1
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2025-03-21",
+   "jiwa": 5105,
+   "maxd_p90": 16.2,
+   "s3_p90": 38.5
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2023-02-25",
+   "jiwa": 4454,
+   "maxd_p90": 39.3,
+   "s3_p90": 69.9
+  },
+  {
+   "kode": "63.10",
+   "kabupaten": "Tanah Bumbu",
+   "mulai": "2021-05-13",
+   "jiwa": 4413,
+   "maxd_p90": 35.4,
+   "s3_p90": 72.6
+  },
+  {
+   "kode": "63.04",
+   "kabupaten": "Barito Kuala",
+   "mulai": "2025-02-15",
+   "jiwa": 4380,
+   "maxd_p90": 44.5,
+   "s3_p90": 81.1
+  },
+  {
+   "kode": "63.04",
+   "kabupaten": "Barito Kuala",
+   "mulai": "2025-03-15",
+   "jiwa": 4380,
+   "maxd_p90": 30.9,
+   "s3_p90": 49.1
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2021-03-08",
+   "jiwa": 4240,
+   "maxd_p90": 24.7,
+   "s3_p90": 53.9
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2023-03-16",
+   "jiwa": 4152,
+   "maxd_p90": 31.1,
+   "s3_p90": 49.7
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2026-04-16",
+   "jiwa": 4113,
+   "maxd_p90": 16.3,
+   "s3_p90": 24.3
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2022-10-24",
+   "jiwa": 4056,
+   "maxd_p90": 23.8,
+   "s3_p90": 57.0
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2023-02-02",
+   "jiwa": 4039,
+   "maxd_p90": 32.0,
+   "s3_p90": 69.8
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2025-12-30",
+   "jiwa": 4007,
+   "maxd_p90": 29.7,
+   "s3_p90": 53.7
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2022-09-09",
+   "jiwa": 4001,
+   "maxd_p90": 39.2,
+   "s3_p90": 58.8
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2023-01-26",
+   "jiwa": 3805,
+   "maxd_p90": 35.4,
+   "s3_p90": 79.5
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2021-08-14",
+   "jiwa": 3630,
+   "maxd_p90": 35.3,
+   "s3_p90": 57.1
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2025-04-01",
+   "jiwa": 3610,
+   "maxd_p90": 17.5,
+   "s3_p90": 30.8
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2020-10-31",
+   "jiwa": 3520,
+   "maxd_p90": 16.9,
+   "s3_p90": 31.0
+  },
+  {
+   "kode": "63.10",
+   "kabupaten": "Tanah Bumbu",
+   "mulai": "2021-09-06",
+   "jiwa": 3251,
+   "maxd_p90": 27.4,
+   "s3_p90": 51.2
+  },
+  {
+   "kode": "63.10",
+   "kabupaten": "Tanah Bumbu",
+   "mulai": "2020-02-06",
+   "jiwa": 3239,
+   "maxd_p90": 45.0,
+   "s3_p90": 86.3
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2022-07-04",
+   "jiwa": 3173,
+   "maxd_p90": 44.8,
+   "s3_p90": 56.9
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2021-05-13",
+   "jiwa": 3145,
+   "maxd_p90": 41.5,
+   "s3_p90": 77.8
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2023-03-12",
+   "jiwa": 3139,
+   "maxd_p90": 40.4,
+   "s3_p90": 64.1
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2021-09-11",
+   "jiwa": 2932,
+   "maxd_p90": 27.8,
+   "s3_p90": 61.9
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2021-11-15",
+   "jiwa": 2802,
+   "maxd_p90": 32.2,
+   "s3_p90": 51.6
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2025-12-27",
+   "jiwa": 2737,
+   "maxd_p90": 28.0,
+   "s3_p90": 50.3
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2019-01-15",
+   "jiwa": 2677,
+   "maxd_p90": 39.9,
+   "s3_p90": 91.1
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2020-09-03",
+   "jiwa": 2598,
+   "maxd_p90": 37.6,
+   "s3_p90": 68.2
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2020-12-26",
+   "jiwa": 2515,
+   "maxd_p90": 26.9,
+   "s3_p90": 53.7
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2020-11-27",
+   "jiwa": 2293,
+   "maxd_p90": 14.8,
+   "s3_p90": 35.3
+  },
+  {
+   "kode": "63.10",
+   "kabupaten": "Tanah Bumbu",
+   "mulai": "2024-01-31",
+   "jiwa": 2290,
+   "maxd_p90": 17.0,
+   "s3_p90": 33.1
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2020-06-21",
+   "jiwa": 2186,
+   "maxd_p90": 42.2,
+   "s3_p90": 76.1
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2021-11-25",
+   "jiwa": 2131,
+   "maxd_p90": 22.0,
+   "s3_p90": 45.9
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2025-12-27",
+   "jiwa": 2087,
+   "maxd_p90": 33.1,
+   "s3_p90": 55.8
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2022-03-07",
+   "jiwa": 1994,
+   "maxd_p90": 39.9,
+   "s3_p90": 86.2
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2021-12-07",
+   "jiwa": 1991,
+   "maxd_p90": 15.9,
+   "s3_p90": 32.0
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2022-03-02",
+   "jiwa": 1965,
+   "maxd_p90": 24.8,
+   "s3_p90": 50.6
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2025-03-17",
+   "jiwa": 1947,
+   "maxd_p90": 23.2,
+   "s3_p90": 47.1
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2022-09-24",
+   "jiwa": 1894,
+   "maxd_p90": 44.5,
+   "s3_p90": 51.9
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2020-11-28",
+   "jiwa": 1873,
+   "maxd_p90": 15.1,
+   "s3_p90": 33.3
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2021-02-01",
+   "jiwa": 1843,
+   "maxd_p90": 30.0,
+   "s3_p90": 61.4
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2022-05-29",
+   "jiwa": 1827,
+   "maxd_p90": 18.8,
+   "s3_p90": 28.2
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2025-03-02",
+   "jiwa": 1727,
+   "maxd_p90": 18.2,
+   "s3_p90": 32.8
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2025-12-15",
+   "jiwa": 1702,
+   "maxd_p90": 29.4,
+   "s3_p90": 65.9
+  },
+  {
+   "kode": "63.06",
+   "kabupaten": "Hulu Sungai Selatan",
+   "mulai": "2025-01-25",
+   "jiwa": 1626,
+   "maxd_p90": 38.5,
+   "s3_p90": 66.5
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2019-03-29",
+   "jiwa": 1536,
+   "maxd_p90": 21.3,
+   "s3_p90": 39.6
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2022-11-21",
+   "jiwa": 1516,
+   "maxd_p90": 21.9,
+   "s3_p90": 45.5
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2021-11-15",
+   "jiwa": 1513,
+   "maxd_p90": 35.1,
+   "s3_p90": 50.1
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2021-12-14",
+   "jiwa": 1507,
+   "maxd_p90": 18.7,
+   "s3_p90": 37.5
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2022-09-05",
+   "jiwa": 1478,
+   "maxd_p90": 36.6,
+   "s3_p90": 83.0
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2022-01-16",
+   "jiwa": 1470,
+   "maxd_p90": 30.2,
+   "s3_p90": 56.9
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2022-01-11",
+   "jiwa": 1379,
+   "maxd_p90": 31.3,
+   "s3_p90": 65.2
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2025-01-21",
+   "jiwa": 1353,
+   "maxd_p90": 42.0,
+   "s3_p90": 79.9
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2022-05-26",
+   "jiwa": 1350,
+   "maxd_p90": 40.1,
+   "s3_p90": 52.8
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2025-01-26",
+   "jiwa": 1332,
+   "maxd_p90": 37.8,
+   "s3_p90": 95.3
+  },
+  {
+   "kode": "63.06",
+   "kabupaten": "Hulu Sungai Selatan",
+   "mulai": "2025-01-10",
+   "jiwa": 1273,
+   "maxd_p90": 23.5,
+   "s3_p90": 46.1
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2020-02-06",
+   "jiwa": 1236,
+   "maxd_p90": 33.9,
+   "s3_p90": 76.4
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2022-11-14",
+   "jiwa": 1220,
+   "maxd_p90": 23.7,
+   "s3_p90": 47.4
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2022-11-21",
+   "jiwa": 1202,
+   "maxd_p90": 28.4,
+   "s3_p90": 52.7
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2020-04-09",
+   "jiwa": 1169,
+   "maxd_p90": 19.9,
+   "s3_p90": 43.5
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2023-03-26",
+   "jiwa": 1166,
+   "maxd_p90": 20.9,
+   "s3_p90": 43.9
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2022-03-22",
+   "jiwa": 1117,
+   "maxd_p90": 31.8,
+   "s3_p90": 63.7
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2022-08-17",
+   "jiwa": 1079,
+   "maxd_p90": 32.3,
+   "s3_p90": 51.4
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2022-09-24",
+   "jiwa": 1025,
+   "maxd_p90": 37.3,
+   "s3_p90": 62.2
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2023-12-07",
+   "jiwa": 1025,
+   "maxd_p90": 28.2,
+   "s3_p90": 34.6
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2023-03-23",
+   "jiwa": 966,
+   "maxd_p90": 24.5,
+   "s3_p90": 56.7
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2022-02-07",
+   "jiwa": 940,
+   "maxd_p90": 23.2,
+   "s3_p90": 52.8
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2022-09-03",
+   "jiwa": 889,
+   "maxd_p90": 48.0,
+   "s3_p90": 70.5
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2025-01-11",
+   "jiwa": 864,
+   "maxd_p90": 38.1,
+   "s3_p90": 48.5
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2020-05-18",
+   "jiwa": 863,
+   "maxd_p90": 31.7,
+   "s3_p90": 58.3
+  },
+  {
+   "kode": "63.06",
+   "kabupaten": "Hulu Sungai Selatan",
+   "mulai": "2021-01-11",
+   "jiwa": 834,
+   "maxd_p90": 18.3,
+   "s3_p90": 41.9
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2026-04-13",
+   "jiwa": 832,
+   "maxd_p90": 29.8,
+   "s3_p90": 63.1
+  },
+  {
+   "kode": "63.02",
+   "kabupaten": "Kotabaru",
+   "mulai": "2023-03-21",
+   "jiwa": 772,
+   "maxd_p90": 34.6,
+   "s3_p90": 63.3
+  },
+  {
+   "kode": "63.10",
+   "kabupaten": "Tanah Bumbu",
+   "mulai": "2020-06-06",
+   "jiwa": 766,
+   "maxd_p90": 24.5,
+   "s3_p90": 53.0
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2021-11-11",
+   "jiwa": 721,
+   "maxd_p90": 35.1,
+   "s3_p90": 55.4
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2025-03-08",
+   "jiwa": 688,
+   "maxd_p90": 49.3,
+   "s3_p90": 77.4
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2021-01-11",
+   "jiwa": 685,
+   "maxd_p90": 19.0,
+   "s3_p90": 32.1
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2021-11-19",
+   "jiwa": 615,
+   "maxd_p90": 23.0,
+   "s3_p90": 47.5
+  },
+  {
+   "kode": "63.08",
+   "kabupaten": "Hulu Sungai Utara",
+   "mulai": "2021-11-27",
+   "jiwa": 604,
+   "maxd_p90": 21.6,
+   "s3_p90": 43.6
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2026-05-18",
+   "jiwa": 589,
+   "maxd_p90": 42.5,
+   "s3_p90": 64.4
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2020-05-22",
+   "jiwa": 585,
+   "maxd_p90": 33.1,
+   "s3_p90": 53.1
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2023-02-12",
+   "jiwa": 583,
+   "maxd_p90": 20.2,
+   "s3_p90": 41.6
+  },
+  {
+   "kode": "63.02",
+   "kabupaten": "Kotabaru",
+   "mulai": "2023-03-13",
+   "jiwa": 575,
+   "maxd_p90": 38.3,
+   "s3_p90": 71.1
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2021-01-21",
+   "jiwa": 561,
+   "maxd_p90": 12.7,
+   "s3_p90": 22.4
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2023-03-26",
+   "jiwa": 545,
+   "maxd_p90": 20.9,
+   "s3_p90": 46.2
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2020-02-09",
+   "jiwa": 544,
+   "maxd_p90": 44.9,
+   "s3_p90": 69.6
+  },
+  {
+   "kode": "63.02",
+   "kabupaten": "Kotabaru",
+   "mulai": "2021-03-29",
+   "jiwa": 520,
+   "maxd_p90": 32.8,
+   "s3_p90": 66.4
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2021-11-09",
+   "jiwa": 480,
+   "maxd_p90": 18.0,
+   "s3_p90": 30.2
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2021-10-19",
+   "jiwa": 470,
+   "maxd_p90": 17.9,
+   "s3_p90": 29.0
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2020-01-01",
+   "jiwa": 456,
+   "maxd_p90": 27.8,
+   "s3_p90": 61.1
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2020-03-05",
+   "jiwa": 437,
+   "maxd_p90": 26.5,
+   "s3_p90": 62.6
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2020-10-31",
+   "jiwa": 428,
+   "maxd_p90": 18.6,
+   "s3_p90": 45.7
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2023-03-17",
+   "jiwa": 420,
+   "maxd_p90": 28.9,
+   "s3_p90": 60.7
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2025-01-16",
+   "jiwa": 415,
+   "maxd_p90": 29.7,
+   "s3_p90": 49.3
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2025-12-18",
+   "jiwa": 410,
+   "maxd_p90": 37.3,
+   "s3_p90": 45.9
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2022-11-16",
+   "jiwa": 399,
+   "maxd_p90": 37.5,
+   "s3_p90": 60.6
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2022-10-21",
+   "jiwa": 396,
+   "maxd_p90": 27.2,
+   "s3_p90": 66.4
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2020-11-27",
+   "jiwa": 390,
+   "maxd_p90": 19.0,
+   "s3_p90": 35.7
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2022-02-07",
+   "jiwa": 390,
+   "maxd_p90": 27.8,
+   "s3_p90": 63.6
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2018-05-03",
+   "jiwa": 369,
+   "maxd_p90": 11.9,
+   "s3_p90": 17.0
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2021-01-03",
+   "jiwa": 312,
+   "maxd_p90": 21.3,
+   "s3_p90": 41.1
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2022-03-14",
+   "jiwa": 300,
+   "maxd_p90": 30.7,
+   "s3_p90": 47.0
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2022-01-07",
+   "jiwa": 299,
+   "maxd_p90": 13.3,
+   "s3_p90": 31.2
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2022-10-21",
+   "jiwa": 285,
+   "maxd_p90": 34.3,
+   "s3_p90": 61.1
+  },
+  {
+   "kode": "63.06",
+   "kabupaten": "Hulu Sungai Selatan",
+   "mulai": "2025-01-16",
+   "jiwa": 280,
+   "maxd_p90": 42.4,
+   "s3_p90": 62.9
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2023-07-03",
+   "jiwa": 273,
+   "maxd_p90": 42.6,
+   "s3_p90": 44.7
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2020-05-26",
+   "jiwa": 270,
+   "maxd_p90": 28.1,
+   "s3_p90": 32.7
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2020-12-26",
+   "jiwa": 261,
+   "maxd_p90": 30.7,
+   "s3_p90": 54.4
+  },
+  {
+   "kode": "63.10",
+   "kabupaten": "Tanah Bumbu",
+   "mulai": "2024-01-10",
+   "jiwa": 255,
+   "maxd_p90": 37.2,
+   "s3_p90": 67.5
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2025-03-08",
+   "jiwa": 247,
+   "maxd_p90": 40.0,
+   "s3_p90": 51.8
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2019-02-18",
+   "jiwa": 244,
+   "maxd_p90": 44.1,
+   "s3_p90": 62.4
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2024-01-02",
+   "jiwa": 241,
+   "maxd_p90": 35.1,
+   "s3_p90": 58.8
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2019-04-16",
+   "jiwa": 240,
+   "maxd_p90": 21.9,
+   "s3_p90": 38.2
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2021-10-02",
+   "jiwa": 240,
+   "maxd_p90": 30.8,
+   "s3_p90": 61.6
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2023-02-23",
+   "jiwa": 230,
+   "maxd_p90": 39.1,
+   "s3_p90": 78.7
+  },
+  {
+   "kode": "63.10",
+   "kabupaten": "Tanah Bumbu",
+   "mulai": "2024-02-11",
+   "jiwa": 217,
+   "maxd_p90": 37.8,
+   "s3_p90": 88.7
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2020-05-02",
+   "jiwa": 210,
+   "maxd_p90": 28.1,
+   "s3_p90": 55.3
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2018-03-02",
+   "jiwa": 200,
+   "maxd_p90": 29.3,
+   "s3_p90": 62.6
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2019-02-11",
+   "jiwa": 198,
+   "maxd_p90": 40.6,
+   "s3_p90": 80.3
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2021-05-23",
+   "jiwa": 190,
+   "maxd_p90": 31.5,
+   "s3_p90": 38.6
+  },
+  {
+   "kode": "63.10",
+   "kabupaten": "Tanah Bumbu",
+   "mulai": "2020-06-26",
+   "jiwa": 188,
+   "maxd_p90": 35.8,
+   "s3_p90": 48.2
+  },
+  {
+   "kode": "63.10",
+   "kabupaten": "Tanah Bumbu",
+   "mulai": "2026-03-28",
+   "jiwa": 168,
+   "maxd_p90": 29.0,
+   "s3_p90": 48.4
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2023-03-11",
+   "jiwa": 160,
+   "maxd_p90": 45.0,
+   "s3_p90": 61.4
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2023-02-12",
+   "jiwa": 156,
+   "maxd_p90": 21.5,
+   "s3_p90": 37.3
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2019-01-14",
+   "jiwa": 151,
+   "maxd_p90": 24.0,
+   "s3_p90": 58.6
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2024-01-11",
+   "jiwa": 150,
+   "maxd_p90": 37.1,
+   "s3_p90": 66.9
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2022-03-25",
+   "jiwa": 140,
+   "maxd_p90": 20.3,
+   "s3_p90": 33.4
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2021-11-26",
+   "jiwa": 132,
+   "maxd_p90": 31.6,
+   "s3_p90": 46.3
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2022-03-18",
+   "jiwa": 128,
+   "maxd_p90": 48.6,
+   "s3_p90": 58.3
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2020-02-05",
+   "jiwa": 122,
+   "maxd_p90": 38.9,
+   "s3_p90": 92.8
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2019-12-31",
+   "jiwa": 118,
+   "maxd_p90": 34.8,
+   "s3_p90": 76.5
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2023-02-25",
+   "jiwa": 108,
+   "maxd_p90": 34.5,
+   "s3_p90": 84.5
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2025-03-07",
+   "jiwa": 107,
+   "maxd_p90": 43.8,
+   "s3_p90": 87.5
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2018-01-07",
+   "jiwa": 100,
+   "maxd_p90": 39.3,
+   "s3_p90": 72.2
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2020-03-17",
+   "jiwa": 91,
+   "maxd_p90": 37.2,
+   "s3_p90": 58.4
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2023-02-13",
+   "jiwa": 91,
+   "maxd_p90": 21.4,
+   "s3_p90": 45.3
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2019-06-16",
+   "jiwa": 91,
+   "maxd_p90": 46.9,
+   "s3_p90": 67.4
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2024-01-16",
+   "jiwa": 84,
+   "maxd_p90": 26.3,
+   "s3_p90": 55.8
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2026-03-31",
+   "jiwa": 81,
+   "maxd_p90": 19.4,
+   "s3_p90": 44.0
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2018-01-05",
+   "jiwa": 76,
+   "maxd_p90": 37.1,
+   "s3_p90": 75.0
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2018-05-20",
+   "jiwa": 72,
+   "maxd_p90": 37.8,
+   "s3_p90": 73.6
+  },
+  {
+   "kode": "63.06",
+   "kabupaten": "Hulu Sungai Selatan",
+   "mulai": "2023-02-02",
+   "jiwa": 70,
+   "maxd_p90": 33.3,
+   "s3_p90": 61.1
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2023-01-26",
+   "jiwa": 66,
+   "maxd_p90": 39.8,
+   "s3_p90": 70.2
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2020-01-30",
+   "jiwa": 65,
+   "maxd_p90": 37.1,
+   "s3_p90": 80.9
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2018-03-25",
+   "jiwa": 60,
+   "maxd_p90": 14.8,
+   "s3_p90": 36.2
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2022-04-09",
+   "jiwa": 56,
+   "maxd_p90": 18.8,
+   "s3_p90": 27.1
+  },
+  {
+   "kode": "63.06",
+   "kabupaten": "Hulu Sungai Selatan",
+   "mulai": "2020-02-05",
+   "jiwa": 56,
+   "maxd_p90": 34.5,
+   "s3_p90": 65.8
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2025-01-02",
+   "jiwa": 54,
+   "maxd_p90": 20.8,
+   "s3_p90": 43.9
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2019-02-05",
+   "jiwa": 52,
+   "maxd_p90": 32.9,
+   "s3_p90": 85.5
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2025-06-28",
+   "jiwa": 51,
+   "maxd_p90": 39.5,
+   "s3_p90": 45.8
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2020-11-28",
+   "jiwa": 49,
+   "maxd_p90": 13.1,
+   "s3_p90": 27.7
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2020-05-09",
+   "jiwa": 48,
+   "maxd_p90": 32.0,
+   "s3_p90": 42.7
+  },
+  {
+   "kode": "63.04",
+   "kabupaten": "Barito Kuala",
+   "mulai": "2023-02-25",
+   "jiwa": 48,
+   "maxd_p90": 36.7,
+   "s3_p90": 85.8
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2023-02-25",
+   "jiwa": 45,
+   "maxd_p90": 33.4,
+   "s3_p90": 67.0
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2020-12-02",
+   "jiwa": 42,
+   "maxd_p90": 36.6,
+   "s3_p90": 50.9
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2019-01-23",
+   "jiwa": 40,
+   "maxd_p90": 18.8,
+   "s3_p90": 40.0
+  },
+  {
+   "kode": "63.06",
+   "kabupaten": "Hulu Sungai Selatan",
+   "mulai": "2023-03-16",
+   "jiwa": 38,
+   "maxd_p90": 33.3,
+   "s3_p90": 55.5
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2022-05-12",
+   "jiwa": 36,
+   "maxd_p90": 20.5,
+   "s3_p90": 32.8
+  },
+  {
+   "kode": "63.06",
+   "kabupaten": "Hulu Sungai Selatan",
+   "mulai": "2023-02-25",
+   "jiwa": 35,
+   "maxd_p90": 40.6,
+   "s3_p90": 69.7
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2019-02-06",
+   "jiwa": 26,
+   "maxd_p90": 39.3,
+   "s3_p90": 76.7
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2019-03-06",
+   "jiwa": 26,
+   "maxd_p90": 24.7,
+   "s3_p90": 43.1
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2020-11-22",
+   "jiwa": 22,
+   "maxd_p90": 22.5,
+   "s3_p90": 43.5
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2021-01-21",
+   "jiwa": 20,
+   "maxd_p90": 18.5,
+   "s3_p90": 26.7
+  },
+  {
+   "kode": "63.07",
+   "kabupaten": "Hulu Sungai Tengah",
+   "mulai": "2021-10-19",
+   "jiwa": 16,
+   "maxd_p90": 33.0,
+   "s3_p90": 57.9
+  },
+  {
+   "kode": "63.05",
+   "kabupaten": "Tapin",
+   "mulai": "2022-11-18",
+   "jiwa": 14,
+   "maxd_p90": 40.8,
+   "s3_p90": 71.3
+  },
+  {
+   "kode": "63.10",
+   "kabupaten": "Tanah Bumbu",
+   "mulai": "2022-08-30",
+   "jiwa": 14,
+   "maxd_p90": 32.6,
+   "s3_p90": 61.2
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2022-11-25",
+   "jiwa": 12,
+   "maxd_p90": 16.9,
+   "s3_p90": 32.7
+  },
+  {
+   "kode": "63.06",
+   "kabupaten": "Hulu Sungai Selatan",
+   "mulai": "2022-02-07",
+   "jiwa": 10,
+   "maxd_p90": 25.5,
+   "s3_p90": 66.8
+  },
+  {
+   "kode": "63.71",
+   "kabupaten": "Kota Banjarmasin",
+   "mulai": "2019-01-14",
+   "jiwa": 9,
+   "maxd_p90": 29.5,
+   "s3_p90": 73.9
+  },
+  {
+   "kode": "63.06",
+   "kabupaten": "Hulu Sungai Selatan",
+   "mulai": "2022-01-11",
+   "jiwa": 9,
+   "maxd_p90": 38.5,
+   "s3_p90": 72.3
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2019-02-13",
+   "jiwa": 5,
+   "maxd_p90": 31.4,
+   "s3_p90": 61.4
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2018-01-01",
+   "jiwa": 0,
+   "maxd_p90": 27.8,
+   "s3_p90": 51.9
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2019-04-02",
+   "jiwa": 0,
+   "maxd_p90": 20.9,
+   "s3_p90": 44.4
+  },
+  {
+   "kode": "63.11",
+   "kabupaten": "Balangan",
+   "mulai": "2019-04-19",
+   "jiwa": 0,
+   "maxd_p90": 17.4,
+   "s3_p90": 40.5
+  },
+  {
+   "kode": "63.01",
+   "kabupaten": "Tanah Laut",
+   "mulai": "2025-12-10",
+   "jiwa": 0,
+   "maxd_p90": 26.6,
+   "s3_p90": 48.6
+  },
+  {
+   "kode": "63.09",
+   "kabupaten": "Tabalong",
+   "mulai": "2018-11-28",
+   "jiwa": 0,
+   "maxd_p90": 30.9,
+   "s3_p90": 47.4
+  },
+  {
+   "kode": "63.71",
+   "kabupaten": "Kota Banjarmasin",
+   "mulai": "2019-04-12",
+   "jiwa": 0,
+   "maxd_p90": 13.5,
+   "s3_p90": 40.4
+  },
+  {
+   "kode": "63.72",
+   "kabupaten": "Kota Banjarbaru",
+   "mulai": "2019-04-19",
+   "jiwa": 0,
+   "maxd_p90": 36.2,
+   "s3_p90": 63.3
+  }
+ ]
+}
