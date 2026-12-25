@@ -1,0 +1,40 @@
+{
+  "run_gfs_utc": "2026-12-25 18:00",
+  "run_gfs_wita": "2026-12-26 02:00",
+  "accum_mode": "bucket6h",
+  "sumber": {
+    "medan": "MERIT Hydro v1.0.1, ETOPO1",
+    "tutupan": "ESA WorldCover v200",
+    "bukaan_lahan": "UMD/hansen/global_forest_change_2024_v1_12",
+    "penduduk": "WorldPop 2020 (100 m)",
+    "hujan_teramati": "JAXA/GPM_L3/GSMaP/v8/operational",
+    "hujan_prakiraan": "NOAA GFS 0.25° (NOAA/GFS0P25)",
+    "normal_hujan": "CHIRPS daily 1991–2020, jendela ±15 hari",
+    "kelembapan_tanah": "ERA5-Land daily (2026-12-17)"
+  },
+  "dibuat_wita": "26 Dec 2026 07:11 WITA",
+  "jumlah_sel": 1352,
+  "ukuran_sel_derajat": 0.05,
+  "bobot_ambang": {
+    "CELL_DEG": 0.05,
+    "MIN_CELL_FRAC": 0.02,
+    "HULU_ELEV_M": 100,
+    "HULU_SLOPE_DEG": 8,
+    "PESISIR_DIST_M": 10000,
+    "PESISIR_ELEV_M": 15,
+    "W_HAND": 0.3,
+    "W_SLOPE": 0.15,
+    "W_UPA": 0.15,
+    "W_RUNOFF": 0.25,
+    "W_LOSS": 0.15,
+    "W_RAIN3": 0.4,
+    "W_ANOM": 0.3,
+    "W_WET": 0.3,
+    "RAIN3_FULL_MM": 200,
+    "RAIN7_FULL_MM": 300,
+    "LOSS_FULL_FRAC": 0.2,
+    "POP_FULL_PER_KM2": 3000,
+    "BUILT_FULL_FRAC": 0.25
+  },
+  "catatan": "Bobot dan ambang adalah nilai awal, belum dikalibrasi."
+}
