@@ -1,0 +1,1146 @@
+{
+ "dibuat": "2026-12-28T14:40:32+00:00",
+ "mode": "bucket6h",
+ "sampai": "2026-12-26",
+ "hasil": [
+  {
+   "pos": "Lampihong",
+   "bias_gfs_vs_gsmap": {
+    "n": 1017,
+    "rerata_gfs72_mm": 22.2,
+    "rerata_gsmap3h_mm": 13.7,
+    "spearman": 0.68
+   },
+   "uji": {
+    "naik_1m": {
+     "3h": {
+      "sempurna": {
+       "n_hari": 240,
+       "n_naik": 27,
+       "auc": 0.91,
+       "terbaik": {
+        "ambang_mm": 20,
+        "pod": 0.63,
+        "far": 0.43,
+        "csi": 0.42,
+        "hit": 17,
+        "alarm_palsu": 13,
+        "luput": 10
+       }
+      },
+      "gfs": {
+       "n_hari": 242,
+       "n_naik": 28,
+       "auc": 0.88,
+       "terbaik": {
+        "ambang_mm": 25,
+        "pod": 0.79,
+        "far": 0.65,
+        "csi": 0.32,
+        "hit": 22,
+        "alarm_palsu": 41,
+        "luput": 6
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 20,
+       "pod": 0.86,
+       "far": 0.7,
+       "csi": 0.29,
+       "hit": 24,
+       "alarm_palsu": 56,
+       "luput": 4
+      }
+     },
+     "5h": {
+      "sempurna": {
+       "n_hari": 240,
+       "n_naik": 27,
+       "auc": 0.84,
+       "terbaik": {
+        "ambang_mm": 20,
+        "pod": 0.7,
+        "far": 0.67,
+        "csi": 0.29,
+        "hit": 19,
+        "alarm_palsu": 38,
+        "luput": 8
+       }
+      },
+      "gfs": {
+       "n_hari": 242,
+       "n_naik": 28,
+       "auc": 0.85,
+       "terbaik": {
+        "ambang_mm": 40,
+        "pod": 0.57,
+        "far": 0.65,
+        "csi": 0.28,
+        "hit": 16,
+        "alarm_palsu": 30,
+        "luput": 12
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 20,
+       "pod": 0.96,
+       "far": 0.76,
+       "csi": 0.24,
+       "hit": 27,
+       "alarm_palsu": 86,
+       "luput": 1
+      }
+     },
+     "7h": {
+      "sempurna": {
+       "n_hari": 240,
+       "n_naik": 27,
+       "auc": 0.81,
+       "terbaik": {
+        "ambang_mm": 25,
+        "pod": 0.74,
+        "far": 0.74,
+        "csi": 0.24,
+        "hit": 20,
+        "alarm_palsu": 56,
+        "luput": 7
+       }
+      },
+      "gfs": {
+       "n_hari": 242,
+       "n_naik": 28,
+       "auc": 0.82,
+       "terbaik": {
+        "ambang_mm": 30,
+        "pod": 0.93,
+        "far": 0.75,
+        "csi": 0.25,
+        "hit": 26,
+        "alarm_palsu": 77,
+        "luput": 2
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 25,
+       "pod": 1.0,
+       "far": 0.77,
+       "csi": 0.23,
+       "hit": 28,
+       "alarm_palsu": 93,
+       "luput": 0
+      }
+     },
+     "10h": {
+      "sempurna": {
+       "n_hari": 240,
+       "n_naik": 27,
+       "auc": 0.76,
+       "terbaik": {
+        "ambang_mm": 25,
+        "pod": 1.0,
+        "far": 0.78,
+        "csi": 0.22,
+        "hit": 27,
+        "alarm_palsu": 96,
+        "luput": 0
+       }
+      },
+      "gfs": {
+       "n_hari": 242,
+       "n_naik": 28,
+       "auc": 0.78,
+       "terbaik": {
+        "ambang_mm": 55,
+        "pod": 0.68,
+        "far": 0.73,
+        "csi": 0.24,
+        "hit": 19,
+        "alarm_palsu": 51,
+        "luput": 9
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 25,
+       "pod": 1.0,
+       "far": 0.8,
+       "csi": 0.2,
+       "hit": 28,
+       "alarm_palsu": 113,
+       "luput": 0
+      }
+     }
+    },
+    "naik_0.5m": {
+     "3h": {
+      "sempurna": {
+       "n_hari": 240,
+       "n_naik": 45,
+       "auc": 0.89,
+       "terbaik": {
+        "ambang_mm": 15,
+        "pod": 0.64,
+        "far": 0.38,
+        "csi": 0.46,
+        "hit": 29,
+        "alarm_palsu": 18,
+        "luput": 16
+       }
+      },
+      "gfs": {
+       "n_hari": 242,
+       "n_naik": 47,
+       "auc": 0.88,
+       "terbaik": {
+        "ambang_mm": 20,
+        "pod": 0.83,
+        "far": 0.51,
+        "csi": 0.44,
+        "hit": 39,
+        "alarm_palsu": 41,
+        "luput": 8
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 15,
+       "pod": 0.94,
+       "far": 0.56,
+       "csi": 0.43,
+       "hit": 44,
+       "alarm_palsu": 55,
+       "luput": 3
+      }
+     },
+     "5h": {
+      "sempurna": {
+       "n_hari": 240,
+       "n_naik": 45,
+       "auc": 0.84,
+       "terbaik": {
+        "ambang_mm": 20,
+        "pod": 0.62,
+        "far": 0.51,
+        "csi": 0.38,
+        "hit": 28,
+        "alarm_palsu": 29,
+        "luput": 17
+       }
+      },
+      "gfs": {
+       "n_hari": 242,
+       "n_naik": 47,
+       "auc": 0.86,
+       "terbaik": {
+        "ambang_mm": 25,
+        "pod": 0.87,
+        "far": 0.57,
+        "csi": 0.4,
+        "hit": 41,
+        "alarm_palsu": 55,
+        "luput": 6
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 20,
+       "pod": 0.94,
+       "far": 0.61,
+       "csi": 0.38,
+       "hit": 44,
+       "alarm_palsu": 69,
+       "luput": 3
+      }
+     },
+     "7h": {
+      "sempurna": {
+       "n_hari": 240,
+       "n_naik": 45,
+       "auc": 0.8,
+       "terbaik": {
+        "ambang_mm": 20,
+        "pod": 0.8,
+        "far": 0.63,
+        "csi": 0.34,
+        "hit": 36,
+        "alarm_palsu": 61,
+        "luput": 9
+       }
+      },
+      "gfs": {
+       "n_hari": 242,
+       "n_naik": 47,
+       "auc": 0.83,
+       "terbaik": {
+        "ambang_mm": 30,
+        "pod": 0.85,
+        "far": 0.61,
+        "csi": 0.36,
+        "hit": 40,
+        "alarm_palsu": 63,
+        "luput": 7
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 20,
+       "pod": 0.96,
+       "far": 0.66,
+       "csi": 0.34,
+       "hit": 45,
+       "alarm_palsu": 86,
+       "luput": 2
+      }
+     },
+     "10h": {
+      "sempurna": {
+       "n_hari": 240,
+       "n_naik": 45,
+       "auc": 0.76,
+       "terbaik": {
+        "ambang_mm": 25,
+        "pod": 0.89,
+        "far": 0.67,
+        "csi": 0.31,
+        "hit": 40,
+        "alarm_palsu": 83,
+        "luput": 5
+       }
+      },
+      "gfs": {
+       "n_hari": 242,
+       "n_naik": 47,
+       "auc": 0.8,
+       "terbaik": {
+        "ambang_mm": 55,
+        "pod": 0.64,
+        "far": 0.57,
+        "csi": 0.34,
+        "hit": 30,
+        "alarm_palsu": 40,
+        "luput": 17
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 25,
+       "pod": 0.96,
+       "far": 0.68,
+       "csi": 0.31,
+       "hit": 45,
+       "alarm_palsu": 96,
+       "luput": 2
+      }
+     }
+    }
+   }
+  },
+  {
+   "pos": "Tanjung",
+   "bias_gfs_vs_gsmap": {
+    "n": 1019,
+    "rerata_gfs72_mm": 23.3,
+    "rerata_gsmap3h_mm": 12.6,
+    "spearman": 0.65
+   },
+   "uji": {
+    "naik_1m": {
+     "3h": {
+      "sempurna": {
+       "n_hari": 78,
+       "n_naik": 22,
+       "auc": 0.88,
+       "terbaik": {
+        "ambang_mm": 25,
+        "pod": 0.64,
+        "far": 0.22,
+        "csi": 0.54,
+        "hit": 14,
+        "alarm_palsu": 4,
+        "luput": 8
+       }
+      },
+      "gfs": {
+       "n_hari": 80,
+       "n_naik": 24,
+       "auc": 0.63,
+       "terbaik": {
+        "ambang_mm": 15,
+        "pod": 0.83,
+        "far": 0.64,
+        "csi": 0.33,
+        "hit": 20,
+        "alarm_palsu": 36,
+        "luput": 4
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 25,
+       "pod": 0.71,
+       "far": 0.63,
+       "csi": 0.32,
+       "hit": 17,
+       "alarm_palsu": 29,
+       "luput": 7
+      }
+     },
+     "5h": {
+      "sempurna": {
+       "n_hari": 78,
+       "n_naik": 22,
+       "auc": 0.77,
+       "terbaik": {
+        "ambang_mm": 15,
+        "pod": 1.0,
+        "far": 0.56,
+        "csi": 0.44,
+        "hit": 22,
+        "alarm_palsu": 28,
+        "luput": 0
+       }
+      },
+      "gfs": {
+       "n_hari": 80,
+       "n_naik": 24,
+       "auc": 0.59,
+       "terbaik": {
+        "ambang_mm": 20,
+        "pod": 1.0,
+        "far": 0.65,
+        "csi": 0.35,
+        "hit": 24,
+        "alarm_palsu": 44,
+        "luput": 0
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 15,
+       "pod": 1.0,
+       "far": 0.67,
+       "csi": 0.33,
+       "hit": 24,
+       "alarm_palsu": 49,
+       "luput": 0
+      }
+     },
+     "7h": {
+      "sempurna": {
+       "n_hari": 78,
+       "n_naik": 22,
+       "auc": 0.64,
+       "terbaik": {
+        "ambang_mm": 15,
+        "pod": 1.0,
+        "far": 0.65,
+        "csi": 0.35,
+        "hit": 22,
+        "alarm_palsu": 41,
+        "luput": 0
+       }
+      },
+      "gfs": {
+       "n_hari": 80,
+       "n_naik": 24,
+       "auc": 0.5,
+       "terbaik": {
+        "ambang_mm": 20,
+        "pod": 1.0,
+        "far": 0.67,
+        "csi": 0.33,
+        "hit": 24,
+        "alarm_palsu": 49,
+        "luput": 0
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 15,
+       "pod": 1.0,
+       "far": 0.69,
+       "csi": 0.31,
+       "hit": 24,
+       "alarm_palsu": 53,
+       "luput": 0
+      }
+     },
+     "10h": {
+      "sempurna": {
+       "n_hari": 78,
+       "n_naik": 22,
+       "auc": 0.58,
+       "terbaik": {
+        "ambang_mm": 25,
+        "pod": 1.0,
+        "far": 0.66,
+        "csi": 0.34,
+        "hit": 22,
+        "alarm_palsu": 43,
+        "luput": 0
+       }
+      },
+      "gfs": {
+       "n_hari": 80,
+       "n_naik": 24,
+       "auc": 0.47,
+       "terbaik": {
+        "ambang_mm": 30,
+        "pod": 1.0,
+        "far": 0.67,
+        "csi": 0.33,
+        "hit": 24,
+        "alarm_palsu": 49,
+        "luput": 0
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 25,
+       "pod": 1.0,
+       "far": 0.68,
+       "csi": 0.32,
+       "hit": 24,
+       "alarm_palsu": 51,
+       "luput": 0
+      }
+     }
+    },
+    "naik_0.5m": {
+     "3h": {
+      "sempurna": {
+       "n_hari": 78,
+       "n_naik": 27,
+       "auc": 0.89,
+       "terbaik": {
+        "ambang_mm": 15,
+        "pod": 0.85,
+        "far": 0.28,
+        "csi": 0.64,
+        "hit": 23,
+        "alarm_palsu": 9,
+        "luput": 4
+       }
+      },
+      "gfs": {
+       "n_hari": 80,
+       "n_naik": 29,
+       "auc": 0.63,
+       "terbaik": {
+        "ambang_mm": 10,
+        "pod": 0.93,
+        "far": 0.6,
+        "csi": 0.39,
+        "hit": 27,
+        "alarm_palsu": 41,
+        "luput": 2
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 15,
+       "pod": 0.79,
+       "far": 0.59,
+       "csi": 0.37,
+       "hit": 23,
+       "alarm_palsu": 33,
+       "luput": 6
+      }
+     },
+     "5h": {
+      "sempurna": {
+       "n_hari": 78,
+       "n_naik": 27,
+       "auc": 0.77,
+       "terbaik": {
+        "ambang_mm": 15,
+        "pod": 1.0,
+        "far": 0.46,
+        "csi": 0.54,
+        "hit": 27,
+        "alarm_palsu": 23,
+        "luput": 0
+       }
+      },
+      "gfs": {
+       "n_hari": 80,
+       "n_naik": 29,
+       "auc": 0.6,
+       "terbaik": {
+        "ambang_mm": 30,
+        "pod": 0.79,
+        "far": 0.54,
+        "csi": 0.41,
+        "hit": 23,
+        "alarm_palsu": 27,
+        "luput": 6
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 15,
+       "pod": 0.97,
+       "far": 0.62,
+       "csi": 0.38,
+       "hit": 28,
+       "alarm_palsu": 45,
+       "luput": 1
+      }
+     },
+     "7h": {
+      "sempurna": {
+       "n_hari": 78,
+       "n_naik": 27,
+       "auc": 0.65,
+       "terbaik": {
+        "ambang_mm": 15,
+        "pod": 1.0,
+        "far": 0.57,
+        "csi": 0.43,
+        "hit": 27,
+        "alarm_palsu": 36,
+        "luput": 0
+       }
+      },
+      "gfs": {
+       "n_hari": 80,
+       "n_naik": 29,
+       "auc": 0.52,
+       "terbaik": {
+        "ambang_mm": 10,
+        "pod": 1.0,
+        "far": 0.62,
+        "csi": 0.38,
+        "hit": 29,
+        "alarm_palsu": 48,
+        "luput": 0
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 15,
+       "pod": 1.0,
+       "far": 0.62,
+       "csi": 0.38,
+       "hit": 29,
+       "alarm_palsu": 48,
+       "luput": 0
+      }
+     },
+     "10h": {
+      "sempurna": {
+       "n_hari": 78,
+       "n_naik": 27,
+       "auc": 0.55,
+       "terbaik": {
+        "ambang_mm": 25,
+        "pod": 0.96,
+        "far": 0.6,
+        "csi": 0.39,
+        "hit": 26,
+        "alarm_palsu": 39,
+        "luput": 1
+       }
+      },
+      "gfs": {
+       "n_hari": 80,
+       "n_naik": 29,
+       "auc": 0.45,
+       "terbaik": {
+        "ambang_mm": 30,
+        "pod": 0.97,
+        "far": 0.62,
+        "csi": 0.38,
+        "hit": 28,
+        "alarm_palsu": 45,
+        "luput": 1
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 25,
+       "pod": 0.97,
+       "far": 0.63,
+       "csi": 0.37,
+       "hit": 28,
+       "alarm_palsu": 47,
+       "luput": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "pos": "Tampa",
+   "bias_gfs_vs_gsmap": {
+    "n": 1019,
+    "rerata_gfs72_mm": 22.4,
+    "rerata_gsmap3h_mm": 13.2,
+    "spearman": 0.62
+   },
+   "uji": {
+    "naik_1m": {
+     "3h": {
+      "sempurna": {
+       "n_hari": 616,
+       "n_naik": 40,
+       "auc": 0.69,
+       "terbaik": {
+        "ambang_mm": 15,
+        "pod": 0.55,
+        "far": 0.86,
+        "csi": 0.12,
+        "hit": 22,
+        "alarm_palsu": 140,
+        "luput": 18
+       }
+      },
+      "gfs": {
+       "n_hari": 618,
+       "n_naik": 40,
+       "auc": 0.65,
+       "terbaik": {
+        "ambang_mm": 10,
+        "pod": 0.85,
+        "far": 0.91,
+        "csi": 0.09,
+        "hit": 34,
+        "alarm_palsu": 359,
+        "luput": 6
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 15,
+       "pod": 0.68,
+       "far": 0.92,
+       "csi": 0.08,
+       "hit": 27,
+       "alarm_palsu": 291,
+       "luput": 13
+      }
+     },
+     "5h": {
+      "sempurna": {
+       "n_hari": 616,
+       "n_naik": 40,
+       "auc": 0.72,
+       "terbaik": {
+        "ambang_mm": 40,
+        "pod": 0.4,
+        "far": 0.85,
+        "csi": 0.12,
+        "hit": 16,
+        "alarm_palsu": 89,
+        "luput": 24
+       }
+      },
+      "gfs": {
+       "n_hari": 618,
+       "n_naik": 40,
+       "auc": 0.69,
+       "terbaik": {
+        "ambang_mm": 60,
+        "pod": 0.4,
+        "far": 0.8,
+        "csi": 0.15,
+        "hit": 16,
+        "alarm_palsu": 64,
+        "luput": 24
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 40,
+       "pod": 0.5,
+       "far": 0.89,
+       "csi": 0.1,
+       "hit": 20,
+       "alarm_palsu": 160,
+       "luput": 20
+      }
+     },
+     "7h": {
+      "sempurna": {
+       "n_hari": 616,
+       "n_naik": 40,
+       "auc": 0.68,
+       "terbaik": {
+        "ambang_mm": 45,
+        "pod": 0.45,
+        "far": 0.87,
+        "csi": 0.11,
+        "hit": 18,
+        "alarm_palsu": 123,
+        "luput": 22
+       }
+      },
+      "gfs": {
+       "n_hari": 618,
+       "n_naik": 40,
+       "auc": 0.65,
+       "terbaik": {
+        "ambang_mm": 60,
+        "pod": 0.45,
+        "far": 0.86,
+        "csi": 0.12,
+        "hit": 18,
+        "alarm_palsu": 114,
+        "luput": 22
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 45,
+       "pod": 0.53,
+       "far": 0.9,
+       "csi": 0.09,
+       "hit": 21,
+       "alarm_palsu": 196,
+       "luput": 19
+      }
+     },
+     "10h": {
+      "sempurna": {
+       "n_hari": 616,
+       "n_naik": 40,
+       "auc": 0.62,
+       "terbaik": {
+        "ambang_mm": 25,
+        "pod": 0.88,
+        "far": 0.91,
+        "csi": 0.09,
+        "hit": 35,
+        "alarm_palsu": 334,
+        "luput": 5
+       }
+      },
+      "gfs": {
+       "n_hari": 618,
+       "n_naik": 40,
+       "auc": 0.6,
+       "terbaik": {
+        "ambang_mm": 20,
+        "pod": 0.95,
+        "far": 0.91,
+        "csi": 0.09,
+        "hit": 38,
+        "alarm_palsu": 400,
+        "luput": 2
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 25,
+       "pod": 0.88,
+       "far": 0.92,
+       "csi": 0.08,
+       "hit": 35,
+       "alarm_palsu": 386,
+       "luput": 5
+      }
+     }
+    },
+    "naik_0.5m": {
+     "3h": {
+      "sempurna": {
+       "n_hari": 616,
+       "n_naik": 100,
+       "auc": 0.73,
+       "terbaik": {
+        "ambang_mm": 15,
+        "pod": 0.55,
+        "far": 0.66,
+        "csi": 0.27,
+        "hit": 55,
+        "alarm_palsu": 107,
+        "luput": 45
+       }
+      },
+      "gfs": {
+       "n_hari": 618,
+       "n_naik": 100,
+       "auc": 0.69,
+       "terbaik": {
+        "ambang_mm": 10,
+        "pod": 0.89,
+        "far": 0.77,
+        "csi": 0.22,
+        "hit": 89,
+        "alarm_palsu": 304,
+        "luput": 11
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 15,
+       "pod": 0.7,
+       "far": 0.78,
+       "csi": 0.2,
+       "hit": 70,
+       "alarm_palsu": 248,
+       "luput": 30
+      }
+     },
+     "5h": {
+      "sempurna": {
+       "n_hari": 616,
+       "n_naik": 100,
+       "auc": 0.77,
+       "terbaik": {
+        "ambang_mm": 35,
+        "pod": 0.49,
+        "far": 0.63,
+        "csi": 0.27,
+        "hit": 49,
+        "alarm_palsu": 83,
+        "luput": 51
+       }
+      },
+      "gfs": {
+       "n_hari": 618,
+       "n_naik": 100,
+       "auc": 0.73,
+       "terbaik": {
+        "ambang_mm": 15,
+        "pod": 0.95,
+        "far": 0.76,
+        "csi": 0.24,
+        "hit": 95,
+        "alarm_palsu": 300,
+        "luput": 5
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 35,
+       "pod": 0.56,
+       "far": 0.75,
+       "csi": 0.21,
+       "hit": 56,
+       "alarm_palsu": 164,
+       "luput": 44
+      }
+     },
+     "7h": {
+      "sempurna": {
+       "n_hari": 616,
+       "n_naik": 100,
+       "auc": 0.72,
+       "terbaik": {
+        "ambang_mm": 45,
+        "pod": 0.47,
+        "far": 0.67,
+        "csi": 0.24,
+        "hit": 47,
+        "alarm_palsu": 94,
+        "luput": 53
+       }
+      },
+      "gfs": {
+       "n_hari": 618,
+       "n_naik": 100,
+       "auc": 0.7,
+       "terbaik": {
+        "ambang_mm": 20,
+        "pod": 0.93,
+        "far": 0.77,
+        "csi": 0.22,
+        "hit": 93,
+        "alarm_palsu": 316,
+        "luput": 7
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 45,
+       "pod": 0.53,
+       "far": 0.76,
+       "csi": 0.2,
+       "hit": 53,
+       "alarm_palsu": 164,
+       "luput": 47
+      }
+     },
+     "10h": {
+      "sempurna": {
+       "n_hari": 616,
+       "n_naik": 100,
+       "auc": 0.71,
+       "terbaik": {
+        "ambang_mm": 25,
+        "pod": 0.9,
+        "far": 0.76,
+        "csi": 0.24,
+        "hit": 90,
+        "alarm_palsu": 279,
+        "luput": 10
+       }
+      },
+      "gfs": {
+       "n_hari": 618,
+       "n_naik": 100,
+       "auc": 0.68,
+       "terbaik": {
+        "ambang_mm": 20,
+        "pod": 0.97,
+        "far": 0.78,
+        "csi": 0.22,
+        "hit": 97,
+        "alarm_palsu": 341,
+        "luput": 3
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 25,
+       "pod": 0.93,
+       "far": 0.78,
+       "csi": 0.22,
+       "hit": 93,
+       "alarm_palsu": 328,
+       "luput": 7
+      }
+     }
+    },
+    "capai_4_4m": {
+     "3h": {
+      "sempurna": {
+       "n_hari": 527,
+       "n_naik": 23,
+       "auc": 0.82,
+       "terbaik": {
+        "ambang_mm": 60,
+        "pod": 0.22,
+        "far": 0.62,
+        "csi": 0.16,
+        "hit": 5,
+        "alarm_palsu": 8,
+        "luput": 18
+       }
+      },
+      "gfs": {
+       "n_hari": 527,
+       "n_naik": 23,
+       "auc": 0.7,
+       "terbaik": {
+        "ambang_mm": 20,
+        "pod": 0.74,
+        "far": 0.92,
+        "csi": 0.08,
+        "hit": 17,
+        "alarm_palsu": 197,
+        "luput": 6
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 60,
+       "pod": 0.13,
+       "far": 0.84,
+       "csi": 0.08,
+       "hit": 3,
+       "alarm_palsu": 16,
+       "luput": 20
+      }
+     },
+     "5h": {
+      "sempurna": {
+       "n_hari": 527,
+       "n_naik": 23,
+       "auc": 0.9,
+       "terbaik": {
+        "ambang_mm": 60,
+        "pod": 0.52,
+        "far": 0.62,
+        "csi": 0.28,
+        "hit": 12,
+        "alarm_palsu": 20,
+        "luput": 11
+       }
+      },
+      "gfs": {
+       "n_hari": 527,
+       "n_naik": 23,
+       "auc": 0.78,
+       "terbaik": {
+        "ambang_mm": 65,
+        "pod": 0.39,
+        "far": 0.8,
+        "csi": 0.15,
+        "hit": 9,
+        "alarm_palsu": 37,
+        "luput": 14
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 60,
+       "pod": 0.39,
+       "far": 0.84,
+       "csi": 0.13,
+       "hit": 9,
+       "alarm_palsu": 48,
+       "luput": 14
+      }
+     },
+     "7h": {
+      "sempurna": {
+       "n_hari": 527,
+       "n_naik": 23,
+       "auc": 0.9,
+       "terbaik": {
+        "ambang_mm": 65,
+        "pod": 0.52,
+        "far": 0.71,
+        "csi": 0.23,
+        "hit": 12,
+        "alarm_palsu": 30,
+        "luput": 11
+       }
+      },
+      "gfs": {
+       "n_hari": 527,
+       "n_naik": 23,
+       "auc": 0.79,
+       "terbaik": {
+        "ambang_mm": 65,
+        "pod": 0.52,
+        "far": 0.85,
+        "csi": 0.13,
+        "hit": 12,
+        "alarm_palsu": 66,
+        "luput": 11
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 65,
+       "pod": 0.52,
+       "far": 0.85,
+       "csi": 0.13,
+       "hit": 12,
+       "alarm_palsu": 66,
+       "luput": 11
+      }
+     },
+     "10h": {
+      "sempurna": {
+       "n_hari": 527,
+       "n_naik": 23,
+       "auc": 0.88,
+       "terbaik": {
+        "ambang_mm": 85,
+        "pod": 0.52,
+        "far": 0.76,
+        "csi": 0.2,
+        "hit": 12,
+        "alarm_palsu": 38,
+        "luput": 11
+       }
+      },
+      "gfs": {
+       "n_hari": 527,
+       "n_naik": 23,
+       "auc": 0.81,
+       "terbaik": {
+        "ambang_mm": 95,
+        "pod": 0.39,
+        "far": 0.83,
+        "csi": 0.13,
+        "hit": 9,
+        "alarm_palsu": 44,
+        "luput": 14
+       }
+      },
+      "gfs_pakai_ambang_sempurna": {
+       "ambang_mm": 85,
+       "pod": 0.48,
+       "far": 0.86,
+       "csi": 0.12,
+       "hit": 11,
+       "alarm_palsu": 67,
+       "luput": 12
+      }
+     }
+    }
+   }
+  }
+ ]
+}
