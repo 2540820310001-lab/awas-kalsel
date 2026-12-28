@@ -4,7 +4,7 @@
     "run_gfs_utc": "2026-12-28 06:00",
     "run_gfs_wita": "2026-12-28 14:00",
     "berlaku_sampai_wita": "2026-12-31 14:00",
-    "dibuat_utc": "2026-12-28 14:27",
+    "dibuat_utc": "2026-12-28 15:18",
     "accum_mode": "bucket6h",
     "sumber": [
       "NOAA GFS 0.25° (NOAA/GFS0P25)",
@@ -27,7 +27,18 @@
     },
     "skala": "Peringatan tingkat kabupaten/kota (resolusi GFS ±28 km), bukan per kecamatan.",
     "aturan_status": "Status kab/kota = level tertinggi yang dilampaui ≥10% luas wilayah. Tanah jenuh menaikkan 1 tingkat; dari AMAN ke WASPADA hanya bila akumulasi 72 jam ≥70 mm.",
-    "catatan": "Ambang awal, belum dikalibrasi dengan kejadian banjir historis."
+    "catatan": "Ambang awal, belum dikalibrasi dengan kejadian banjir historis.",
+    "sungai": [
+      {
+        "pos": "Lampihong",
+        "nama": "Sungai Balangan",
+        "ambang_mm": 40,
+        "keterangan": "3 dari 4 peringatan serupa di arsip 2024–2026 diikuti kenaikan muka air ≥ 0,5 m dalam 3 hari",
+        "t72_mm": 41.9,
+        "aktif": true,
+        "luas_km2": 1862.9
+      }
+    ]
   },
   "wilayah": [
     {
@@ -254,7 +265,7 @@
       "h3_max": 17.6,
       "t72_mean": 30.4,
       "t72_max": 33.0,
-      "ante_mean": 42.3,
+      "ante_mean": 42.2,
       "puncak_hari": "H+3",
       "puncak_mm": 17.6
     },
