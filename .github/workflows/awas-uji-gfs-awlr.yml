@@ -1,0 +1,70 @@
+name: AWAS Kalsel - Uji GFS Tangkapan AWLR
+
+# Dijalankan manual dari tab Actions, setelah "Hujan Tangkapan Pos AWLR" berhasil.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Tanggal terbit pertama (YYYY-MM-DD)"
+        required: false
+        default: "2024-03-01"
+      end:
+        description: "Tanggal terbit terakhir (kosong = hari terakhir CSV GSMaP)"
+        required: false
+        default: ""
+      analyze_only:
+        description: "1 = hanya hitung ulang dari gfs72_tangkapan.csv yang sudah ada (tanpa GEE)"
+        required: false
+        default: "0"
+      chunk_days:
+        description: "Jumlah hari per permintaan GEE (kecilkan bila sering gagal)"
+        required: false
+        default: "20"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: awas-uji-gfs-awlr
+  cancel-in-progress: false
+
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependensi
+        run: pip install -r requirements.txt pandas openpyxl scipy matplotlib
+
+      - name: Jalankan uji GFS
+        env:
+          GEE_SERVICE_ACCOUNT_KEY: ${{ secrets.GEE_SERVICE_ACCOUNT_KEY }}
+          GEE_PROJECT: ee-helioscopejay
+          START: ${{ github.event.inputs.start }}
+          END: ${{ github.event.inputs.end }}
+          ANALYZE_ONLY: ${{ github.event.inputs.analyze_only }}
+          CHUNK_DAYS: ${{ github.event.inputs.chunk_days }}
+        run: python scripts/awas_uji_gfs_awlr.py
+
+      - name: Simpan hasil ke repo
+        if: always()
+        run: |
+          git config user.name "awas-kalsel-bot"
+          git config user.email "awas-kalsel-bot@users.noreply.github.com"
+          git add data/kalibrasi/awlr/
+          if git diff --cached --quiet; then
+            echo "Tidak ada hasil baru"
+          else
+            git commit -m "AWAS uji GFS AWLR $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase
+            git push
+          fi
