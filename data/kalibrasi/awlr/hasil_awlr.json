@@ -1,0 +1,906 @@
+{
+ "dibuat": "2026-12-28T14:25:30+00:00",
+ "hujan_sampai": "2026-12-26",
+ "cfg": {
+  "RISE_M": 1.0,
+  "RISE_M_ALT": 0.5,
+  "WINDOWS": [
+   1,
+   3,
+   5,
+   7,
+   10,
+   15
+  ],
+  "LAGS": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "SWEEP": [
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   85,
+   90,
+   95,
+   100,
+   105,
+   110,
+   115,
+   120,
+   125,
+   130,
+   135,
+   140,
+   145,
+   150,
+   155,
+   160,
+   165,
+   170,
+   175,
+   180,
+   185,
+   190,
+   195,
+   200,
+   205,
+   210,
+   215,
+   220,
+   225,
+   230,
+   235,
+   240,
+   245,
+   250,
+   255,
+   260,
+   265,
+   270,
+   275,
+   280,
+   285,
+   290,
+   295,
+   300,
+   305,
+   310,
+   315,
+   320,
+   325,
+   330,
+   335,
+   340,
+   345,
+   350,
+   355,
+   360,
+   365,
+   370,
+   375,
+   380,
+   385,
+   390,
+   395,
+   400
+  ],
+  "GAP_SEGMEN": 60,
+  "TAMPA_LEVEL": 4.4
+ },
+ "hasil": [
+  {
+   "pos": "Lampihong",
+   "sungai": "Balangan (Kab. Balangan)",
+   "hari_tma": 256,
+   "segmen": 5,
+   "periode": [
+    "2024-03-13",
+    "2026-12-28"
+   ],
+   "kenaikan_vs_hujan": {
+    "jeda0_hujan1h": {
+     "rho": -0.11,
+     "p": 0.10636345969855537,
+     "n": 215
+    },
+    "jeda0_hujan3h": {
+     "rho": 0.09,
+     "p": 0.1912422573243045,
+     "n": 215
+    },
+    "jeda1_hujan1h": {
+     "rho": 0.17,
+     "p": 0.010392897787350957,
+     "n": 215
+    },
+    "jeda1_hujan3h": {
+     "rho": 0.06,
+     "p": 0.4182618487562935,
+     "n": 215
+    },
+    "jeda2_hujan1h": {
+     "rho": 0.14,
+     "p": 0.03612433992871442,
+     "n": 215
+    },
+    "jeda2_hujan3h": {
+     "rho": -0.12,
+     "p": 0.07632984216651194,
+     "n": 215
+    },
+    "jeda3_hujan1h": {
+     "rho": -0.13,
+     "p": 0.0628384773997312,
+     "n": 215
+    },
+    "jeda3_hujan3h": {
+     "rho": -0.3,
+     "p": 8.690042459372222e-06,
+     "n": 215
+    },
+    "jeda4_hujan1h": {
+     "rho": -0.27,
+     "p": 6.123715841490802e-05,
+     "n": 215
+    },
+    "jeda4_hujan3h": {
+     "rho": -0.32,
+     "p": 2.002519181164742e-06,
+     "n": 215
+    }
+   },
+   "jeda_terbaik": "jeda1_hujan1h",
+   "prediksi_kenaikan": {
+    "naik_1m": {
+     "1h": {
+      "n_hari": 239,
+      "n_naik": 27,
+      "auc": 0.67,
+      "terbaik": {
+       "ambang_mm": 5,
+       "pod": 0.41,
+       "far": 0.78,
+       "csi": 0.16,
+       "hit": 11,
+       "alarm_palsu": 40,
+       "luput": 16
+      }
+     },
+     "3h": {
+      "n_hari": 239,
+      "n_naik": 27,
+      "auc": 0.87,
+      "terbaik": {
+       "ambang_mm": 20,
+       "pod": 0.59,
+       "far": 0.53,
+       "csi": 0.36,
+       "hit": 16,
+       "alarm_palsu": 18,
+       "luput": 11
+      }
+     },
+     "5h": {
+      "n_hari": 239,
+      "n_naik": 27,
+      "auc": 0.86,
+      "terbaik": {
+       "ambang_mm": 30,
+       "pod": 0.59,
+       "far": 0.52,
+       "csi": 0.36,
+       "hit": 16,
+       "alarm_palsu": 17,
+       "luput": 11
+      }
+     },
+     "7h": {
+      "n_hari": 239,
+      "n_naik": 27,
+      "auc": 0.82,
+      "terbaik": {
+       "ambang_mm": 35,
+       "pod": 0.67,
+       "far": 0.63,
+       "csi": 0.31,
+       "hit": 18,
+       "alarm_palsu": 31,
+       "luput": 9
+      }
+     },
+     "10h": {
+      "n_hari": 239,
+      "n_naik": 27,
+      "auc": 0.78,
+      "terbaik": {
+       "ambang_mm": 40,
+       "pod": 0.7,
+       "far": 0.75,
+       "csi": 0.22,
+       "hit": 19,
+       "alarm_palsu": 58,
+       "luput": 8
+      }
+     },
+     "15h": {
+      "n_hari": 239,
+      "n_naik": 27,
+      "auc": 0.79,
+      "terbaik": {
+       "ambang_mm": 80,
+       "pod": 0.48,
+       "far": 0.68,
+       "csi": 0.24,
+       "hit": 13,
+       "alarm_palsu": 28,
+       "luput": 14
+      }
+     }
+    },
+    "naik_0.5m": {
+     "1h": {
+      "n_hari": 239,
+      "n_naik": 45,
+      "auc": 0.66,
+      "terbaik": {
+       "ambang_mm": 5,
+       "pod": 0.38,
+       "far": 0.67,
+       "csi": 0.22,
+       "hit": 17,
+       "alarm_palsu": 34,
+       "luput": 28
+      }
+     },
+     "3h": {
+      "n_hari": 239,
+      "n_naik": 45,
+      "auc": 0.84,
+      "terbaik": {
+       "ambang_mm": 20,
+       "pod": 0.47,
+       "far": 0.38,
+       "csi": 0.36,
+       "hit": 21,
+       "alarm_palsu": 13,
+       "luput": 24
+      }
+     },
+     "5h": {
+      "n_hari": 239,
+      "n_naik": 45,
+      "auc": 0.86,
+      "terbaik": {
+       "ambang_mm": 20,
+       "pod": 0.71,
+       "far": 0.46,
+       "csi": 0.44,
+       "hit": 32,
+       "alarm_palsu": 27,
+       "luput": 13
+      }
+     },
+     "7h": {
+      "n_hari": 239,
+      "n_naik": 45,
+      "auc": 0.82,
+      "terbaik": {
+       "ambang_mm": 35,
+       "pod": 0.62,
+       "far": 0.43,
+       "csi": 0.42,
+       "hit": 28,
+       "alarm_palsu": 21,
+       "luput": 17
+      }
+     },
+     "10h": {
+      "n_hari": 239,
+      "n_naik": 45,
+      "auc": 0.78,
+      "terbaik": {
+       "ambang_mm": 40,
+       "pod": 0.67,
+       "far": 0.61,
+       "csi": 0.33,
+       "hit": 30,
+       "alarm_palsu": 47,
+       "luput": 15
+      }
+     },
+     "15h": {
+      "n_hari": 239,
+      "n_naik": 45,
+      "auc": 0.77,
+      "terbaik": {
+       "ambang_mm": 35,
+       "pod": 1.0,
+       "far": 0.67,
+       "csi": 0.33,
+       "hit": 45,
+       "alarm_palsu": 91,
+       "luput": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "pos": "Tanjung",
+   "sungai": "Tabalong (Kab. Tabalong)",
+   "hari_tma": 84,
+   "segmen": 2,
+   "periode": [
+    "2024-03-11",
+    "2026-12-28"
+   ],
+   "kenaikan_vs_hujan": {
+    "jeda0_hujan1h": {
+     "rho": 0.24,
+     "p": 0.0347404283626586,
+     "n": 79
+    },
+    "jeda0_hujan3h": {
+     "rho": 0.31,
+     "p": 0.005563582092927626,
+     "n": 79
+    },
+    "jeda1_hujan1h": {
+     "rho": 0.57,
+     "p": 4.2630852661451614e-08,
+     "n": 79
+    },
+    "jeda1_hujan3h": {
+     "rho": 0.11,
+     "p": 0.3319962818736159,
+     "n": 79
+    },
+    "jeda2_hujan1h": {
+     "rho": 0.12,
+     "p": 0.2830224873721109,
+     "n": 79
+    },
+    "jeda2_hujan3h": {
+     "rho": -0.24,
+     "p": 0.029905023862726216,
+     "n": 79
+    },
+    "jeda3_hujan1h": {
+     "rho": -0.25,
+     "p": 0.025290846569807963,
+     "n": 79
+    },
+    "jeda3_hujan3h": {
+     "rho": -0.34,
+     "p": 0.002403395913279798,
+     "n": 79
+    },
+    "jeda4_hujan1h": {
+     "rho": -0.22,
+     "p": 0.0554560012980214,
+     "n": 79
+    },
+    "jeda4_hujan3h": {
+     "rho": -0.29,
+     "p": 0.009500317513453812,
+     "n": 79
+    }
+   },
+   "jeda_terbaik": "jeda1_hujan1h",
+   "prediksi_kenaikan": {
+    "naik_1m": {
+     "1h": {
+      "n_hari": 77,
+      "n_naik": 22,
+      "auc": 0.48,
+      "terbaik": {
+       "ambang_mm": 5,
+       "pod": 0.36,
+       "far": 0.6,
+       "csi": 0.24,
+       "hit": 8,
+       "alarm_palsu": 12,
+       "luput": 14
+      }
+     },
+     "3h": {
+      "n_hari": 77,
+      "n_naik": 22,
+      "auc": 0.7,
+      "terbaik": {
+       "ambang_mm": 10,
+       "pod": 0.73,
+       "far": 0.59,
+       "csi": 0.36,
+       "hit": 16,
+       "alarm_palsu": 23,
+       "luput": 6
+      }
+     },
+     "5h": {
+      "n_hari": 77,
+      "n_naik": 22,
+      "auc": 0.82,
+      "terbaik": {
+       "ambang_mm": 15,
+       "pod": 1.0,
+       "far": 0.55,
+       "csi": 0.45,
+       "hit": 22,
+       "alarm_palsu": 27,
+       "luput": 0
+      }
+     },
+     "7h": {
+      "n_hari": 77,
+      "n_naik": 22,
+      "auc": 0.69,
+      "terbaik": {
+       "ambang_mm": 20,
+       "pod": 0.91,
+       "far": 0.63,
+       "csi": 0.36,
+       "hit": 20,
+       "alarm_palsu": 34,
+       "luput": 2
+      }
+     },
+     "10h": {
+      "n_hari": 77,
+      "n_naik": 22,
+      "auc": 0.6,
+      "terbaik": {
+       "ambang_mm": 25,
+       "pod": 1.0,
+       "far": 0.66,
+       "csi": 0.34,
+       "hit": 22,
+       "alarm_palsu": 42,
+       "luput": 0
+      }
+     },
+     "15h": {
+      "n_hari": 77,
+      "n_naik": 22,
+      "auc": 0.66,
+      "terbaik": {
+       "ambang_mm": 50,
+       "pod": 1.0,
+       "far": 0.66,
+       "csi": 0.34,
+       "hit": 22,
+       "alarm_palsu": 42,
+       "luput": 0
+      }
+     }
+    },
+    "naik_0.5m": {
+     "1h": {
+      "n_hari": 77,
+      "n_naik": 27,
+      "auc": 0.5,
+      "terbaik": {
+       "ambang_mm": 5,
+       "pod": 0.33,
+       "far": 0.55,
+       "csi": 0.24,
+       "hit": 9,
+       "alarm_palsu": 11,
+       "luput": 18
+      }
+     },
+     "3h": {
+      "n_hari": 77,
+      "n_naik": 27,
+      "auc": 0.73,
+      "terbaik": {
+       "ambang_mm": 5,
+       "pod": 0.89,
+       "far": 0.54,
+       "csi": 0.44,
+       "hit": 24,
+       "alarm_palsu": 28,
+       "luput": 3
+      }
+     },
+     "5h": {
+      "n_hari": 77,
+      "n_naik": 27,
+      "auc": 0.83,
+      "terbaik": {
+       "ambang_mm": 15,
+       "pod": 1.0,
+       "far": 0.45,
+       "csi": 0.55,
+       "hit": 27,
+       "alarm_palsu": 22,
+       "luput": 0
+      }
+     },
+     "7h": {
+      "n_hari": 77,
+      "n_naik": 27,
+      "auc": 0.71,
+      "terbaik": {
+       "ambang_mm": 20,
+       "pod": 0.93,
+       "far": 0.54,
+       "csi": 0.45,
+       "hit": 25,
+       "alarm_palsu": 29,
+       "luput": 2
+      }
+     },
+     "10h": {
+      "n_hari": 77,
+      "n_naik": 27,
+      "auc": 0.58,
+      "terbaik": {
+       "ambang_mm": 25,
+       "pod": 1.0,
+       "far": 0.58,
+       "csi": 0.42,
+       "hit": 27,
+       "alarm_palsu": 37,
+       "luput": 0
+      }
+     },
+     "15h": {
+      "n_hari": 77,
+      "n_naik": 27,
+      "auc": 0.66,
+      "terbaik": {
+       "ambang_mm": 50,
+       "pod": 1.0,
+       "far": 0.58,
+       "csi": 0.42,
+       "hit": 27,
+       "alarm_palsu": 37,
+       "luput": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "pos": "Tampa",
+   "sungai": "Kec. Paku, Barito Timur (Kalteng)",
+   "hari_tma": 623,
+   "segmen": 3,
+   "periode": [
+    "2024-03-11",
+    "2026-12-28"
+   ],
+   "kenaikan_vs_hujan": {
+    "jeda0_hujan1h": {
+     "rho": 0.03,
+     "p": 0.5072133432618913,
+     "n": 604
+    },
+    "jeda0_hujan3h": {
+     "rho": 0.21,
+     "p": 1.3485084951486316e-07,
+     "n": 604
+    },
+    "jeda1_hujan1h": {
+     "rho": 0.14,
+     "p": 0.0008518709168368944,
+     "n": 604
+    },
+    "jeda1_hujan3h": {
+     "rho": 0.3,
+     "p": 5.974735917107638e-14,
+     "n": 604
+    },
+    "jeda2_hujan1h": {
+     "rho": 0.23,
+     "p": 1.9522537152945424e-08,
+     "n": 604
+    },
+    "jeda2_hujan3h": {
+     "rho": 0.25,
+     "p": 4.0312338739611474e-10,
+     "n": 604
+    },
+    "jeda3_hujan1h": {
+     "rho": 0.22,
+     "p": 3.7538930561543146e-08,
+     "n": 604
+    },
+    "jeda3_hujan3h": {
+     "rho": 0.12,
+     "p": 0.003171596228628302,
+     "n": 604
+    },
+    "jeda4_hujan1h": {
+     "rho": 0.07,
+     "p": 0.09429488999045955,
+     "n": 604
+    },
+    "jeda4_hujan3h": {
+     "rho": -0.03,
+     "p": 0.5058141520009313,
+     "n": 604
+    }
+   },
+   "jeda_terbaik": "jeda1_hujan3h",
+   "prediksi_kenaikan": {
+    "naik_1m": {
+     "1h": {
+      "n_hari": 615,
+      "n_naik": 40,
+      "auc": 0.52,
+      "terbaik": {
+       "ambang_mm": 10,
+       "pod": 0.2,
+       "far": 0.89,
+       "csi": 0.08,
+       "hit": 8,
+       "alarm_palsu": 66,
+       "luput": 32
+      }
+     },
+     "3h": {
+      "n_hari": 615,
+      "n_naik": 40,
+      "auc": 0.6,
+      "terbaik": {
+       "ambang_mm": 15,
+       "pod": 0.4,
+       "far": 0.9,
+       "csi": 0.09,
+       "hit": 16,
+       "alarm_palsu": 146,
+       "luput": 24
+      }
+     },
+     "5h": {
+      "n_hari": 615,
+      "n_naik": 40,
+      "auc": 0.69,
+      "terbaik": {
+       "ambang_mm": 40,
+       "pod": 0.35,
+       "far": 0.87,
+       "csi": 0.11,
+       "hit": 14,
+       "alarm_palsu": 92,
+       "luput": 26
+      }
+     },
+     "7h": {
+      "n_hari": 615,
+      "n_naik": 40,
+      "auc": 0.67,
+      "terbaik": {
+       "ambang_mm": 85,
+       "pod": 0.2,
+       "far": 0.8,
+       "csi": 0.11,
+       "hit": 8,
+       "alarm_palsu": 33,
+       "luput": 32
+      }
+     },
+     "10h": {
+      "n_hari": 615,
+      "n_naik": 40,
+      "auc": 0.62,
+      "terbaik": {
+       "ambang_mm": 85,
+       "pod": 0.28,
+       "far": 0.87,
+       "csi": 0.1,
+       "hit": 11,
+       "alarm_palsu": 75,
+       "luput": 29
+      }
+     },
+     "15h": {
+      "n_hari": 615,
+      "n_naik": 40,
+      "auc": 0.57,
+      "terbaik": {
+       "ambang_mm": 30,
+       "pod": 0.88,
+       "far": 0.92,
+       "csi": 0.08,
+       "hit": 35,
+       "alarm_palsu": 380,
+       "luput": 5
+      }
+     }
+    },
+    "naik_0.5m": {
+     "1h": {
+      "n_hari": 615,
+      "n_naik": 100,
+      "auc": 0.56,
+      "terbaik": {
+       "ambang_mm": 5,
+       "pod": 0.25,
+       "far": 0.82,
+       "csi": 0.12,
+       "hit": 25,
+       "alarm_palsu": 114,
+       "luput": 75
+      }
+     },
+     "3h": {
+      "n_hari": 615,
+      "n_naik": 100,
+      "auc": 0.64,
+      "terbaik": {
+       "ambang_mm": 15,
+       "pod": 0.42,
+       "far": 0.74,
+       "csi": 0.19,
+       "hit": 42,
+       "alarm_palsu": 120,
+       "luput": 58
+      }
+     },
+     "5h": {
+      "n_hari": 615,
+      "n_naik": 100,
+      "auc": 0.74,
+      "terbaik": {
+       "ambang_mm": 15,
+       "pod": 0.77,
+       "far": 0.73,
+       "csi": 0.25,
+       "hit": 77,
+       "alarm_palsu": 211,
+       "luput": 23
+      }
+     },
+     "7h": {
+      "n_hari": 615,
+      "n_naik": 100,
+      "auc": 0.72,
+      "terbaik": {
+       "ambang_mm": 35,
+       "pod": 0.6,
+       "far": 0.71,
+       "csi": 0.24,
+       "hit": 60,
+       "alarm_palsu": 149,
+       "luput": 40
+      }
+     },
+     "10h": {
+      "n_hari": 615,
+      "n_naik": 100,
+      "auc": 0.7,
+      "terbaik": {
+       "ambang_mm": 45,
+       "pod": 0.64,
+       "far": 0.74,
+       "csi": 0.23,
+       "hit": 64,
+       "alarm_palsu": 178,
+       "luput": 36
+      }
+     },
+     "15h": {
+      "n_hari": 615,
+      "n_naik": 100,
+      "auc": 0.66,
+      "terbaik": {
+       "ambang_mm": 30,
+       "pod": 0.92,
+       "far": 0.78,
+       "csi": 0.22,
+       "hit": 92,
+       "alarm_palsu": 323,
+       "luput": 8
+      }
+     }
+    }
+   },
+   "tampa_capai_4_4m": {
+    "1h": {
+     "n_hari": 527,
+     "n_naik": 23,
+     "auc": 0.64,
+     "terbaik": {
+      "ambang_mm": 5,
+      "pod": 0.17,
+      "far": 0.96,
+      "csi": 0.03,
+      "hit": 4,
+      "alarm_palsu": 98,
+      "luput": 19
+     }
+    },
+    "3h": {
+     "n_hari": 527,
+     "n_naik": 23,
+     "auc": 0.74,
+     "terbaik": {
+      "ambang_mm": 20,
+      "pod": 0.48,
+      "far": 0.88,
+      "csi": 0.11,
+      "hit": 11,
+      "alarm_palsu": 77,
+      "luput": 12
+     }
+    },
+    "5h": {
+     "n_hari": 527,
+     "n_naik": 23,
+     "auc": 0.86,
+     "terbaik": {
+      "ambang_mm": 55,
+      "pod": 0.43,
+      "far": 0.7,
+      "csi": 0.22,
+      "hit": 10,
+      "alarm_palsu": 23,
+      "luput": 13
+     }
+    },
+    "7h": {
+     "n_hari": 527,
+     "n_naik": 23,
+     "auc": 0.88,
+     "terbaik": {
+      "ambang_mm": 65,
+      "pod": 0.52,
+      "far": 0.73,
+      "csi": 0.21,
+      "hit": 12,
+      "alarm_palsu": 33,
+      "luput": 11
+     }
+    },
+    "10h": {
+     "n_hari": 527,
+     "n_naik": 23,
+     "auc": 0.87,
+     "terbaik": {
+      "ambang_mm": 85,
+      "pod": 0.48,
+      "far": 0.78,
+      "csi": 0.17,
+      "hit": 11,
+      "alarm_palsu": 40,
+      "luput": 12
+     }
+    },
+    "15h": {
+     "n_hari": 527,
+     "n_naik": 23,
+     "auc": 0.85,
+     "terbaik": {
+      "ambang_mm": 130,
+      "pod": 0.48,
+      "far": 0.74,
+      "csi": 0.2,
+      "hit": 11,
+      "alarm_palsu": 32,
+      "luput": 12
+     }
+    }
+   }
+  }
+ ]
+}
