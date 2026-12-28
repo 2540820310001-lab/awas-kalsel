@@ -57,6 +57,15 @@ CFG = {
     "AREA_FRAC": 0.10,
 }
 
+# Info sungai (EKSPERIMENTAL): hujan GFS 72 jam rata-rata tangkapan hulu pos AWLR.
+# Ambang dari uji arsip GFS 00 UTC, Mar 2024–Des 2026 (data/kalibrasi/awlr/RINGKASAN_UJI_GFS.md):
+# Lampihong ≥ 40 mm → 77% peringatan diikuti kenaikan TMA ≥ 0,5 m dalam 3 hari (FAR 0,23, POD 0,43).
+# Tidak mengubah status AWAS per kab/kota.
+SUNGAI = [
+    {"pos": "Lampihong", "nama": "Sungai Balangan", "ambang_mm": 40,
+     "keterangan": "3 dari 4 peringatan serupa di arsip 2024–2026 diikuti kenaikan muka air ≥ 0,5 m dalam 3 hari"},
+]
+
 T_DAILY_LVL = {1: CFG["T_WASPADA"], 2: CFG["T_SIAGA"], 3: CFG["T_AWAS"]}
 T_72_LVL = {1: CFG["T72_WASPADA"], 2: CFG["T72_SIAGA"], 3: CFG["T72_AWAS"]}
 
@@ -70,6 +79,31 @@ LATEST_JSON = DATA / "latest.json"
 LATEST_CSV = DATA / "latest.csv"
 
 PRECIP = "total_precipitation_surface"
+TANGKAPAN = DATA / "kalibrasi" / "awlr" / "tangkapan_awlr.geojson"
+
+
+def sungai_info(t72_raw):
+    """Hujan GFS 72 jam rata-rata tangkapan (tanpa resample, sama dengan uji arsip). Gagal → []."""
+    if not TANGKAPAN.exists():
+        log("Info sungai dilewati: tangkapan_awlr.geojson tidak ada")
+        return []
+    try:
+        feats = {f["properties"]["nama"]: f for f in json.loads(TANGKAPAN.read_text())["features"]}
+        out = []
+        for s in SUNGAI:
+            f = feats.get(s["pos"])
+            if not f:
+                continue
+            v = t72_raw.reduceRegion(ee.Reducer.mean(), ee.Geometry(f["geometry"]), 5000,
+                                     tileScale=4).get("mm").getInfo()
+            mm = None if v is None else round(float(v), 1)
+            out.append({**s, "t72_mm": mm, "aktif": mm is not None and mm >= s["ambang_mm"],
+                        "luas_km2": f["properties"].get("luas_km2")})
+            log(f"Info sungai {s['nama']} (tangkapan AWLR {s['pos']}): GFS 72 jam {mm} mm, ambang {s['ambang_mm']} mm")
+        return out
+    except Exception as e:  # noqa: BLE001 — info eksperimental tidak boleh menggagalkan alert utama
+        log(f"Info sungai gagal dihitung: {e}")
+        return []
 
 
 def log(msg):
@@ -306,6 +340,7 @@ def compute():
                           f"luas wilayah. Tanah jenuh menaikkan 1 tingkat; dari AMAN ke WASPADA hanya "
                           f"bila akumulasi 72 jam ≥{CFG['T72_ANTE_MIN']} mm."),
         "catatan": "Ambang awal, belum dikalibrasi dengan kejadian banjir historis.",
+        "sungai": sungai_info(accum(run_raw, mode, 0, 72)),
     }
     return meta, rows, run_utc
 
@@ -352,12 +387,16 @@ def load_previous():
 # ---------------------------------------------------------------------------
 # TELEGRAM
 # ---------------------------------------------------------------------------
-def build_message(meta, rows, prev_status, min_status, force_send=False):
+def build_message(meta, rows, prev_status, min_status, force_send=False, prev_sungai=None):
     naik = [r for r in rows if r["status"] >= min_status
             and r["status"] > prev_status.get(r["wilayah"], 0)]
     turun = [r for r in rows if r["status"] < min_status
              and prev_status.get(r["wilayah"], 0) >= min_status]
-    if not naik and not turun and not force_send:
+    prev_sungai = prev_sungai or {}
+    sungai = meta.get("sungai", [])
+    s_on = [s for s in sungai if s["aktif"] and not prev_sungai.get(s["pos"], False)]
+    s_off = [s for s in sungai if not s["aktif"] and prev_sungai.get(s["pos"], False)]
+    if not naik and not turun and not s_on and not s_off and not force_send:
         return None
 
     aktif = [r for r in rows if r["status"] >= 1]
@@ -392,6 +431,15 @@ def build_message(meta, rows, prev_status, min_status, force_send=False):
     if turun:
         lines.append("")
         lines.append("✅ Kembali di bawah ambang: " + ", ".join(r["wilayah"] for r in turun))
+    for s in sungai:
+        if s["aktif"]:
+            lines += ["", f"🌊 <b>Info {s['nama']} (eksperimental)</b>{' ⬆️' if s in s_on else ''}",
+                      f"    hujan GFS 72 jam rata-rata tangkapan hulu AWLR {s['pos']}: "
+                      f"{s['t72_mm']} mm (ambang {s['ambang_mm']} mm)",
+                      f"    {s['keterangan']}"]
+        elif s in s_off:
+            lines += ["", f"✅ Info {s['nama']}: hujan tangkapan kembali di bawah {s['ambang_mm']} mm "
+                          f"({s['t72_mm']} mm)"]
     lines += ["", "<i>Ambang awal, belum dikalibrasi. Sumber: NOAA GFS via GEE, JAXA GSMaP.</i>"]
     return "\n".join(lines)
 
@@ -435,7 +483,10 @@ def main():
             f"{r['alasan'] or '-'}")
 
     min_status = int(os.environ.get("ALERT_MIN_STATUS", "2"))
-    msg = build_message(meta, rows, prev_status, min_status, force_send=notify_now)
+    prev_sungai = {s["pos"]: s.get("aktif", False)
+                   for s in (prev or {}).get("meta", {}).get("sungai", [])}
+    msg = build_message(meta, rows, prev_status, min_status, force_send=notify_now,
+                        prev_sungai=prev_sungai)
     if msg:
         send_telegram(msg)
     else:
