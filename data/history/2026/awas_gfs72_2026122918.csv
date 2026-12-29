@@ -1,0 +1,14 @@
+run_gfs_wita,berlaku_sampai_wita,wilayah,status,status_label,luas_pct,alasan,status_piksel_maks,puncak_hari,puncak_mm,h1_mean,h1_max,h2_mean,h2_max,h3_mean,h3_max,t72_mean,t72_max,ante_mean,kec_teratas
+2026-12-30 02:00,2027-01-02 02:00,Tanahbumbu,1,WASPADA,47,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,WASPADA,H+2,88.4,21.9,29.5,48.4,88.4,10.5,19.2,80.7,120.6,4.6,Mantewe 104 mm; Teluk Kepayang 92 mm; Karang Bintang 82.9 mm
+2026-12-30 02:00,2027-01-02 02:00,Banjar,1,WASPADA,23,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,WASPADA,H+2,88.4,18.6,28.3,35.6,88.4,24.0,72.2,78.2,120.6,2.4,Paramasan 107.9 mm; Sungai Pinang 83.2 mm; Telaga Bauntung 82.4 mm
+2026-12-30 02:00,2027-01-02 02:00,Tapin,1,WASPADA,21,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,WASPADA,H+2,87.3,16.5,19.5,43.6,87.3,14.0,20.4,74.1,118.3,2.3,Piani 104.4 mm; Lokpaikat 85 mm; Bungur 84.5 mm
+2026-12-30 02:00,2027-01-02 02:00,Hulusungai Selatan,1,WASPADA,55,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,WASPADA,H+2,85.6,15.6,18.0,57.2,85.6,14.1,17.5,86.9,115.5,2.1,Loksado 109.7 mm; Telaga Langsat 98 mm; Padang Batung 96.2 mm
+2026-12-30 02:00,2027-01-02 02:00,Kota Baru,1,WASPADA,17,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,WASPADA,H+2,88.1,9.2,24.8,34.1,88.1,11.4,51.9,54.7,112.4,7.9,Hampang 99.1 mm; Pulau Sebuku 80 mm; Kelumpang Hilir 67.1 mm
+2026-12-30 02:00,2027-01-02 02:00,Hulusungai Tengah,1,WASPADA,69,hujan harian ≥50 mm,WASPADA,H+2,79.6,13.7,16.5,57.0,79.6,17.5,20.2,88.2,109.7,1.8,Hantakan 98.9 mm; Haruyan 95 mm; Batu Benawa 89.8 mm
+2026-12-30 02:00,2027-01-02 02:00,Tanahlaut,1,WASPADA,35,hujan harian ≥50 mm,WASPADA,H+3,74.5,12.8,23.3,20.1,30.5,41.7,74.5,74.6,106.7,5.8,Bajuin 98.2 mm; Bati Bati 96.5 mm; Tambang Ulang 93.1 mm
+2026-12-30 02:00,2027-01-02 02:00,Kota Banjarbaru,1,WASPADA,28,hujan harian ≥50 mm,WASPADA,H+3,55.3,15.4,16.3,27.7,30.5,47.9,55.3,91.0,100.9,2.6,Landasan Ulin 94.4 mm; Cempaka 93.9 mm; Liang Anggang 89.4 mm
+2026-12-30 02:00,2027-01-02 02:00,Balangan,0,AMAN,2,,WASPADA,H+2,55.4,11.6,13.9,33.5,55.4,12.7,19.9,57.8,83.7,3.2,
+2026-12-30 02:00,2027-01-02 02:00,Hulusungai Utara,0,AMAN,1,,WASPADA,H+2,51.4,13.3,15.0,43.2,51.4,13.3,19.9,69.8,81.3,2.3,
+2026-12-30 02:00,2027-01-02 02:00,Baritokuala,0,AMAN,0,,AMAN,H+2,44.5,9.9,14.1,25.5,44.5,20.8,33.7,56.2,74.0,2.8,
+2026-12-30 02:00,2027-01-02 02:00,Kota Banjarmasin,0,AMAN,0,,AMAN,H+3,33.7,11.3,12.7,25.3,26.7,28.2,33.7,64.8,72.9,2.7,
+2026-12-30 02:00,2027-01-02 02:00,Tabalong,0,AMAN,0,,AMAN,H+2,35.5,9.0,12.4,19.0,35.5,12.6,23.2,40.6,59.4,4.0,
