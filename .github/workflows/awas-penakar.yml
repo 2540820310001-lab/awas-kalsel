@@ -2,8 +2,10 @@ name: AWAS Kalsel - Data Pos BWS
 
 on:
   schedule:
-    # 23:41 UTC = 07:41 WITA, setelah hari pengamatan ditutup pukul 07.00 WITA
-    - cron: "41 23 * * *"
+    # 4× sehari, ±18 menit sebelum alert GFS (awas-gfs72 di menit 23):
+    # 23:05, 05:05, 11:05, 17:05 UTC = 07:05, 13:05, 19:05, 01:05 WITA.
+    # Hari pengamatan situs ditutup 07.00 WITA; nilai hari berjalan = akumulasi sejak 07.00.
+    - cron: "5 5,11,17,23 * * *"
   workflow_dispatch:
     inputs:
       arsip:
@@ -37,7 +39,7 @@ jobs:
         run: |
           git config user.name "awas-bot"
           git config user.email "awas-bot@users.noreply.github.com"
-          git add data/penakar/harian data/penakar/pos.csv data/penakar/terkini.json || true
+          git add data/penakar/harian data/penakar/pos.csv data/penakar/terkini.json data/penakar/penakar.geojson || true
           git commit -m "Data pos BWS $(date -u +%Y-%m-%d)" || echo "tidak ada perubahan"
           git pull --rebase -q || true
           git push

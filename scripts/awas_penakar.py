@@ -171,6 +171,65 @@ def ringkas_hujan(p):
             "lewat_ambang": bool((hujan.get(akhir) or 0) >= AMBANG_1H or (len(h3v) == 3 and sum(h3v) >= AMBANG_3H))}
 
 
+def baca_csv(p):
+    fn = HARIAN / f"{p['slug']}.csv"
+    if not fn.exists():
+        return []
+    with fn.open() as f:
+        return list(csv.DictReader(f))
+
+
+def angka(v):
+    try:
+        x = float(v)
+        return x if x == x else None
+    except (TypeError, ValueError):
+        return None
+
+
+def koordinat(p):
+    lat, lon = angka(p.get("lat")), angka(p.get("lon"))
+    if lat is None or lon is None:
+        return None
+    # salah ketik di situs, mis. -33279 / 1147141 untuk -3.3279 / 114.7141
+    while abs(lat) > 90:
+        lat /= 10
+    while abs(lon) > 180:
+        lon /= 10
+    return round(lon, 5), round(lat, 5)
+
+
+def tulis_geojson(pos, terkini):
+    th = {t["slug"]: t for t in terkini}
+    feats = []
+    for p in pos:
+        xy = koordinat(p)
+        if not xy:
+            continue
+        prop = {k: p.get(k) for k in ("nama", "slug", "jenis", "deviceId", "status", "bacaan_terakhir")}
+        prop["url"] = f"{BASE}/Station/Detail/{p['slug']}"
+        if p["slug"] in th:
+            t = th[p["slug"]]
+            prop.update({"hujan_tanggal": t["tanggal"], "hujan_1h": t["hujan_1h"], "hujan_3h": t["hujan_3h"],
+                         "hujan_umur_hari": t["umur_hari"], "lewat_ambang": t["lewat_ambang"]})
+        if "tma" in kelompok(p["jenis"]):
+            rows = [r for r in baca_csv(p) if angka(r.get("tma_rerata_m")) is not None]
+            if rows:
+                r = rows[-1]
+                prev = rows[-2] if len(rows) > 1 else None
+                prop.update({"tma_tanggal": r["tanggal"], "tma_rerata_m": angka(r["tma_rerata_m"]),
+                             "tma_maks_m": angka(r.get("tma_maks_m")),
+                             "tma_umur_hari": (TODAY - date.fromisoformat(r["tanggal"])).days,
+                             "tma_ubah_m": round(angka(r["tma_rerata_m"]) - angka(prev["tma_rerata_m"]), 2)
+                             if prev else None})
+        feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": list(xy)}, "properties": prop})
+    gj = {"type": "FeatureCollection", "dibuat_wita": datetime.now(WITA).strftime("%Y-%m-%d %H:%M"),
+          "ambang_1h": AMBANG_1H, "ambang_3h": AMBANG_3H,
+          "sumber": "BWS Kalimantan III, hkakal3.higertech.com", "features": feats}
+    (OUT / "penakar.geojson").write_text(json.dumps(gj, ensure_ascii=False))
+    return len(feats)
+
+
 def main():
     pos = daftar_pos()
     log(f"pos ditemukan: {len(pos)}")
@@ -203,6 +262,7 @@ def main():
     (OUT / "terkini.json").write_text(json.dumps(
         {"dibuat": datetime.now(WITA).isoformat(timespec="minutes"), "ambang_1h": AMBANG_1H,
          "ambang_3h": AMBANG_3H, "pos": terkini}, indent=1, ensure_ascii=False))
+    log(f"titik di peta: {tulis_geojson(pos, terkini)}")
     for g in gagal:
         log(f"GAGAL {g}")
     lewat = [t for t in terkini if t["lewat_ambang"] and t["umur_hari"] <= 1]

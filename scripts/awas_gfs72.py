@@ -80,6 +80,10 @@ LATEST_CSV = DATA / "latest.csv"
 
 PRECIP = "total_precipitation_surface"
 TANGKAPAN = DATA / "kalibrasi" / "awlr" / "tangkapan_awlr.geojson"
+# Info penakar BWS (EKSPERIMENTAL): hujan teramati pos BWS Kalimantan III, diambil oleh
+# scripts/awas_penakar.py. Ambang 80 mm/hari atau 150 mm/3 hari dari uji 2024–2026:
+# di 6 kab/kota berpenakar, banjir DIBI tertangkap naik dari 11 menjadi 16 dari 20 episode.
+PENAKAR_TERKINI = DATA / "penakar" / "terkini.json"
 
 
 def sungai_info(t72_raw):
@@ -104,6 +108,31 @@ def sungai_info(t72_raw):
     except Exception as e:  # noqa: BLE001 — info eksperimental tidak boleh menggagalkan alert utama
         log(f"Info sungai gagal dihitung: {e}")
         return []
+
+
+def penakar_info():
+    """Pos BWS yang hujan teramatinya melewati ambang (data ≤1 hari). Gagal → {}."""
+    try:
+        if not PENAKAR_TERKINI.exists():
+            log("Info penakar dilewati: data/penakar/terkini.json tidak ada")
+            return {}
+        d = json.loads(PENAKAR_TERKINI.read_text())
+        segar = [p for p in d.get("pos", []) if (p.get("umur_hari") is not None and p["umur_hari"] <= 1)]
+        aktif = [{"slug": p["slug"], "nama": p["nama"], "tanggal": p["tanggal"],
+                  "hujan_1h": p.get("hujan_1h"), "hujan_3h": p.get("hujan_3h")}
+                 for p in segar if p.get("lewat_ambang")]
+        log(f"Info penakar: {len(segar)} pos segar, {len(aktif)} lewat ambang")
+        return {"dibuat": d.get("dibuat"), "ambang_1h": d.get("ambang_1h"), "ambang_3h": d.get("ambang_3h"),
+                "n_pos": len(segar), "aktif": aktif}
+    except Exception as e:  # noqa: BLE001 — info eksperimental tidak boleh menggagalkan alert utama
+        log(f"Info penakar gagal dibaca: {e}")
+        return {}
+
+
+def nama_pos(n):
+    """'PCH LIANG ANGGANG' → 'PCH Liang Anggang'."""
+    return " ".join(w if w in ("PCH", "PDA", "ARR", "AWS", "AWLR", "POS", "ULM") else w.title()
+                    for w in str(n).split())
 
 
 def log(msg):
@@ -341,6 +370,7 @@ def compute():
                           f"bila akumulasi 72 jam ≥{CFG['T72_ANTE_MIN']} mm."),
         "catatan": "Ambang awal, belum dikalibrasi dengan kejadian banjir historis.",
         "sungai": sungai_info(accum(run_raw, mode, 0, 72)),
+        "penakar": penakar_info(),
     }
     return meta, rows, run_utc
 
@@ -387,7 +417,7 @@ def load_previous():
 # ---------------------------------------------------------------------------
 # TELEGRAM
 # ---------------------------------------------------------------------------
-def build_message(meta, rows, prev_status, min_status, force_send=False, prev_sungai=None):
+def build_message(meta, rows, prev_status, min_status, force_send=False, prev_sungai=None, prev_penakar=None):
     naik = [r for r in rows if r["status"] >= min_status
             and r["status"] > prev_status.get(r["wilayah"], 0)]
     turun = [r for r in rows if r["status"] < min_status
@@ -396,7 +426,12 @@ def build_message(meta, rows, prev_status, min_status, force_send=False, prev_su
     sungai = meta.get("sungai", [])
     s_on = [s for s in sungai if s["aktif"] and not prev_sungai.get(s["pos"], False)]
     s_off = [s for s in sungai if not s["aktif"] and prev_sungai.get(s["pos"], False)]
-    if not naik and not turun and not s_on and not s_off and not force_send:
+    pk = meta.get("penakar") or {}
+    pk_aktif = {p["slug"]: p for p in pk.get("aktif", [])}
+    prev_penakar = set(prev_penakar or [])
+    p_on = [p for k, p in pk_aktif.items() if k not in prev_penakar]
+    p_off = sorted(prev_penakar - set(pk_aktif)) if pk else []
+    if not naik and not turun and not s_on and not s_off and not p_on and not p_off and not force_send:
         return None
 
     aktif = [r for r in rows if r["status"] >= 1]
@@ -440,7 +475,17 @@ def build_message(meta, rows, prev_status, min_status, force_send=False, prev_su
         elif s in s_off:
             lines += ["", f"✅ Info {s['nama']}: hujan tangkapan kembali di bawah {s['ambang_mm']} mm "
                           f"({s['t72_mm']} mm)"]
-    lines += ["", "<i>Ambang awal, belum dikalibrasi. Sumber: NOAA GFS via GEE, JAXA GSMaP.</i>"]
+    if pk_aktif:
+        lines += ["", f"🌧️ <b>Info penakar BWS (eksperimental)</b>{' ⬆️' if p_on else ''}",
+                  f"    hujan teramati ≥{pk['ambang_1h']:g} mm/hari atau ≥{pk['ambang_3h']:g} mm/3 hari:"]
+        for p in sorted(pk_aktif.values(), key=lambda p: -(p.get("hujan_3h") or p.get("hujan_1h") or 0)):
+            lines.append(f"  • {nama_pos(p['nama'])}: {p['hujan_1h']} mm ({p['tanggal']}), "
+                         f"3 hari {p['hujan_3h']} mm{' ⬆️' if p in p_on else ''}")
+        lines.append("    hari pengamatan mulai 07.00 WITA; nilai hari ini masih bisa bertambah")
+    elif p_off:
+        lines += ["", "✅ Info penakar BWS: semua pos kembali di bawah ambang"]
+    lines += ["", "<i>Ambang awal, belum dikalibrasi. Sumber: NOAA GFS via GEE, JAXA GSMaP, "
+                  "pos BWS Kalimantan III.</i>"]
     return "\n".join(lines)
 
 
@@ -485,8 +530,9 @@ def main():
     min_status = int(os.environ.get("ALERT_MIN_STATUS", "2"))
     prev_sungai = {s["pos"]: s.get("aktif", False)
                    for s in (prev or {}).get("meta", {}).get("sungai", [])}
+    prev_penakar = [p["slug"] for p in ((prev or {}).get("meta", {}).get("penakar") or {}).get("aktif", [])]
     msg = build_message(meta, rows, prev_status, min_status, force_send=notify_now,
-                        prev_sungai=prev_sungai)
+                        prev_sungai=prev_sungai, prev_penakar=prev_penakar)
     if msg:
         send_telegram(msg)
     else:
