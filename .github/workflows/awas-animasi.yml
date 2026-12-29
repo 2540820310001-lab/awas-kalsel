@@ -1,0 +1,45 @@
+name: AWAS Kalsel - Animasi hujan
+
+on:
+  schedule:
+    # tiap jam, menit ke-35 (GSMaP per jam masuk GEE ±3–4 jam setelah pengamatan)
+    - cron: "35 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: awas-animasi
+  cancel-in-progress: true
+
+jobs:
+  animasi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Buat bingkai animasi
+        env:
+          GEE_SERVICE_ACCOUNT_KEY: ${{ secrets.GEE_SERVICE_ACCOUNT_KEY }}
+          GEE_PROJECT: ee-helioscopejay
+          ACCUM_MODE: auto
+        run: python scripts/awas_animasi.py
+      - name: Terbitkan ke branch data-animasi (tanpa riwayat)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out_animasi
+          git init -q
+          git checkout -q -b data-animasi
+          git config user.name "awas-kalsel-bot"
+          git config user.email "awas-kalsel-bot@users.noreply.github.com"
+          git add .
+          git commit -qm "Animasi hujan $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data-animasi
+          echo "Terbit: https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data-animasi/frames.json"
