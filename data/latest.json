@@ -4,7 +4,7 @@
     "run_gfs_utc": "2026-12-29 06:00",
     "run_gfs_wita": "2026-12-29 14:00",
     "berlaku_sampai_wita": "2027-01-01 14:00",
-    "dibuat_utc": "2026-12-29 15:04",
+    "dibuat_utc": "2026-12-29 15:07",
     "accum_mode": "bucket6h",
     "sumber": [
       "NOAA GFS 0.25° (NOAA/GFS0P25)",
@@ -46,7 +46,88 @@
       "n_pos": 11,
       "aktif": []
     },
-    "kecamatan_teratas": {},
+    "kecamatan_teratas": {
+      "Banjar": [
+        {
+          "kec": "Telaga Bauntung",
+          "status_maks": 2,
+          "t72": 131.1,
+          "puncak": 100.8
+        },
+        {
+          "kec": "Sungai Pinang",
+          "status_maks": 2,
+          "t72": 115.6,
+          "puncak": 83.0
+        },
+        {
+          "kec": "Pengaron",
+          "status_maks": 2,
+          "t72": 110.7,
+          "puncak": 80.8
+        }
+      ],
+      "Hulusungai Selatan": [
+        {
+          "kec": "Padang Batung",
+          "status_maks": 1,
+          "t72": 105.6,
+          "puncak": 76.4
+        },
+        {
+          "kec": "Sungai Raya",
+          "status_maks": 1,
+          "t72": 103.1,
+          "puncak": 75.9
+        },
+        {
+          "kec": "Telaga Langsat",
+          "status_maks": 1,
+          "t72": 92.4,
+          "puncak": 63.8
+        }
+      ],
+      "Hulusungai Tengah": [
+        {
+          "kec": "Haruyan",
+          "status_maks": 1,
+          "t72": 85.3,
+          "puncak": 56.9
+        },
+        {
+          "kec": "Labuan Amas Selatan",
+          "status_maks": 1,
+          "t72": 77.9,
+          "puncak": 50.5
+        },
+        {
+          "kec": "Hantakan",
+          "status_maks": 1,
+          "t72": 81.9,
+          "puncak": 52.7
+        }
+      ],
+      "Tapin": [
+        {
+          "kec": "Bungur",
+          "status_maks": 2,
+          "t72": 122.2,
+          "puncak": 93.3
+        },
+        {
+          "kec": "Hatungun",
+          "status_maks": 2,
+          "t72": 122.7,
+          "puncak": 92.1
+        },
+        {
+          "kec": "Salam Babaris",
+          "status_maks": 2,
+          "t72": 119.0,
+          "puncak": 89.4
+        }
+      ]
+    },
     "kecamatan_catatan": "Kecamatan dengan rata-rata hujan ramalan tertinggi di kab/kota berstatus WASPADA ke atas. Info pendamping, bukan status kecamatan (resolusi GFS ±28 km)."
   },
   "wilayah": [
@@ -68,7 +149,7 @@
       "ante_mean": 3.2,
       "puncak_hari": "H+3",
       "puncak_mm": 102.6,
-      "kec_teratas": ""
+      "kec_teratas": "Telaga Bauntung 131.1 mm; Sungai Pinang 115.6 mm; Pengaron 110.7 mm"
     },
     {
       "wilayah": "Tapin",
@@ -88,7 +169,7 @@
       "ante_mean": 4.3,
       "puncak_hari": "H+3",
       "puncak_mm": 101.8,
-      "kec_teratas": ""
+      "kec_teratas": "Bungur 122.2 mm; Hatungun 122.7 mm; Salam Babaris 119 mm"
     },
     {
       "wilayah": "Hulusungai Selatan",
@@ -108,7 +189,7 @@
       "ante_mean": 4.6,
       "puncak_hari": "H+3",
       "puncak_mm": 90.8,
-      "kec_teratas": ""
+      "kec_teratas": "Padang Batung 105.6 mm; Sungai Raya 103.1 mm; Telaga Langsat 92.4 mm"
     },
     {
       "wilayah": "Hulusungai Tengah",
@@ -128,7 +209,7 @@
       "ante_mean": 4.7,
       "puncak_hari": "H+3",
       "puncak_mm": 68.2,
-      "kec_teratas": ""
+      "kec_teratas": "Haruyan 85.3 mm; Labuan Amas Selatan 77.9 mm; Hantakan 81.9 mm"
     },
     {
       "wilayah": "Tanahbumbu",
