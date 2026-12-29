@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""
+AWAS Kalsel — pengambil data pos BWS Kalimantan III (hkakal3.higertech.com)
+
+Mengambil data HARIAN semua pos telemetri (penakar hujan ARR, duga air AWLR, AWS)
+langsung dari alamat data situs, menggantikan rekaman layar.
+
+Cara kerja:
+  1. Daftar pos: /Home/Markers (pos online) + /Home/GetOfflineStations (pos offline).
+  2. Untuk tiap pos dan tiap tahun: POST /Station/DataTableDetailStation dengan
+     selectedTime=day. Situs mengembalikan satu tahun penuh data harian.
+  3. Disimpan per pos ke data/penakar/harian/<slug>.csv (digabung dengan data lama;
+     tanggal yang sama ditimpa nilai terbaru).
+  4. Ringkasan terkini (hujan 1 hari dan 3 hari terakhir per pos hujan) disimpan ke
+     data/penakar/terkini.json untuk dipakai pesan peringatan.
+
+Tanggal mengikuti situs: hari pengamatan pukul 07.00 s.d. 06.59 WITA esok harinya.
+
+Variabel lingkungan:
+  ARSIP=1        ambil semua tahun sejak TAHUN_AWAL (default 2024); default hanya
+                 tahun berjalan (dan tahun lalu bila bulan Januari)
+  TAHUN_AWAL     default 2024
+
+Permintaan dikirim pelan (jeda 1 detik) agar tidak membebani situs.
+"""
+import csv
+import json
+import os
+import re
+import time
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import requests
+
+BASE = "https://hkakal3.higertech.com"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data" / "penakar"
+HARIAN = OUT / "harian"
+HARIAN.mkdir(parents=True, exist_ok=True)
+
+WITA = timezone(timedelta(hours=8))
+TODAY = datetime.now(WITA).date()
+ARSIP = os.environ.get("ARSIP", "0") == "1"
+TAHUN_AWAL = int(os.environ.get("TAHUN_AWAL", "2024"))
+
+# Ambang uji coba (lihat analisis penakar vs DIBI 2024–2026)
+AMBANG_1H = 80.0   # mm dalam 1 hari
+AMBANG_3H = 150.0  # mm dalam 3 hari
+
+S = requests.Session()
+S.headers.update({"User-Agent": "AWAS-Kalsel/0.2 (riset peringatan dini banjir)"})
+TOKEN = re.compile(r"\b(?:pk|sk|tk)\.[A-Za-z0-9_\-\.]{20,}")
+
+# Kolom yang disimpan per jenis pos (nama situs -> nama CSV)
+KOLOM = {
+    "hujan": [("rainfall", "hujan_mm"), ("intensity", "intensitas")],
+    "tma": [("waterLevelAvg", "tma_rerata_m"), ("waterLevelMin", "tma_min_m"), ("waterLevelMax", "tma_maks_m"),
+            ("debitAvg", "debit_rerata"), ("siaga1", "siaga1"), ("siaga2", "siaga2"), ("siaga3", "siaga3"),
+            ("warningStatus", "status_peringatan")],
+    "aws": [("humidity", "kelembaban"), ("temperature", "suhu"), ("pressure", "tekanan"),
+            ("windSpeedAvg", "angin_rerata"), ("solarRadiation", "radiasi")],
+}
+
+
+def log(m):
+    print(TOKEN.sub("<disensor>", str(m)), flush=True)
+
+
+def get_json(path):
+    time.sleep(1)
+    r = S.get(BASE + path, timeout=30)
+    r.raise_for_status()
+    return r.json()
+
+
+def daftar_pos():
+    pos = {}
+    for it in get_json("/Home/Markers"):
+        sid = it.get("id")
+        if not sid:
+            continue
+        pos[sid] = {"stationId": sid, "slug": it.get("slug"), "nama": it.get("name"), "jenis": it.get("type"),
+                    "deviceId": it.get("deviceId"), "lat": it.get("latitude"), "lon": it.get("longitude"),
+                    "status": it.get("deviceStatus"), "bacaan_terakhir": it.get("lastReading")}
+    for it in get_json("/Home/GetOfflineStations"):
+        sid = it.get("stationId")
+        if not sid:
+            continue
+        p = pos.setdefault(sid, {"stationId": sid, "lat": None, "lon": None})
+        p.update({"slug": it.get("slug") or p.get("slug"), "nama": it.get("stationName") or p.get("nama"),
+                  "jenis": it.get("type") or p.get("jenis"), "deviceId": it.get("deviceId") or p.get("deviceId"),
+                  "status": "offline", "bacaan_terakhir": it.get("lastReadingTime")})
+    return sorted(pos.values(), key=lambda p: (str(p["jenis"]), str(p["nama"])))
+
+
+def harian_setahun(p, tahun):
+    tgl = TODAY.isoformat() if tahun == TODAY.year else f"{tahun}-06-30"
+    form = {"draw": "1", "start": "0", "length": "-1", "search[value]": "", "search[regex]": "false",
+            "stationId": p["stationId"], "deviceId": p["deviceId"], "filterDate": tgl,
+            "selectedTime": "day", "stationType": p["jenis"]}
+    time.sleep(1)
+    r = S.post(f"{BASE}/Station/DataTableDetailStation", data=form, timeout=90,
+               headers={"X-Requested-With": "XMLHttpRequest", "Referer": f"{BASE}/Station/Detail/{p['slug']}"})
+    r.raise_for_status()
+    return r.json().get("data") or []
+
+
+def kelompok(jenis):
+    j = (jenis or "").upper()
+    g = []
+    if "ARR" in j or j == "AWS":
+        g.append("hujan")
+    if "AWLR" in j:
+        g.append("tma")
+    if j == "AWS":
+        g.append("aws")
+    return g
+
+
+def ke_baris(rec, grup):
+    d = (rec.get("readingDate") or "")[:10]
+    if not d:
+        return None
+    row = {"tanggal": d}
+    for g in grup:
+        for src, dst in KOLOM[g]:
+            v = rec.get(src)
+            row[dst] = "" if v is None else v
+    return row
+
+
+def simpan(p, rows, grup):
+    fn = HARIAN / f"{p['slug']}.csv"
+    cols = ["tanggal"] + [dst for g in grup for _, dst in KOLOM[g]]
+    lama = {}
+    if fn.exists():
+        with fn.open() as f:
+            for r in csv.DictReader(f):
+                lama[r["tanggal"]] = r
+    for r in rows:
+        lama[r["tanggal"]] = {**lama.get(r["tanggal"], {}), **r}
+    with fn.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        for d in sorted(lama):
+            w.writerow(lama[d])
+    return len(lama)
+
+
+def ringkas_hujan(p):
+    fn = HARIAN / f"{p['slug']}.csv"
+    if not fn.exists():
+        return None
+    hujan = {}
+    with fn.open() as f:
+        for r in csv.DictReader(f):
+            try:
+                hujan[r["tanggal"]] = float(r.get("hujan_mm") or "nan")
+            except ValueError:
+                pass
+    if not hujan:
+        return None
+    akhir = max(hujan)
+    d_akhir = date.fromisoformat(akhir)
+    h3 = [hujan.get((d_akhir - timedelta(i)).isoformat()) for i in range(3)]
+    h3v = [x for x in h3 if x is not None and x == x]
+    return {"slug": p["slug"], "nama": p["nama"], "lat": p["lat"], "lon": p["lon"], "tanggal": akhir,
+            "umur_hari": (TODAY - d_akhir).days, "hujan_1h": hujan.get(akhir),
+            "hujan_3h": round(sum(h3v), 1) if len(h3v) == 3 else None,
+            "lewat_ambang": bool((hujan.get(akhir) or 0) >= AMBANG_1H or (len(h3v) == 3 and sum(h3v) >= AMBANG_3H))}
+
+
+def main():
+    pos = daftar_pos()
+    log(f"pos ditemukan: {len(pos)}")
+    tahun = list(range(TAHUN_AWAL, TODAY.year + 1)) if ARSIP else (
+        [TODAY.year - 1, TODAY.year] if TODAY.month == 1 else [TODAY.year])
+    with (OUT / "pos.csv").open("w", newline="") as f:
+        cols = ["stationId", "slug", "nama", "jenis", "deviceId", "lat", "lon", "status", "bacaan_terakhir"]
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for p in pos:
+            w.writerow({k: p.get(k) for k in cols})
+
+    gagal = []
+    for p in pos:
+        grup = kelompok(p["jenis"])
+        if not grup or not p.get("slug") or not p.get("deviceId"):
+            log(f"lewati {p.get('nama')} ({p.get('jenis')})")
+            continue
+        rows = []
+        for th in tahun:
+            try:
+                data = harian_setahun(p, th)
+                rows += [r for r in (ke_baris(x, grup) for x in data) if r and r["tanggal"][:4] == str(th)]
+            except Exception as e:  # noqa: BLE001
+                gagal.append(f"{p['slug']} {th}: {type(e).__name__}")
+        n = simpan(p, rows, grup) if rows else 0
+        log(f"{p['jenis']:9s} {p['nama']}: {len(rows)} baris baru, {n} total")
+
+    terkini = [x for x in (ringkas_hujan(p) for p in pos if "hujan" in kelompok(p["jenis"])) if x]
+    (OUT / "terkini.json").write_text(json.dumps(
+        {"dibuat": datetime.now(WITA).isoformat(timespec="minutes"), "ambang_1h": AMBANG_1H,
+         "ambang_3h": AMBANG_3H, "pos": terkini}, indent=1, ensure_ascii=False))
+    for g in gagal:
+        log(f"GAGAL {g}")
+    lewat = [t for t in terkini if t["lewat_ambang"] and t["umur_hari"] <= 1]
+    log(f"pos hujan: {len(terkini)}, lewat ambang hari ini: {[t['nama'] for t in lewat]}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,43 @@
+name: AWAS Kalsel - Data Pos BWS
+
+on:
+  schedule:
+    # 23:41 UTC = 07:41 WITA, setelah hari pengamatan ditutup pukul 07.00 WITA
+    - cron: "41 23 * * *"
+  workflow_dispatch:
+    inputs:
+      arsip:
+        description: "Ambil semua tahun sejak 2024 (1 = ya)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: awas-penakar
+  cancel-in-progress: false
+
+jobs:
+  ambil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Ambil data pos BWS
+        env:
+          ARSIP: ${{ github.event.inputs.arsip || '0' }}
+        run: python scripts/awas_penakar.py
+      - name: Simpan ke repo
+        if: always()
+        run: |
+          git config user.name "awas-bot"
+          git config user.email "awas-bot@users.noreply.github.com"
+          git add data/penakar/harian data/penakar/pos.csv data/penakar/terkini.json || true
+          git commit -m "Data pos BWS $(date -u +%Y-%m-%d)" || echo "tidak ada perubahan"
+          git pull --rebase -q || true
+          git push
