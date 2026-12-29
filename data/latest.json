@@ -4,7 +4,7 @@
     "run_gfs_utc": "2026-12-29 06:00",
     "run_gfs_wita": "2026-12-29 14:00",
     "berlaku_sampai_wita": "2027-01-01 14:00",
-    "dibuat_utc": "2026-12-29 13:37",
+    "dibuat_utc": "2026-12-29 15:04",
     "accum_mode": "bucket6h",
     "sumber": [
       "NOAA GFS 0.25° (NOAA/GFS0P25)",
@@ -45,7 +45,9 @@
       "ambang_3h": 150.0,
       "n_pos": 11,
       "aktif": []
-    }
+    },
+    "kecamatan_teratas": {},
+    "kecamatan_catatan": "Kecamatan dengan rata-rata hujan ramalan tertinggi di kab/kota berstatus WASPADA ke atas. Info pendamping, bukan status kecamatan (resolusi GFS ±28 km)."
   },
   "wilayah": [
     {
@@ -63,9 +65,10 @@
       "h3_max": 102.6,
       "t72_mean": 84.4,
       "t72_max": 134.7,
-      "ante_mean": 3.3,
+      "ante_mean": 3.2,
       "puncak_hari": "H+3",
-      "puncak_mm": 102.6
+      "puncak_mm": 102.6,
+      "kec_teratas": ""
     },
     {
       "wilayah": "Tapin",
@@ -82,9 +85,10 @@
       "h3_max": 101.8,
       "t72_mean": 87.0,
       "t72_max": 132.3,
-      "ante_mean": 4.4,
+      "ante_mean": 4.3,
       "puncak_hari": "H+3",
-      "puncak_mm": 101.8
+      "puncak_mm": 101.8,
+      "kec_teratas": ""
     },
     {
       "wilayah": "Hulusungai Selatan",
@@ -101,9 +105,10 @@
       "h3_max": 90.8,
       "t72_mean": 79.8,
       "t72_max": 120.1,
-      "ante_mean": 4.8,
+      "ante_mean": 4.6,
       "puncak_hari": "H+3",
-      "puncak_mm": 90.8
+      "puncak_mm": 90.8,
+      "kec_teratas": ""
     },
     {
       "wilayah": "Hulusungai Tengah",
@@ -120,9 +125,10 @@
       "h3_max": 68.2,
       "t72_mean": 71.4,
       "t72_max": 99.7,
-      "ante_mean": 4.9,
+      "ante_mean": 4.7,
       "puncak_hari": "H+3",
-      "puncak_mm": 68.2
+      "puncak_mm": 68.2,
+      "kec_teratas": ""
     },
     {
       "wilayah": "Tanahbumbu",
@@ -139,9 +145,10 @@
       "h3_max": 75.8,
       "t72_mean": 62.3,
       "t72_max": 110.6,
-      "ante_mean": 5.5,
+      "ante_mean": 5.4,
       "puncak_hari": "H+3",
-      "puncak_mm": 75.8
+      "puncak_mm": 75.8,
+      "kec_teratas": ""
     },
     {
       "wilayah": "Kota Baru",
@@ -158,9 +165,10 @@
       "h3_max": 55.1,
       "t72_mean": 37.7,
       "t72_max": 87.9,
-      "ante_mean": 9.9,
+      "ante_mean": 9.8,
       "puncak_hari": "H+3",
-      "puncak_mm": 55.1
+      "puncak_mm": 55.1,
+      "kec_teratas": ""
     },
     {
       "wilayah": "Baritokuala",
@@ -179,7 +187,8 @@
       "t72_max": 75.7,
       "ante_mean": 4.2,
       "puncak_hari": "H+3",
-      "puncak_mm": 51.2
+      "puncak_mm": 51.2,
+      "kec_teratas": ""
     },
     {
       "wilayah": "Hulusungai Utara",
@@ -196,9 +205,10 @@
       "h3_max": 36.6,
       "t72_mean": 49.9,
       "t72_max": 64.1,
-      "ante_mean": 7.3,
+      "ante_mean": 7.0,
       "puncak_hari": "H+3",
-      "puncak_mm": 36.6
+      "puncak_mm": 36.6,
+      "kec_teratas": ""
     },
     {
       "wilayah": "Kota Banjarbaru",
@@ -217,7 +227,8 @@
       "t72_max": 62.7,
       "ante_mean": 2.8,
       "puncak_hari": "H+3",
-      "puncak_mm": 37.9
+      "puncak_mm": 37.9,
+      "kec_teratas": ""
     },
     {
       "wilayah": "Balangan",
@@ -234,9 +245,10 @@
       "h3_max": 35.3,
       "t72_mean": 45.6,
       "t72_max": 60.9,
-      "ante_mean": 10.5,
+      "ante_mean": 10.1,
       "puncak_hari": "H+3",
-      "puncak_mm": 35.3
+      "puncak_mm": 35.3,
+      "kec_teratas": ""
     },
     {
       "wilayah": "Kota Banjarmasin",
@@ -255,7 +267,8 @@
       "t72_max": 58.3,
       "ante_mean": 3.3,
       "puncak_hari": "H+3",
-      "puncak_mm": 31.6
+      "puncak_mm": 31.6,
+      "kec_teratas": ""
     },
     {
       "wilayah": "Tanahlaut",
@@ -274,7 +287,8 @@
       "t72_max": 57.2,
       "ante_mean": 6.1,
       "puncak_hari": "H+3",
-      "puncak_mm": 34.8
+      "puncak_mm": 34.8,
+      "kec_teratas": ""
     },
     {
       "wilayah": "Tabalong",
@@ -291,9 +305,10 @@
       "h3_max": 28.1,
       "t72_mean": 44.9,
       "t72_max": 52.7,
-      "ante_mean": 23.7,
+      "ante_mean": 22.7,
       "puncak_hari": "H+3",
-      "puncak_mm": 28.1
+      "puncak_mm": 28.1,
+      "kec_teratas": ""
     }
   ]
 }
