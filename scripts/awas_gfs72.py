@@ -157,6 +157,9 @@ def poligon(gj):
         if not polys:
             return None
         gj = {"type": "MultiPolygon", "coordinates": polys}
+    def dua_d(c):  # buang z: validator ee menolak titik 3 nilai
+        return [round(c[0], 5), round(c[1], 5)] if c and isinstance(c[0], (int, float)) else [dua_d(x) for x in c]
+    gj = {"type": gj["type"], "coordinates": dua_d(gj["coordinates"])}
     try:
         return ee.Geometry(gj, None, False)
     except ee.EEException:

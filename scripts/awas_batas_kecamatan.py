@@ -19,6 +19,7 @@ import zipfile
 from collections import defaultdict
 
 import requests
+from shapely import force_2d
 from shapely.geometry import mapping, shape
 from shapely.ops import unary_union
 
@@ -163,7 +164,7 @@ def main():
     for kab, kec, kd, geom in rows:
         k = norm_kab(kab, kab_names)
         try:
-            groups[(k, kec.title())].append(shape(geom).buffer(0))
+            groups[(k, kec.title())].append(force_2d(shape(geom)).buffer(0))  # BIG menyimpan z = 0
         except Exception:  # noqa: BLE001
             continue
         kode.setdefault((k, kec.title()), kd)
@@ -171,6 +172,8 @@ def main():
     feats = []
     for (kab, kec), parts in sorted(groups.items()):
         g = unary_union(parts).simplify(0.0003, preserve_topology=True)
+        if g.geom_type == "GeometryCollection":  # sisakan bagian poligon saja
+            g = unary_union([x for x in g.geoms if x.geom_type in ("Polygon", "MultiPolygon")])
         if g.is_empty:
             continue
         if kab not in kab_shape:  # nama kab tak cocok: tentukan dari letak titik tengah
