@@ -27,6 +27,8 @@ IRI = "https://iridl.ldeo.columbia.edu/SOURCES/.Models/.NMME"
 LON = (114.25, 116.75)
 LAT = (-4.25, -1.25)
 BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+CADANGAN = ["NCEP-CFSv2", "CanSIP-IC4", "GFDL-SPEAR", "NASA-GEOSS2S", "COLA-RSMAS-CCSM4", "COLA-RSMAS-CESM1",
+            "CanCM4i-IC3", "GEM5.2-NEMO"]
 JALUR_FC = ["FORECAST/.MONTHLY", "FORECAST/.EARLY_MONTH_SAMPLES/.MONTHLY"]
 JALUR_HC = ["HINDCAST/.MONTHLY", "HINDCAST/.EARLY_MONTH_SAMPLES/.MONTHLY"]
 
@@ -38,8 +40,12 @@ def log(m):
 def daftar_model():
     r = requests.get(IRI + "/", timeout=60, headers={"User-Agent": "awas-kalsel/1.0"})
     r.raise_for_status()
-    nama = sorted(set(re.findall(r'href="\.([A-Za-z0-9_\-]+)/"', r.text)))
-    nama = [n for n in nama if n.upper() not in ("ENSEMBLE", "ENSMEAN") and not n.startswith("_")]
+    nama = set(re.findall(r'href="\.([A-Za-z0-9_\-\.]+)/"', r.text))
+    nama |= set(re.findall(r'\.NMME/\.([A-Za-z0-9_\-\.]+)/', r.text))
+    if not nama:
+        log("  contoh tautan di halaman: " + str(re.findall(r'href="([^"]+)"', r.text)[:40]))
+        nama = set(CADANGAN)
+    nama = sorted(n for n in nama if n.upper() not in ("ENSEMBLE", "ENSMEAN") and not n.startswith("_"))
     log(f"Model di IRI NMME: {nama}")
     return nama
 
