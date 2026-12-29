@@ -178,6 +178,7 @@ TMA_P_SANGAT = 0.98        # → "sangat tinggi"
 TMA_NAIK_CEPAT_M = 0.5     # kenaikan rerata harian (m/hari)
 TMA_MIN_HARI = 120         # hari data sah minimal untuk acuan
 TMA_HARI_MACET = 3         # hari berturut-turut tanpa variasi → sensor diragukan
+# catatan: lonjakan >2 m/hari dengan rentang harian <0,2 m juga dianggap sensor diragukan
 
 
 def _persentil(xs, p):
@@ -212,7 +213,10 @@ def ringkas_tma(p):
     p90, p98 = _persentil(acuan, TMA_P_TINGGI), _persentil(acuan, TMA_P_SANGAT)
     out.update({"n_acuan": len(acuan), "p90_m": round(p90, 2), "p98_m": round(p98, 2)})
     macet = len(v) >= TMA_HARI_MACET and all(datar(x) for x in v[-TMA_HARI_MACET:])
-    if macet or abs(v[-1][1] - med) > batas:
+    # lonjakan tak wajar: naik/turun >2 m dari hari data sebelumnya tetapi nyaris rata sepanjang hari
+    # (pola pergeseran datum/sensor, bukan banjir yang naik bertahap)
+    lonjak = abs(out["ubah_m"]) > 2.0 and (v[-1][3] - v[-1][2]) < 0.2
+    if macet or lonjak or abs(v[-1][1] - med) > batas:
         out["kelas"] = "diragukan"
     elif v[-1][1] >= p98:
         out["kelas"] = "sangat_tinggi"
