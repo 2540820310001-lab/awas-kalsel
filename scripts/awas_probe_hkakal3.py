@@ -111,6 +111,17 @@ def main():
             say(f"[potongan GUID {i}] {s}")
         for i, s in enumerate(snippets(html, r"(?i)\$\.ajax|fetch\(|url\s*:", 5, 100, 300)):
             say(f"[potongan ajax {i}] {s}")
+
+    # 1b. Semua alamat permintaan di halaman (untuk mencari daftar pos)
+    for path in ("/", "/Home/TabelMonitoring", "/Station/Detail/pch-mangunang"):
+        try:
+            h = get(BASE + path).text
+            urls = sorted(set(re.findall(r"""['"](/[A-Z][A-Za-z]+/[A-Za-z][A-Za-z0-9_]+)['"?]""", h)))
+            say(f"alamat di {path}: {urls}")
+            for i, sn in enumerate(snippets(h, r"(?i)arr-table|awlr-table|aws-table", 2, 50, 600)):
+                say(f"[potongan tabel {path} {i}] {sn}")
+        except Exception as e:  # noqa: BLE001
+            say(f"gagal {path}: {type(e).__name__}")
     say(f"slug total: {sorted(slugs)[:80]}")
 
     # 2. Detail tiap pos
