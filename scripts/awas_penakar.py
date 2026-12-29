@@ -27,6 +27,7 @@ import csv
 import json
 import os
 import re
+import statistics
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -171,6 +172,58 @@ def ringkas_hujan(p):
             "lewat_ambang": bool((hujan.get(akhir) or 0) >= AMBANG_1H or (len(h3v) == 3 and sum(h3v) >= AMBANG_3H))}
 
 
+# --- Muka air: BWS tidak mengisi ambang siaga1–3, jadi dipakai acuan statistik arsip pos sendiri ---
+TMA_P_TINGGI = 0.90        # persentil TMA rerata harian → "tinggi"
+TMA_P_SANGAT = 0.98        # → "sangat tinggi"
+TMA_NAIK_CEPAT_M = 0.5     # kenaikan rerata harian (m/hari)
+TMA_MIN_HARI = 120         # hari data sah minimal untuk acuan
+TMA_HARI_MACET = 3         # hari berturut-turut tanpa variasi → sensor diragukan
+
+
+def _persentil(xs, p):
+    xs = sorted(xs)
+    k = (len(xs) - 1) * p
+    i = int(k)
+    return xs[i] + (xs[min(i + 1, len(xs) - 1)] - xs[i]) * (k - i)
+
+
+def ringkas_tma(p):
+    """Kelas muka air terkini terhadap acuan statistik arsip pos (bukan ambang siaga resmi BWS)."""
+    v = []
+    for r in baca_csv(p):
+        a, mn, mx = angka(r.get("tma_rerata_m")), angka(r.get("tma_min_m")), angka(r.get("tma_maks_m"))
+        if a is not None and mn is not None and mx is not None:
+            v.append((r["tanggal"], a, mn, mx))
+    if len(v) < 2:
+        return None
+    datar = lambda x: x[3] - x[2] < 0.005  # noqa: E731 — sensor tidak berubah sepanjang hari
+    acuan = [x[1] for x in v[:-3] if not datar(x)]
+    out = {"slug": p["slug"], "nama": p["nama"], "tanggal": v[-1][0],
+           "umur_hari": (TODAY - date.fromisoformat(v[-1][0])).days,
+           "rerata_m": v[-1][1], "maks_m": v[-1][3], "ubah_m": round(v[-1][1] - v[-2][1], 2),
+           "n_acuan": 0, "p90_m": None, "p98_m": None, "naik_cepat": False}
+    if len(acuan) < TMA_MIN_HARI:
+        out["kelas"] = "data_kurang"
+        return out
+    med = statistics.median(acuan)
+    mad = statistics.median(abs(x - med) for x in acuan) or 0.05
+    batas = 8 * 1.4826 * mad
+    acuan = [x for x in acuan if abs(x - med) <= batas]
+    p90, p98 = _persentil(acuan, TMA_P_TINGGI), _persentil(acuan, TMA_P_SANGAT)
+    out.update({"n_acuan": len(acuan), "p90_m": round(p90, 2), "p98_m": round(p98, 2)})
+    macet = len(v) >= TMA_HARI_MACET and all(datar(x) for x in v[-TMA_HARI_MACET:])
+    if macet or abs(v[-1][1] - med) > batas:
+        out["kelas"] = "diragukan"
+    elif v[-1][1] >= p98:
+        out["kelas"] = "sangat_tinggi"
+    elif v[-1][1] >= p90:
+        out["kelas"] = "tinggi"
+    else:
+        out["kelas"] = "normal"
+    out["naik_cepat"] = out["kelas"] != "diragukan" and out["ubah_m"] >= TMA_NAIK_CEPAT_M
+    return out
+
+
 def baca_csv(p):
     fn = HARIAN / f"{p['slug']}.csv"
     if not fn.exists():
@@ -200,8 +253,9 @@ def koordinat(p):
     return round(lon, 5), round(lat, 5)
 
 
-def tulis_geojson(pos, terkini):
+def tulis_geojson(pos, terkini, tma=None):
     th = {t["slug"]: t for t in terkini}
+    tm = {t["slug"]: t for t in (tma or [])}
     feats = []
     for p in pos:
         xy = koordinat(p)
@@ -223,6 +277,10 @@ def tulis_geojson(pos, terkini):
                              "tma_umur_hari": (TODAY - date.fromisoformat(r["tanggal"])).days,
                              "tma_ubah_m": round(angka(r["tma_rerata_m"]) - angka(prev["tma_rerata_m"]), 2)
                              if prev else None})
+            if p["slug"] in tm:
+                t = tm[p["slug"]]
+                prop.update({"tma_kelas": t["kelas"], "tma_p90_m": t["p90_m"], "tma_p98_m": t["p98_m"],
+                             "tma_naik_cepat": t["naik_cepat"], "tma_n_acuan": t["n_acuan"]})
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": list(xy)}, "properties": prop})
     gj = {"type": "FeatureCollection", "dibuat_wita": datetime.now(WITA).strftime("%Y-%m-%d %H:%M"),
           "ambang_1h": AMBANG_1H, "ambang_3h": AMBANG_3H,
@@ -263,7 +321,16 @@ def main():
     (OUT / "terkini.json").write_text(json.dumps(
         {"dibuat": datetime.now(WITA).isoformat(timespec="minutes"), "ambang_1h": AMBANG_1H,
          "ambang_3h": AMBANG_3H, "pos": terkini}, indent=1, ensure_ascii=False))
-    log(f"titik di peta: {tulis_geojson(pos, terkini)}")
+    tma = [x for x in (ringkas_tma(p) for p in pos if "tma" in kelompok(p["jenis"])) if x]
+    (OUT / "terkini_tma.json").write_text(json.dumps(
+        {"dibuat": datetime.now(WITA).isoformat(timespec="minutes"),
+         "acuan": (f"Persentil {int(TMA_P_TINGGI * 100)} dan {int(TMA_P_SANGAT * 100)} TMA rerata harian "
+                   f"arsip pos sejak {TAHUN_AWAL}; bukan ambang siaga resmi BWS (tidak tersedia di data BWS)"),
+         "naik_cepat_m": TMA_NAIK_CEPAT_M, "pos": tma}, indent=1, ensure_ascii=False))
+    for t in tma:
+        log(f"TMA {t['nama']}: {t['rerata_m']} m ({t['tanggal']}), p90 {t['p90_m']}, p98 {t['p98_m']} → "
+            f"{t['kelas']}{' NAIK CEPAT' if t['naik_cepat'] else ''}")
+    log(f"titik di peta: {tulis_geojson(pos, terkini, tma)}")
     for g in gagal:
         log(f"GAGAL {g}")
     lewat = [t for t in terkini if t["lewat_ambang"] and t["umur_hari"] <= 1]

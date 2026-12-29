@@ -1,0 +1,33 @@
+name: AWAS Kalsel - Penjaga data
+
+on:
+  schedule:
+    # tiap jam, menit ke-50 (setelah alert :23, sel :43, penakar :05)
+    - cron: "50 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write   # memicu ulang workflow yang datanya basi
+  issues: write    # membuka/menutup issue "AWAS penjaga: data basi"
+
+concurrency:
+  group: awas-penjaga
+  cancel-in-progress: false
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Cek kesegaran data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+        run: python scripts/awas_penjaga.py
