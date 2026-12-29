@@ -15,7 +15,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import ee
-import requests
+import numpy as np
+from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from awas_gfs72 import detect_accum_mode, init_ee, log, p_at  # noqa: E402
@@ -34,51 +35,71 @@ WARNA = ["#a6dcf7", "#4fb3ec", "#1f78d1", "#2ca25f", "#f2c12e", "#e66b1f", "#b32
 LABEL = ["0,5–1", "1–2", "2–5", "5–10", "10–20", "20–50", "≥50"]
 
 
-def kelaskan(rate):
-    """mm/jam → citra RGB berkelas, transparan di bawah 0,5 mm/jam."""
-    k = ee.Image(0)
-    for i, b in enumerate(KELAS):
-        k = k.where(rate.gte(b), i + 1)
-    k = k.updateMask(k.gt(0))
-    return k.visualize(min=1, max=len(KELAS), palette=[w.lstrip("#") for w in WARNA])
+TINGGI_PX = round(LEBAR_PX * (UTARA - SELATAN) / (TIMUR - BARAT))
+GRID = {"dimensions": {"width": LEBAR_PX, "height": TINGGI_PX},
+        "affineTransform": {"scaleX": (TIMUR - BARAT) / LEBAR_PX, "shearX": 0, "translateX": BARAT,
+                            "shearY": 0, "scaleY": -(UTARA - SELATAN) / TINGGI_PX, "translateY": UTARA},
+        "crsCode": "EPSG:4326"}
+RGBA = np.array([[0, 0, 0, 0]] + [[int(w[i:i + 2], 16) for i in (1, 3, 5)] + [215] for w in WARNA], dtype=np.uint8)
 
 
-def thumb(img, path):
-    region = ee.Geometry.Rectangle([BARAT, SELATAN, TIMUR, UTARA], None, False)
-    url = img.getThumbURL({"region": region, "dimensions": LEBAR_PX, "format": "png", "crs": "EPSG:4326"})
+def gambar(rate, path):
+    """mm/jam → PNG berkelas, transparan di bawah 0,5 mm/jam. Dihitung dengan computePixels
+    (izin komputasi biasa), lalu diwarnai di sini, jadi tidak perlu izin thumbnails EE."""
     for i in range(3):
         try:
-            r = requests.get(url, timeout=120)
-            r.raise_for_status()
-            path.write_bytes(r.content)
-            return True
-        except requests.RequestException as e:
-            log(f"  unduh {path.name} gagal ({e.__class__.__name__}), coba lagi")
+            arr = ee.data.computePixels({"expression": rate.rename("r").unmask(0).toFloat(),
+                                         "fileFormat": "NUMPY_NDARRAY", "grid": GRID})
+            r = np.nan_to_num(arr["r"].astype(float))
+            k = np.digitize(r, KELAS)  # 0 = di bawah 0,5 mm/jam
+            Image.fromarray(RGBA[k], "RGBA").save(path, optimize=True)
+            return float(r.max())
+        except Exception as e:  # noqa: BLE001
+            log(f"  {path.name} gagal ({e.__class__.__name__}: {str(e)[:120]}), coba lagi")
             time.sleep(3 * (i + 1))
-    return False
+    return None
+
+
+SUMBER_OBS = [  # (koleksi, band, menit per citra); dipilih yang paling baru
+    ("JAXA/GPM_L3/GSMaP/v8/operational", "hourlyPrecipRate", 60),
+    ("NASA/GPM_L3/IMERG_V07", "precipitation", 30),
+]
 
 
 def bingkai_gsmap():
+    """Hujan teramati per jam, 24 jam terakhir yang tersedia, dari sumber satelit paling baru di GEE."""
     now = ee.Date(int(time.time() * 1000))
-    for cid in ("JAXA/GPM_L3/GSMaP/v8/operational", "JAXA/GPM_L3/GSMaP/v7/operational"):
-        col = (ee.ImageCollection(cid).filterDate(now.advance(-3, "day"), now)
-               .select("hourlyPrecipRate").sort("system:time_start", False).limit(JAM_LALU))
+    terbaik = None
+    for cid, band, menit in SUMBER_OBS:
         try:
-            waktu = col.aggregate_array("system:time_start").getInfo()
+            t = (ee.ImageCollection(cid).filterDate(now.advance(-5, "day"), now)
+                 .aggregate_max("system:time_start").getInfo())
         except ee.EEException as e:
-            log(f"Lewati {cid}: {e}")
+            log(f"Lewati {cid}: {str(e)[:100]}")
             continue
-        if waktu:
-            log(f"GSMaP: {cid}, {len(waktu)} jam, terakhir "
-                f"{datetime.fromtimestamp(max(waktu) / 1000, WITA):%d %b %H.%M} WITA")
-            out = []
-            for t in sorted(waktu):
-                img = ee.Image(col.filter(ee.Filter.eq("system:time_start", t)).first())
-                # time_start = awal jam pengamatan; label pada akhir jam
-                akhir = datetime.fromtimestamp(t / 1000, timezone.utc) + timedelta(hours=1)
-                out.append(("obs", akhir, img.resample("bilinear")))
-            return out, cid
-    raise RuntimeError("GSMaP tidak tersedia")
+        if t:
+            log(f"Pengamatan {cid}: citra terakhir {datetime.fromtimestamp(t / 1000, WITA):%d %b %H.%M} WITA")
+            if terbaik is None or t > terbaik[3]:
+                terbaik = (cid, band, menit, t)
+    if not terbaik:
+        raise RuntimeError("Tidak ada data hujan satelit")
+    cid, band, menit, t_akhir = terbaik
+    akhir_jam = datetime.fromtimestamp(t_akhir / 1000, timezone.utc).replace(minute=0, second=0, microsecond=0)
+    if menit == 30:  # dua citra setengah jam → rata-rata mm/jam untuk jam itu
+        akhir_jam = (datetime.fromtimestamp(t_akhir / 1000, timezone.utc) + timedelta(minutes=30)).replace(
+            minute=0, second=0, microsecond=0)
+    else:
+        akhir_jam += timedelta(hours=1)
+    col = ee.ImageCollection(cid).select(band)
+    out = []
+    for j in range(JAM_LALU, 0, -1):
+        akhir = akhir_jam - timedelta(hours=j - 1)
+        awal = akhir - timedelta(hours=1)
+        img = (col.filterDate(awal.strftime("%Y-%m-%dT%H:%M:%S"), akhir.strftime("%Y-%m-%dT%H:%M:%S"))
+               .mean().setDefaultProjection(ee.Image(col.first()).projection()))
+        out.append(("obs", akhir, img.resample("bilinear")))
+    log(f"Dipakai {cid}: {JAM_LALU} jam s.d. {akhir_jam.astimezone(WITA):%d %b %H.%M} WITA")
+    return out, cid
 
 
 def run_gfs():
@@ -127,8 +148,10 @@ def main():
     def kerja(item):
         jenis, akhir, rate = item
         nama = f"{jenis}_{akhir:%Y%m%d%H}.png"
-        ok = thumb(kelaskan(rate), OUT / nama)
-        return {"file": nama, "jenis": "pengamatan" if jenis == "obs" else "ramalan",
+        maks = gambar(rate, OUT / nama)
+        ok = maks is not None
+        return {"maks_mm_jam": round(maks, 1) if ok else None,
+                "file": nama, "jenis": "pengamatan" if jenis == "obs" else "ramalan",
                 "waktu_utc": akhir.strftime("%Y-%m-%dT%H:%MZ"),
                 "waktu_wita": akhir.astimezone(WITA).strftime("%Y-%m-%d %H:%M"),
                 "satuan": "mm/jam" if jenis == "obs" else f"mm/jam (rata-rata {LANGKAH_GFS} jam)"} if ok else None
@@ -144,6 +167,9 @@ def main():
         "sumber_ramalan": "NOAA GFS 0.25° (NOAA/GFS0P25)",
         "run_gfs_wita": run_utc.astimezone(WITA).strftime("%Y-%m-%d %H:%M"),
         "pengamatan_terakhir_wita": obs[-1][1].astimezone(WITA).strftime("%Y-%m-%d %H:%M"),
+        # jeda antara pengamatan terakhir dan bingkai ramalan pertama (data satelit di GEE bisa tertinggal)
+        "jeda_jam": round(((gfs[0][1] - timedelta(hours=LANGKAH_GFS)) - obs[-1][1]).total_seconds() / 3600, 1)
+        if gfs else None,
         "legenda": [{"warna": w, "label": lb} for w, lb in zip(WARNA, LABEL)],
         "frames": frames,
     }
