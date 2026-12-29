@@ -1,0 +1,27 @@
+name: AWAS ambil batas kecamatan (BIG)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  batas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests shapely
+      - name: Ambil batas kecamatan
+        run: python scripts/awas_batas_kecamatan.py
+      - name: Simpan hasil ke repo
+        run: |
+          git config user.name "awas-bot"
+          git config user.email "awas-bot@users.noreply.github.com"
+          git add data/static/batas_kecamatan_kalsel.geojson data/static/batas_kecamatan_kalsel.md
+          git commit -m "Batas kecamatan Kalsel" || echo "tidak ada perubahan"
+          git pull --rebase -q && git push
