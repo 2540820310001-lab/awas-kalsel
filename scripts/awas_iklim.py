@@ -160,7 +160,34 @@ def mjo_bom(hari=90):
             out.append({"t": f"{a[0]}-{int(a[1]):02d}-{int(a[2]):02d}", "rmm1": round(r1, 2), "rmm2": round(r2, 2),
                         "fase": fase, "amp": round(amp, 2)})
     log(f"MJO BOM: {len(out)} hari" + (f", terakhir {out[-1]}" if out else " (gagal diambil)"))
+    if not out:
+        out = mjo_romi()
     return out[-hari:]
+
+
+def fase_rmm(r1, r2):
+    """Fase 1–8 dari sudut (RMM1, RMM2), konvensi Wheeler & Hendon (2004)."""
+    import math
+    sudut = math.degrees(math.atan2(r2, r1)) % 360
+    return int(((sudut - 180) % 360) // 45) + 1
+
+
+def mjo_romi():
+    """Cadangan: ROMI real-time NOAA PSL (Kiladis dkk. 2014). RMM1 ≈ PC2, RMM2 ≈ −PC1."""
+    t = ambil("https://psl.noaa.gov/mjo/mjoindex/romi.cpcolr.1x.txt")
+    out = []
+    for ln in (t or "").splitlines():
+        a = ln.split()
+        if len(a) >= 7 and a[0].isdigit() and len(a[0]) == 4:
+            try:
+                pc1, pc2, amp = float(a[4]), float(a[5]), float(a[6])
+            except ValueError:
+                continue
+            r1, r2 = pc2, -pc1
+            out.append({"t": f"{a[0]}-{int(a[1]):02d}-{int(a[2]):02d}", "rmm1": round(r1, 2), "rmm2": round(r2, 2),
+                        "fase": fase_rmm(r1, r2), "amp": round(amp, 2), "indeks": "ROMI (NOAA PSL)"})
+    log(f"MJO ROMI PSL: {len(out)} hari" + (f", terakhir {out[-1]}" if out else " (gagal diambil)"))
+    return out
 
 
 # --------------------------------------------------------------------------- Hujan Kalsel (CHIRPS)
@@ -333,7 +360,7 @@ def main():
                 "sumber": "Dihitung dari NOAA OISST v2.1 (anomali thd 1971–2000), rata-rata 4 minggu"},
         "mjo": {"terakhir": mjo[-1] if mjo else None, "seri": mjo,
                 "catatan": "Fase 4–5 = pusat MJO di atas Benua Maritim (Kalimantan); bila amplitudo ≥1, hujan lebat lebih mungkin.",
-                "sumber": "Bureau of Meteorology Australia (RMM)"},
+                "sumber": (mjo[-1].get("indeks") if mjo and mjo[-1].get("indeks") else "Bureau of Meteorology Australia (RMM)")},
         "ramalan_resmi": RAMALAN_RESMI,
         "chirps_sampai": chirps_akhir,
     }
