@@ -19,6 +19,78 @@
 - [potongan tabel /Home/TabelMonitoring 1] -0 w-100" id="awlr-table"> <thead class="bg-light"> <tr> <th class="text-center" data-i18n="label.noDot">NO.</th> <th data-i18n="label.stationName">NAMA POS</th> <th class="text-center text-nowrap" data-i18n="label.loggerId">ID LOGGER</th> <th data-i18n="tabulasi.col.location">LOKASI</th> <th data-i18n=
 - GET https://hkakal3.higertech.com/Station/Detail/pch-mangunang -> 200, 146786 byte
 - alamat di /Station/Detail/pch-mangunang: ['/Account/Login', '/ManualBook/ShowModalUpload', '/ManualBook/ShowModalUploadShp', '/Station/DataTableDetailStation']
+- GET https://hkakal3.higertech.com/ -> 200, 81941 byte
+- skrip di /: ['/js/app.min.js', '/js/global.min.js?v=<disensor>', '/js/head.min.js', '/js/pages/dashbord2/config/dashboard.config.min.js?v=<disensor>', '/js/pages/dashbord2/config/dashboard.constants.min.js?v=<disensor>', '/js/pages/dashbord2/dashboard2.init.min.js?v=<disensor>', '/js/pages/dashbord2/i18n/dashboard.dict.min.js?v=<disensor>', '/js/pages/dashbord2/modules/animation.module.min.js?v=<disensor>', '/js/pages/dashbord2/modules/cctv.module.min.js?v=<disensor>', '/js/pages/dashbord2/modules/chart.module.min.js?v=<disensor>', '/js/pages/dashbord2/modules/map.module.min.js?v=<disensor>', '/js/pages/dashbord2/modules/ow-animation.module.min.js?v=<disensor>', '/js/pages/dashbord2/modules/popup.module.min.js?v=<disensor>', '/js/pages/dashbord2/modules/station.module.min.js?v=<disensor>', '/js/pages/dashbord2/utils/app-i18n.min.js?v=<disensor>', '/js/pages/dashbord2/utils/dashboard.api.min.js?v=<disensor>', '/js/pages/dashbord2/utils/dashboard.helpers.min.js?v=<disensor>', '/js/shared/ews-realtime.min.js?v=<disensor>', '/js/shared/station-marker.config.min.js?v=<disensor>', '/js/vendor.min.js?v=<disensor>', '/lib/axios/axios.min.js', '/lib/d3/d3.min.js', '/lib/datatables.net-bs5/js/dataTables.bootstrap5.min.js', '/lib/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js', '/lib/datatables.net-responsive/js/dataTables.responsive.min.js', '/lib/datatables.net/js/jquery.dataTables.min.js', '/lib/highcharts/es5/highcharts.js', '/lib/jquery/jquery.min.js?v=<disensor>', '/lib/leaflet-switch-basemap/src/main.eb127ecea7b7559c70ac.js', '/lib/leaflet/leaflet.js', '/lib/magnific-popup/jquery.magnific-popup.min.js', '/lib/mapbox-gl-leaflet/leaflet-mapbox-gl.js', '/lib/mapbox-gl/mapbox-gl.js', '/lib/moment-timezone/builds/moment-timezone-with-data.min.js', '/lib/moment/min/moment-with-locales.min.js', '/lib/owl.carousel2/owl.carousel.min.js', '/lib/sweetalert2/sweetalert2.all.min.js', '/lib/topojson/topojson.min.js']
+- GET https://hkakal3.higertech.com/js/app.min.js -> 200, 19434 byte
+-   alamat di /js/app.min.js: []
+- GET https://hkakal3.higertech.com/js/global.min.js?v=<disensor> -> 200, 3294 byte
+-   alamat di /js/global.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/js/head.min.js -> 200, 158 byte
+-   alamat di /js/head.min.js: []
+- GET https://hkakal3.higertech.com/js/pages/dashbord2/config/dashboard.config.min.js?v=<disensor> -> 200, 3210 byte
+-   alamat di /js/pages/dashbord2/config/dashboard.config.min.js?v=<disensor>: ['/Home/River', '/RiverArea/GetAllRiverArea']
+- GET https://hkakal3.higertech.com/js/pages/dashbord2/config/dashboard.constants.min.js?v=<disensor> -> 200, 2835 byte
+-   alamat di /js/pages/dashbord2/config/dashboard.constants.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/js/pages/dashbord2/dashboard2.init.min.js?v=<disensor> -> 200, 18612 byte
+-   alamat di /js/pages/dashbord2/dashboard2.init.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/js/pages/dashbord2/modules/animation.module.min.js?v=<disensor> -> 200, 15882 byte
+-   alamat di /js/pages/dashbord2/modules/animation.module.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/js/pages/dashbord2/modules/cctv.module.min.js?v=<disensor> -> 200, 9975 byte
+-   alamat di /js/pages/dashbord2/modules/cctv.module.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/js/pages/dashbord2/modules/chart.module.min.js?v=<disensor> -> 200, 37341 byte
+-   alamat di /js/pages/dashbord2/modules/chart.module.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/js/pages/dashbord2/modules/map.module.min.js?v=<disensor> -> 200, 37693 byte
+-   alamat di /js/pages/dashbord2/modules/map.module.min.js?v=<disensor>: ['/Home/River', '/RiverArea/GetAllRiverArea', '/Station/Detail']
+- GET https://hkakal3.higertech.com/js/pages/dashbord2/modules/ow-animation.module.min.js?v=<disensor> -> 200, 12195 byte
+-   alamat di /js/pages/dashbord2/modules/ow-animation.module.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/js/pages/dashbord2/modules/popup.module.min.js?v=<disensor> -> 200, 49069 byte
+-   alamat di /js/pages/dashbord2/modules/popup.module.min.js?v=<disensor>: ['/Station/Detail']
+- GET https://hkakal3.higertech.com/js/pages/dashbord2/modules/station.module.min.js?v=<disensor> -> 200, 92759 byte
+-   alamat di /js/pages/dashbord2/modules/station.module.min.js?v=<disensor>: ['/Station/Detail']
+- GET https://hkakal3.higertech.com/js/pages/dashbord2/utils/dashboard.api.min.js?v=<disensor> -> 200, 9780 byte
+-   alamat di /js/pages/dashbord2/utils/dashboard.api.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/js/pages/dashbord2/utils/dashboard.helpers.min.js?v=<disensor> -> 200, 15105 byte
+-   alamat di /js/pages/dashbord2/utils/dashboard.helpers.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/js/shared/ews-realtime.min.js?v=<disensor> -> 200, 4594 byte
+-   alamat di /js/shared/ews-realtime.min.js?v=<disensor>: ['/SmartEarlyWarningSystem/Ews']
+- GET https://hkakal3.higertech.com/js/shared/station-marker.config.min.js?v=<disensor> -> 200, 7956 byte
+-   alamat di /js/shared/station-marker.config.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/js/vendor.min.js?v=<disensor> -> 200, 346036 byte
+-   alamat di /js/vendor.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/lib/axios/axios.min.js -> 200, 33621 byte
+-   alamat di /lib/axios/axios.min.js: []
+- GET https://hkakal3.higertech.com/lib/d3/d3.min.js -> 200, 248314 byte
+-   alamat di /lib/d3/d3.min.js: []
+- GET https://hkakal3.higertech.com/lib/owl.carousel2/owl.carousel.min.js -> 200, 42743 byte
+-   alamat di /lib/owl.carousel2/owl.carousel.min.js: []
+- GET https://hkakal3.higertech.com/lib/topojson/topojson.min.js -> 200, 20968 byte
+-   alamat di /lib/topojson/topojson.min.js: []
+- GET https://hkakal3.higertech.com/Home/TabelMonitoring -> 200, 82042 byte
+- skrip di /Home/TabelMonitoring: ['/js/app.min.js', '/js/global.min.js?v=<disensor>', '/js/head.min.js', '/js/pages/dashbord2/i18n/dashboard.dict.min.js?v=<disensor>', '/js/pages/dashbord2/utils/app-i18n.min.js?v=<disensor>', '/js/pages/tabulasi.min.js?v=<disensor>', '/js/shared/ews-realtime.min.js?v=<disensor>', '/js/shared/station-marker.config.min.js?v=<disensor>', '/js/vendor.min.js', '/lib/axios/axios.min.js', '/lib/datatables.net-bs5/js/dataTables.bootstrap5.min.js', '/lib/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js', '/lib/datatables.net-responsive/js/dataTables.responsive.min.js', '/lib/datatables.net/js/jquery.dataTables.min.js', '/lib/jquery/jquery.min.js', '/lib/leaflet-switch-basemap/src/main.eb127ecea7b7559c70ac.js', '/lib/leaflet/leaflet.js', '/lib/magnific-popup/jquery.magnific-popup.min.js', '/lib/mapbox-gl-leaflet/leaflet-mapbox-gl.js', '/lib/mapbox-gl/mapbox-gl.js', '/lib/moment/min/moment.min.js', '/lib/selectize/js/standalone/selectize.min.js', '/lib/sweetalert2/sweetalert2.all.min.js', '/lib/tippy.js/tippy.all.min.js', '/lib/viewerjs/viewer.min.js?v=<disensor>']
+- GET https://hkakal3.higertech.com/js/app.min.js -> 200, 19434 byte
+-   alamat di /js/app.min.js: []
+- GET https://hkakal3.higertech.com/js/global.min.js?v=<disensor> -> 200, 3294 byte
+-   alamat di /js/global.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/js/head.min.js -> 200, 158 byte
+-   alamat di /js/head.min.js: []
+- GET https://hkakal3.higertech.com/js/pages/tabulasi.min.js?v=<disensor> -> 200, 101955 byte
+-   alamat di /js/pages/tabulasi.min.js?v=<disensor>: ['/Cctv/GetListCctv', '/Home/GetArrLastReading', '/Home/GetAwlrArrLastReading', '/Home/GetAwlrLastReading', '/Home/GetAwsLastReading', '/Home/GetDatatableArrLastReading', '/Home/GetDatatableAvwrLastReading', '/Home/GetDatatableAwlrArrLastReading', '/Home/GetDatatableAwlrLastReading', '/Home/GetDatatableAwlrTmatLastReading', '/Home/GetDatatableAwsLastReading', '/Home/GetDatatableFlowMeterLastReading', '/Home/GetDatatableOwLastReading', '/Home/GetDatatablePiezometerLastReading', '/Home/GetDatatableVnotchLastReading', '/Home/GetDatatableWqmsLastReading', '/Home/GetFlowMeterLastReading', '/Home/Markers', '/RiverArea/GetAllRiverArea', '/Station/Detail']
+- GET https://hkakal3.higertech.com/js/shared/ews-realtime.min.js?v=<disensor> -> 200, 4594 byte
+-   alamat di /js/shared/ews-realtime.min.js?v=<disensor>: ['/SmartEarlyWarningSystem/Ews']
+- GET https://hkakal3.higertech.com/js/shared/station-marker.config.min.js?v=<disensor> -> 200, 7956 byte
+-   alamat di /js/shared/station-marker.config.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/js/vendor.min.js -> 200, 346036 byte
+-   alamat di /js/vendor.min.js: []
+- GET https://hkakal3.higertech.com/lib/axios/axios.min.js -> 200, 33621 byte
+-   alamat di /lib/axios/axios.min.js: []
+- GET https://hkakal3.higertech.com/lib/selectize/js/standalone/selectize.min.js -> 200, 45833 byte
+-   alamat di /lib/selectize/js/standalone/selectize.min.js: []
+- GET https://hkakal3.higertech.com/lib/tippy.js/tippy.all.min.js -> 200, 53027 byte
+-   alamat di /lib/tippy.js/tippy.all.min.js: []
+- GET https://hkakal3.higertech.com/lib/viewerjs/viewer.min.js?v=<disensor> -> 200, 37730 byte
+-   alamat di /lib/viewerjs/viewer.min.js?v=<disensor>: []
+- GET https://hkakal3.higertech.com/Home/GetOfflineStations -> 200, 1575 byte
+- isi /Home/GetOfflineStations: [{"deviceId":"HGT367","stationId":"e9969fb1-e76b-42fe-8a3b-368bf78a2790","stationName":"POS ARR TABAK KANILAN","slug":"pos-arr-tabak-kanilan","type":"ARR","typeDescription":null,"installedDate":null,"lastReadingTime":"2026-11-15T22:25:00Z","status":"OFFLINE","note":null},{"deviceId":"HGT626","stationId":"47bd1bed-297b-462a-88de-92209b9c7388","stationName":"PDA KANDUI","slug":"pda-kandui","type":"AWLR","typeDescription":null,"installedDate":"2024-01-01T00:00:00","lastReadingTime":"2026-07-08T15:20:00Z","status":"OFFLINE","note":null},{"deviceId":"HGT618","stationId":"6c251019-5122-4e8a-be0f-4a540ca65e7d","stationName":"POS AWS TATAKAN","slug":"pos-aws-tatakan","type":"AWS","typeDescription":null,"installedDate":null,"lastReadingTime":"2026-12-28T23:10:03Z","status":"OFFLINE","note":null},{"deviceId":"HGT202","stationId":"e06b233c-d2b4-41d2-8c60-c3ba0ed3e444","stationName":"PDA PATAS","slug":"pda-patas","type":"AWLR","typeDescription":null,"installedDate":null,"lastReadingTime":"2026-12-27T11:39:08Z","status":"OFFLINE","note":null},{"deviceId":"HGT481","stationId":"4310a004-2546-4bb0-8226-45ac70a43cf9","stationName":"PDA KOLAM BARABAI","slug":"pda-kolam-barabai","type":"AWLR","typeDescription":null,"installedDate":null,"lastReadingTime":"2026-08-10T20:10:00Z","status":"OFFLINE","note":null},{"deviceId":"HGT625","stationId":"a2b62908-5b4e-48e3-adfd-5567e6364f1d","stationName":"PDA AMPAH","slug":"pda-ampah","type":"AWLR","typeDescription":null,"installedDate":"2024-06-03T00:00:00
 - slug total: ['arr-table', 'awlr-arr-table', 'awlr-table', 'aws-table', 'pch-mangunang', 'pch-mantewe']
 - GET https://hkakal3.higertech.com/Station/Detail/arr-table -> 404, 6847 byte
 - GET https://hkakal3.higertech.com/Station/Detail/awlr-arr-table -> 404, 6852 byte
