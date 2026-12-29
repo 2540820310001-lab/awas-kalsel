@@ -122,6 +122,28 @@ def main():
                 say(f"[potongan tabel {path} {i}] {sn}")
         except Exception as e:  # noqa: BLE001
             say(f"gagal {path}: {type(e).__name__}")
+
+    # 1c. Skrip JS situs sendiri: cari alamat permintaan daftar pos
+    for path in ("/", "/Home/TabelMonitoring"):
+        try:
+            h = get(BASE + path).text
+            srcs = sorted(set(re.findall(r"<script[^>]+src=['\"]([^'\"]+)['\"]", h)))
+            own = [x for x in srcs if x.startswith("/") and not x.startswith("//")]
+            say(f"skrip di {path}: {own}")
+            for js in own:
+                if any(k in js.lower() for k in ("jquery", "bootstrap", "leaflet", "mapbox", "highcharts", "datatables", "i18n", "moment", "select2", "sweetalert")):
+                    continue
+                t = get(BASE + js).text
+                urls = sorted(set(re.findall(r"['\"`](/[A-Z][A-Za-z]+/[A-Za-z][A-Za-z0-9_]+)", t)))
+                say(f"  alamat di {js}: {urls}")
+        except Exception as e:  # noqa: BLE001
+            say(f"gagal skrip {path}: {type(e).__name__}")
+    for path in ("/Home/GetOfflineStations",):
+        try:
+            rr = get(BASE + path)
+            say(f"isi {path}: {rr.text[:1500]}")
+        except Exception as e:  # noqa: BLE001
+            say(f"gagal {path}: {type(e).__name__}")
     say(f"slug total: {sorted(slugs)[:80]}")
 
     # 2. Detail tiap pos
