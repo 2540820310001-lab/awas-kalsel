@@ -155,7 +155,7 @@ def bingkai_isi(obs_akhir, run_utc):
         hours = run.aggregate_array("forecast_hours").getInfo()
         if not all(h in hours for h in (3, 6)):
             continue
-        mode = "cumulative" if 1 not in hours else detect_accum_mode(run, sorted(hours))
+        mode = "cumulative"  # jam 0–6: ember 6 jam dan kumulatif memberi hasil sama
         proj = p_at(run, 3).projection()
         for a, b in ((0, 3), (3, 6)):
             akhir = c_utc + timedelta(hours=b)
