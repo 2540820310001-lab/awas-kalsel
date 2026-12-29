@@ -144,6 +144,41 @@ def main():
             say(f"isi {path}: {rr.text[:1500]}")
         except Exception as e:  # noqa: BLE001
             say(f"gagal {path}: {type(e).__name__}")
+
+    # 1d. Daftar semua pos dari /Home/Markers dan /Home/GetOfflineStations
+    semua = {}
+    for path in ("/Home/Markers", "/Home/GetOfflineStations"):
+        try:
+            rr = get(BASE + path)
+            j = rr.json()
+            items = j if isinstance(j, list) else (j.get("data") or j.get("markers") or j.get("items") or [])
+            say(f"{path}: tipe {type(j).__name__}, {len(items)} item; kunci contoh: {sorted(items[0].keys()) if items else (sorted(j.keys()) if isinstance(j, dict) else '-')}")
+            if items:
+                say(f"   contoh: {json.dumps(items[0], ensure_ascii=False)[:900]}")
+            for it in items:
+                if isinstance(it, dict) and it.get("stationId"):
+                    semua.setdefault(it["stationId"], {}).update({k: v for k, v in it.items() if not isinstance(v, (dict, list))})
+        except Exception as e:  # noqa: BLE001
+            say(f"gagal {path}: {type(e).__name__}: {str(e)[:200]}")
+    (OUT / "semua_pos.json").write_text(clean(json.dumps(list(semua.values()), indent=1, ensure_ascii=False)))
+    say(f"pos unik: {len(semua)}")
+    from collections import Counter
+    say(f"jenis: {Counter(v.get('type') for v in semua.values())}")
+    for v in sorted(semua.values(), key=lambda v: (str(v.get('type')), str(v.get('stationName')))):
+        say(f"   {v.get('type')} | {v.get('stationName')} | {v.get('slug')} | {v.get('deviceId')} | {v.get('status')}")
+    # contoh jenis lain
+    for tp in ("AWLR", "AWS", "AWLR_ARR"):
+        st = next((v for v in semua.values() if v.get("type") == tp), None)
+        if not st:
+            continue
+        ref2 = {"slug": st.get("slug"), "stationId": st["stationId"], "deviceId": st.get("deviceId"), "stationType": tp}
+        try:
+            rr = datatable(ref2, "2026-12-28", "day")
+            d = (rr.json().get("data") or []) if rr.ok else []
+            say(f"contoh {tp} {st.get('stationName')} day -> {rr.status_code}, {len(d)} baris; kolom {sorted(d[0].keys()) if d else '-'}")
+            say(f"   akhir: {json.dumps(d[-2:], ensure_ascii=False)[:700]}")
+        except Exception as e:  # noqa: BLE001
+            say(f"gagal contoh {tp}: {type(e).__name__}: {str(e)[:200]}")
     say(f"slug total: {sorted(slugs)[:80]}")
 
     # 2. Detail tiap pos
