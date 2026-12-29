@@ -160,7 +160,8 @@ def gsmap_daily(now):
             if col.size().getInfo() > 0:
                 imgs = [col.filterDate(now.advance(-k, "day"), now.advance(-(k - 1), "day")).sum()
                         .rename(f"O{k}") for k in range(1, 8)]
-                return ee.Image.cat(imgs), cid
+                native = ee.Image(col.first()).projection()
+                return ee.Image.cat(imgs).setDefaultProjection(native), cid
         except ee.EEException as e:
             log(f"Lewati {cid}: {e}")
     raise RuntimeError("GSMaP tidak tersedia")
@@ -180,7 +181,9 @@ def chirps_normal(run_date):
     else:
         f = ee.Filter.calendarRange(a, b, "day_of_year")
     col = col.filter(f).select("precipitation")
-    return col.mean().rename("mu").addBands(col.reduce(ee.Reducer.stdDev()).rename("sd"))
+    native = ee.Image(col.first()).projection()
+    return (col.mean().rename("mu").addBands(col.reduce(ee.Reducer.stdDev()).rename("sd"))
+            .setDefaultProjection(native))
 
 
 def hansen_loss():
@@ -239,11 +242,15 @@ def compute_raw(cells):
     creation_ms, run_raw, hours = latest_run_168()
     run_utc = datetime.fromtimestamp(creation_ms / 1000, tz=timezone.utc)
     mode = detect_accum_mode(run_raw, hours)
-    fdays = [accum(run_raw, mode, 24 * (j - 1), 24 * j).rename(f"F{j}") for j in range(1, 8)]
+    # Citra hasil sum()/subtract() punya proyeksi bawaan 1°; tanpa setDefaultProjection,
+    # resample("bilinear") menghaluskan hujan ke grid ±100 km dan puncak lokal hilang.
+    gfs_proj = ee.Image(run_raw.first()).projection()
+    fdays = [accum(run_raw, mode, 24 * (j - 1), 24 * j).rename(f"F{j}").setDefaultProjection(gfs_proj)
+             for j in range(1, 8)]
     obs, obs_src = gsmap_daily(now)
     clim = chirps_normal(run_utc)
     sm, sm_date = latest_soil_moisture(now)
-    weather = ee.Image.cat([obs] + fdays + [clim, sm]).resample("bilinear")
+    weather = ee.Image.cat([b.resample("bilinear") for b in [obs] + fdays + [clim, sm]])
     log("EE: statistik cuaca...")
     t3 = reduce_props(weather, fc, ee.Reducer.mean(), 5000, tile=False)
 
