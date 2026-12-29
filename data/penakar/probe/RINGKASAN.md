@@ -11,6 +11,14 @@
 - [potongan ajax 1] > <script> window.uploadManualBook = () => { $.ajax({ url: '/ManualBook/ShowModalUpload', method: 'GET', success: function (data) { $("#global-content").html(data); $('#modalGlobal').modal('show'); }, error: function (xhr, status, error) { 
 - [potongan ajax 2]  } }); } window.uploadFileShp = () => { $.ajax({ url: '/ManualBook/ShowModalUploadShp', method: 'GET', success: function (data) { $("#global-content").html(data); $('#modalGlobal').modal('show'); }, error: function (xhr
 - [potongan ajax 3]  }); } window.uploadFileShp = () => { $.ajax({ url: '/ManualBook/ShowModalUploadShp', method: 'GET', success: function (data) { $("#global-content").html(data); $('#modalGlobal').modal('show'); }, error: function (xhr, status, error) { 
+- GET https://hkakal3.higertech.com/ -> 200, 81941 byte
+- alamat di /: ['/Account/Login', '/Home/GetOfflineStations', '/Home/TabelMonitoring']
+- GET https://hkakal3.higertech.com/Home/TabelMonitoring -> 200, 82042 byte
+- alamat di /Home/TabelMonitoring: ['/Account/Login', '/ManualBook/ShowModalUpload', '/ManualBook/ShowModalUploadShp']
+- [potongan tabel /Home/TabelMonitoring 0] er-radius: 0.5rem 0.5rem 0 0; } #awlr-table tbody tr:last-child td { border-bottom: none; } .bg-light { background-color: #f3f7f9 !important; } table.dataTable { border-collapse: collapse !important; margin: 0 !important; } @keyframes blink { 0% { color: red; } 50% { color: transparent; } 100% { color: red; } } .blinking-text { animation: blink 1s infinite; } table.table-bo
+- [potongan tabel /Home/TabelMonitoring 1] -0 w-100" id="awlr-table"> <thead class="bg-light"> <tr> <th class="text-center" data-i18n="label.noDot">NO.</th> <th data-i18n="label.stationName">NAMA POS</th> <th class="text-center text-nowrap" data-i18n="label.loggerId">ID LOGGER</th> <th data-i18n="tabulasi.col.location">LOKASI</th> <th data-i18n=
+- GET https://hkakal3.higertech.com/Station/Detail/pch-mangunang -> 200, 146786 byte
+- alamat di /Station/Detail/pch-mangunang: ['/Account/Login', '/ManualBook/ShowModalUpload', '/ManualBook/ShowModalUploadShp', '/Station/DataTableDetailStation']
 - slug total: ['arr-table', 'awlr-arr-table', 'awlr-table', 'aws-table', 'pch-mangunang', 'pch-mantewe']
 - GET https://hkakal3.higertech.com/Station/Detail/arr-table -> 404, 6847 byte
 - GET https://hkakal3.higertech.com/Station/Detail/awlr-arr-table -> 404, 6852 byte
