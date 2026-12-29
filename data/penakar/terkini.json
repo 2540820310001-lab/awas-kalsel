@@ -1,5 +1,5 @@
 {
- "dibuat": "2026-12-29T16:49+08:00",
+ "dibuat": "2026-12-29T23:18+08:00",
  "ambang_1h": 80.0,
  "ambang_3h": 150.0,
  "pos": [
@@ -10,8 +10,8 @@
    "lon": 114.8489,
    "tanggal": "2026-12-29",
    "umur_hari": 0,
-   "hujan_1h": 0.0,
-   "hujan_3h": 0.0,
+   "hujan_1h": 0.5,
+   "hujan_3h": 0.5,
    "lewat_ambang": false
   },
   {
@@ -21,8 +21,8 @@
    "lon": 114.7153,
    "tanggal": "2026-12-29",
    "umur_hari": 0,
-   "hujan_1h": 0.0,
-   "hujan_3h": 21.0,
+   "hujan_1h": 1.0,
+   "hujan_3h": 22.0,
    "lewat_ambang": false
   },
   {
@@ -32,8 +32,8 @@
    "lon": 115.3957,
    "tanggal": "2026-12-29",
    "umur_hari": 0,
-   "hujan_1h": 0.0,
-   "hujan_3h": 0.0,
+   "hujan_1h": 0.5,
+   "hujan_3h": 0.5,
    "lewat_ambang": false
   },
   {
@@ -54,8 +54,8 @@
    "lon": 114.587092,
    "tanggal": "2026-12-29",
    "umur_hari": 0,
-   "hujan_1h": 0.0,
-   "hujan_3h": 9.5,
+   "hujan_1h": 3.5,
+   "hujan_3h": 13.0,
    "lewat_ambang": false
   },
   {
@@ -76,8 +76,8 @@
    "lon": 1147141.0,
    "tanggal": "2026-12-29",
    "umur_hari": 0,
-   "hujan_1h": 0.0,
-   "hujan_3h": 8.0,
+   "hujan_1h": 31.5,
+   "hujan_3h": 39.5,
    "lewat_ambang": false
   },
   {
@@ -129,8 +129,8 @@
    "nama": "POS AWS TATAKAN",
    "lat": -2.8871,
    "lon": 115.2409,
-   "tanggal": "2026-12-28",
-   "umur_hari": 1,
+   "tanggal": "2026-12-29",
+   "umur_hari": 0,
    "hujan_1h": 0.0,
    "hujan_3h": 0.0,
    "lewat_ambang": false
