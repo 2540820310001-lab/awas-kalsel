@@ -145,6 +145,24 @@ def kunci(nama):
     return "".join(ch for ch in str(nama or "").lower() if ch.isalpha())
 
 
+def poligon(gj):
+    """GeoJSON → ee.Geometry; GeometryCollection dari unary_union diambil bagian poligonnya saja."""
+    if gj.get("type") == "GeometryCollection":
+        polys = []
+        for g in gj.get("geometries", []):
+            if g["type"] == "Polygon":
+                polys.append(g["coordinates"])
+            elif g["type"] == "MultiPolygon":
+                polys += g["coordinates"]
+        if not polys:
+            return None
+        gj = {"type": "MultiPolygon", "coordinates": polys}
+    try:
+        return ee.Geometry(gj, None, False)
+    except ee.EEException:
+        return None
+
+
 def kecamatan_teratas(rows, status, t72, max_daily):
     """Kecamatan dengan hujan ramalan tertinggi di tiap kab/kota berstatus ≥ WASPADA.
 
@@ -158,8 +176,11 @@ def kecamatan_teratas(rows, status, t72, max_daily):
     for f in json.loads(KECAMATAN.read_text())["features"]:
         p = f["properties"]
         if kunci(p["kab"]) in aktif:
-            feats.append(ee.Feature(ee.Geometry(f["geometry"], None, False).simplify(200),
-                                    {"kec": p["kec"], "kab": aktif[kunci(p["kab"])]}))
+            geom = poligon(f["geometry"])
+            if geom is None:
+                log(f"  lewati Kec. {p['kec']}: geometri tidak sah")
+                continue
+            feats.append(ee.Feature(geom, {"kec": p["kec"], "kab": aktif[kunci(p["kab"])]}))
     if not feats:
         return {}
     img = (status.rename("st").addBands(t72.rename("t72")).addBands(max_daily.rename("pk"))).toFloat()
@@ -406,7 +427,11 @@ def compute():
         })
 
     rows.sort(key=lambda r: (-r["status"], -(r["t72_max"] or 0)))
-    kec = kecamatan_teratas(rows, status, t72, max_daily)
+    try:
+        kec = kecamatan_teratas(rows, status, t72, max_daily)
+    except Exception as e:  # noqa: BLE001 — info pendamping tidak boleh menggagalkan alert
+        log(f"Peringatan: kecamatan teratas dilewati ({e.__class__.__name__}: {e})")
+        kec = {}
     for r in rows:
         r["kec_teratas"] = "; ".join(f"{d['kec']} {d['t72']:g} mm" for d in kec.get(r["wilayah"], []))
 
