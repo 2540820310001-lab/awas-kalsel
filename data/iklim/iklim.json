@@ -1,5 +1,5 @@
 {
- "dibuat_wita": "2026-12-30 00:11",
+ "dibuat_wita": "2026-12-30 00:13",
  "enso": {
   "nino34_mingguan": 3.6,
   "tanggal": "2026-12-23",
@@ -952,10 +952,738 @@
   "sumber": "Dihitung dari NOAA OISST v2.1 (anomali thd 1971–2000), rata-rata 4 minggu"
  },
  "mjo": {
-  "terakhir": null,
-  "seri": [],
+  "terakhir": {
+   "t": "2026-12-24",
+   "rmm1": 0.05,
+   "rmm2": 0.68,
+   "fase": 6,
+   "amp": 0.68,
+   "indeks": "ROMI (NOAA PSL)"
+  },
+  "seri": [
+   {
+    "t": "2026-09-26",
+    "rmm1": 0.05,
+    "rmm2": -0.71,
+    "fase": 3,
+    "amp": 0.71,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-09-27",
+    "rmm1": -0.16,
+    "rmm2": -0.89,
+    "fase": 2,
+    "amp": 0.91,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-09-28",
+    "rmm1": -0.41,
+    "rmm2": -1.0,
+    "fase": 2,
+    "amp": 1.08,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-09-29",
+    "rmm1": -0.58,
+    "rmm2": -1.06,
+    "fase": 2,
+    "amp": 1.21,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-09-30",
+    "rmm1": -0.7,
+    "rmm2": -1.03,
+    "fase": 2,
+    "amp": 1.25,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-01",
+    "rmm1": -0.74,
+    "rmm2": -0.88,
+    "fase": 2,
+    "amp": 1.15,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-02",
+    "rmm1": -0.75,
+    "rmm2": -0.82,
+    "fase": 2,
+    "amp": 1.11,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-03",
+    "rmm1": -0.78,
+    "rmm2": -0.8,
+    "fase": 2,
+    "amp": 1.12,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-04",
+    "rmm1": -0.78,
+    "rmm2": -0.76,
+    "fase": 1,
+    "amp": 1.09,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-05",
+    "rmm1": -0.79,
+    "rmm2": -0.72,
+    "fase": 1,
+    "amp": 1.07,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-06",
+    "rmm1": -0.72,
+    "rmm2": -0.72,
+    "fase": 1,
+    "amp": 1.02,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-07",
+    "rmm1": -0.58,
+    "rmm2": -0.8,
+    "fase": 2,
+    "amp": 0.99,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-08",
+    "rmm1": -0.51,
+    "rmm2": -0.84,
+    "fase": 2,
+    "amp": 0.98,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-09",
+    "rmm1": -0.44,
+    "rmm2": -0.91,
+    "fase": 2,
+    "amp": 1.01,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-10",
+    "rmm1": -0.37,
+    "rmm2": -1.06,
+    "fase": 2,
+    "amp": 1.13,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-11",
+    "rmm1": -0.32,
+    "rmm2": -1.21,
+    "fase": 2,
+    "amp": 1.25,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-12",
+    "rmm1": -0.24,
+    "rmm2": -1.31,
+    "fase": 2,
+    "amp": 1.33,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-13",
+    "rmm1": -0.15,
+    "rmm2": -1.27,
+    "fase": 2,
+    "amp": 1.28,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-14",
+    "rmm1": -0.02,
+    "rmm2": -1.19,
+    "fase": 2,
+    "amp": 1.19,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-15",
+    "rmm1": 0.05,
+    "rmm2": -1.14,
+    "fase": 3,
+    "amp": 1.14,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-16",
+    "rmm1": 0.07,
+    "rmm2": -1.07,
+    "fase": 3,
+    "amp": 1.07,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-17",
+    "rmm1": 0.14,
+    "rmm2": -0.98,
+    "fase": 3,
+    "amp": 0.99,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-18",
+    "rmm1": 0.18,
+    "rmm2": -0.89,
+    "fase": 3,
+    "amp": 0.9,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-19",
+    "rmm1": 0.34,
+    "rmm2": -0.77,
+    "fase": 3,
+    "amp": 0.85,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-20",
+    "rmm1": 0.59,
+    "rmm2": -0.69,
+    "fase": 3,
+    "amp": 0.91,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-21",
+    "rmm1": 0.87,
+    "rmm2": -0.59,
+    "fase": 4,
+    "amp": 1.05,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-22",
+    "rmm1": 1.05,
+    "rmm2": -0.54,
+    "fase": 4,
+    "amp": 1.18,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-23",
+    "rmm1": 1.14,
+    "rmm2": -0.51,
+    "fase": 4,
+    "amp": 1.25,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-24",
+    "rmm1": 1.24,
+    "rmm2": -0.4,
+    "fase": 4,
+    "amp": 1.31,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-25",
+    "rmm1": 1.31,
+    "rmm2": -0.36,
+    "fase": 4,
+    "amp": 1.36,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-26",
+    "rmm1": 1.33,
+    "rmm2": -0.33,
+    "fase": 4,
+    "amp": 1.37,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-27",
+    "rmm1": 1.37,
+    "rmm2": -0.26,
+    "fase": 4,
+    "amp": 1.4,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-28",
+    "rmm1": 1.21,
+    "rmm2": -0.24,
+    "fase": 4,
+    "amp": 1.24,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-29",
+    "rmm1": 1.01,
+    "rmm2": -0.21,
+    "fase": 4,
+    "amp": 1.04,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-30",
+    "rmm1": 0.77,
+    "rmm2": -0.23,
+    "fase": 4,
+    "amp": 0.81,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-10-31",
+    "rmm1": 0.61,
+    "rmm2": -0.27,
+    "fase": 4,
+    "amp": 0.67,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-01",
+    "rmm1": 0.46,
+    "rmm2": -0.28,
+    "fase": 4,
+    "amp": 0.54,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-02",
+    "rmm1": 0.35,
+    "rmm2": -0.34,
+    "fase": 4,
+    "amp": 0.48,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-03",
+    "rmm1": 0.28,
+    "rmm2": -0.3,
+    "fase": 3,
+    "amp": 0.41,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-04",
+    "rmm1": 0.3,
+    "rmm2": -0.34,
+    "fase": 3,
+    "amp": 0.46,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-05",
+    "rmm1": 0.35,
+    "rmm2": -0.42,
+    "fase": 3,
+    "amp": 0.55,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-06",
+    "rmm1": 0.54,
+    "rmm2": -0.47,
+    "fase": 4,
+    "amp": 0.71,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-07",
+    "rmm1": 0.72,
+    "rmm2": -0.47,
+    "fase": 4,
+    "amp": 0.86,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-08",
+    "rmm1": 0.93,
+    "rmm2": -0.37,
+    "fase": 4,
+    "amp": 1.0,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-09",
+    "rmm1": 1.12,
+    "rmm2": -0.33,
+    "fase": 4,
+    "amp": 1.17,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-10",
+    "rmm1": 1.31,
+    "rmm2": -0.38,
+    "fase": 4,
+    "amp": 1.37,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-11",
+    "rmm1": 1.44,
+    "rmm2": -0.54,
+    "fase": 4,
+    "amp": 1.53,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-12",
+    "rmm1": 1.47,
+    "rmm2": -0.73,
+    "fase": 4,
+    "amp": 1.64,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-13",
+    "rmm1": 1.41,
+    "rmm2": -0.76,
+    "fase": 4,
+    "amp": 1.6,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-14",
+    "rmm1": 1.33,
+    "rmm2": -0.6,
+    "fase": 4,
+    "amp": 1.46,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-15",
+    "rmm1": 1.21,
+    "rmm2": -0.39,
+    "fase": 4,
+    "amp": 1.27,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-16",
+    "rmm1": 1.06,
+    "rmm2": -0.2,
+    "fase": 4,
+    "amp": 1.08,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-17",
+    "rmm1": 0.9,
+    "rmm2": -0.04,
+    "fase": 4,
+    "amp": 0.9,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-18",
+    "rmm1": 0.72,
+    "rmm2": 0.2,
+    "fase": 5,
+    "amp": 0.75,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-19",
+    "rmm1": 0.57,
+    "rmm2": 0.52,
+    "fase": 5,
+    "amp": 0.77,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-20",
+    "rmm1": 0.31,
+    "rmm2": 0.85,
+    "fase": 6,
+    "amp": 0.9,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-21",
+    "rmm1": 0.03,
+    "rmm2": 1.05,
+    "fase": 6,
+    "amp": 1.05,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-22",
+    "rmm1": -0.2,
+    "rmm2": 1.03,
+    "fase": 7,
+    "amp": 1.04,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-23",
+    "rmm1": -0.3,
+    "rmm2": 0.87,
+    "fase": 7,
+    "amp": 0.92,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-24",
+    "rmm1": -0.35,
+    "rmm2": 0.73,
+    "fase": 7,
+    "amp": 0.81,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-25",
+    "rmm1": -0.35,
+    "rmm2": 0.67,
+    "fase": 7,
+    "amp": 0.76,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-26",
+    "rmm1": -0.39,
+    "rmm2": 0.6,
+    "fase": 7,
+    "amp": 0.71,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-27",
+    "rmm1": -0.4,
+    "rmm2": 0.57,
+    "fase": 7,
+    "amp": 0.7,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-28",
+    "rmm1": -0.45,
+    "rmm2": 0.55,
+    "fase": 7,
+    "amp": 0.71,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-29",
+    "rmm1": -0.53,
+    "rmm2": 0.52,
+    "fase": 8,
+    "amp": 0.74,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-11-30",
+    "rmm1": -0.59,
+    "rmm2": 0.47,
+    "fase": 8,
+    "amp": 0.75,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-01",
+    "rmm1": -0.63,
+    "rmm2": 0.48,
+    "fase": 8,
+    "amp": 0.79,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-02",
+    "rmm1": -0.7,
+    "rmm2": 0.47,
+    "fase": 8,
+    "amp": 0.84,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-03",
+    "rmm1": -0.78,
+    "rmm2": 0.35,
+    "fase": 8,
+    "amp": 0.86,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-04",
+    "rmm1": -0.87,
+    "rmm2": 0.26,
+    "fase": 8,
+    "amp": 0.91,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-05",
+    "rmm1": -0.93,
+    "rmm2": 0.15,
+    "fase": 8,
+    "amp": 0.94,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-06",
+    "rmm1": -1.03,
+    "rmm2": 0.03,
+    "fase": 8,
+    "amp": 1.03,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-07",
+    "rmm1": -1.13,
+    "rmm2": -0.05,
+    "fase": 1,
+    "amp": 1.13,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-08",
+    "rmm1": -1.2,
+    "rmm2": -0.15,
+    "fase": 1,
+    "amp": 1.21,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-09",
+    "rmm1": -1.23,
+    "rmm2": -0.14,
+    "fase": 1,
+    "amp": 1.24,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-10",
+    "rmm1": -1.1,
+    "rmm2": -0.17,
+    "fase": 1,
+    "amp": 1.12,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-11",
+    "rmm1": -0.91,
+    "rmm2": -0.24,
+    "fase": 1,
+    "amp": 0.94,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-12",
+    "rmm1": -0.68,
+    "rmm2": -0.28,
+    "fase": 1,
+    "amp": 0.74,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-13",
+    "rmm1": -0.47,
+    "rmm2": -0.38,
+    "fase": 1,
+    "amp": 0.6,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-14",
+    "rmm1": -0.23,
+    "rmm2": -0.42,
+    "fase": 2,
+    "amp": 0.48,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-15",
+    "rmm1": 0.08,
+    "rmm2": -0.39,
+    "fase": 3,
+    "amp": 0.39,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-16",
+    "rmm1": 0.33,
+    "rmm2": -0.34,
+    "fase": 3,
+    "amp": 0.47,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-17",
+    "rmm1": 0.51,
+    "rmm2": -0.24,
+    "fase": 4,
+    "amp": 0.56,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-18",
+    "rmm1": 0.63,
+    "rmm2": -0.15,
+    "fase": 4,
+    "amp": 0.65,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-19",
+    "rmm1": 0.6,
+    "rmm2": -0.02,
+    "fase": 4,
+    "amp": 0.6,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-20",
+    "rmm1": 0.47,
+    "rmm2": 0.16,
+    "fase": 5,
+    "amp": 0.5,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-21",
+    "rmm1": 0.43,
+    "rmm2": 0.26,
+    "fase": 5,
+    "amp": 0.5,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-22",
+    "rmm1": 0.34,
+    "rmm2": 0.39,
+    "fase": 6,
+    "amp": 0.52,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-23",
+    "rmm1": 0.26,
+    "rmm2": 0.57,
+    "fase": 6,
+    "amp": 0.62,
+    "indeks": "ROMI (NOAA PSL)"
+   },
+   {
+    "t": "2026-12-24",
+    "rmm1": 0.05,
+    "rmm2": 0.68,
+    "fase": 6,
+    "amp": 0.68,
+    "indeks": "ROMI (NOAA PSL)"
+   }
+  ],
   "catatan": "Fase 4–5 = pusat MJO di atas Benua Maritim (Kalimantan); bila amplitudo ≥1, hujan lebat lebih mungkin.",
-  "sumber": "Bureau of Meteorology Australia (RMM)"
+  "sumber": "ROMI (NOAA PSL)"
  },
  "ramalan_resmi": [
   {
