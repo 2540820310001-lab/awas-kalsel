@@ -192,9 +192,10 @@ def koordinat(p):
     if lat is None or lon is None:
         return None
     # salah ketik di situs, mis. -33279 / 1147141 untuk -3.3279 / 114.7141
-    while abs(lat) > 90:
+    # (wilayah BWS Kal III: lintang −6…+2, bujur 110…120)
+    while abs(lat) > 6:
         lat /= 10
-    while abs(lon) > 180:
+    while lon > 120:
         lon /= 10
     return round(lon, 5), round(lat, 5)
 
