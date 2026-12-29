@@ -1,0 +1,16 @@
+[
+ {
+  "slug": "pch-mangunang",
+  "stationId": "d57a9eae-03c7-437b-a4af-9c90522b26ff",
+  "n_guid": 1,
+  "deviceId": "HGT622",
+  "stationType": "ARR"
+ },
+ {
+  "slug": "pch-mantewe",
+  "stationId": "25be4a7e-0f14-40c5-bdbe-1b2bd8465f00",
+  "n_guid": 1,
+  "deviceId": "HGT206",
+  "stationType": "ARR"
+ }
+]
