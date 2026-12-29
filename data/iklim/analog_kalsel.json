@@ -1,0 +1,398 @@
+{
+ "ambang_oni": 1.5,
+ "normal": "1991–2020",
+ "normal_bulanan_mm": [
+  311,
+  296,
+  317,
+  253,
+  219,
+  179,
+  149,
+  111,
+  122,
+  159,
+  255,
+  335
+ ],
+ "normal_tahunan_mm": 2705,
+ "kejadian": [
+  {
+   "tahun_elnino": 1982,
+   "tahun_sesudah": 1983,
+   "oni_puncak": 2.14,
+   "hujan_elnino_mm": 2436,
+   "hujan_sesudah_mm": 2342,
+   "anom_elnino_pct": -10,
+   "anom_sesudah_pct": -13,
+   "sesudah_lebih_basah": false,
+   "bulanan_sesudah_pct": [
+    -41,
+    -47,
+    -39,
+    -59,
+    69,
+    3,
+    -2,
+    -46,
+    -7,
+    55,
+    31,
+    -26
+   ],
+   "bulanan_elnino_pct": [
+    25,
+    21,
+    24,
+    11,
+    20,
+    -19,
+    -80,
+    -75,
+    -42,
+    -49,
+    -48,
+    -20
+   ]
+  },
+  {
+   "tahun_elnino": 1991,
+   "tahun_sesudah": 1992,
+   "oni_puncak": 1.54,
+   "hujan_elnino_mm": 2345,
+   "hujan_sesudah_mm": 2469,
+   "anom_elnino_pct": -13,
+   "anom_sesudah_pct": -9,
+   "sesudah_lebih_basah": true,
+   "bulanan_sesudah_pct": [
+    -20,
+    -25,
+    -16,
+    -21,
+    -1,
+    -27,
+    -17,
+    2,
+    90,
+    -2,
+    -15,
+    2
+   ],
+   "bulanan_elnino_pct": [
+    18,
+    8,
+    12,
+    3,
+    10,
+    -64,
+    -80,
+    -77,
+    -56,
+    -63,
+    -9,
+    2
+   ]
+  },
+  {
+   "tahun_elnino": 1997,
+   "tahun_sesudah": 1998,
+   "oni_puncak": 2.37,
+   "hujan_elnino_mm": 1770,
+   "hujan_sesudah_mm": 2709,
+   "anom_elnino_pct": -35,
+   "anom_sesudah_pct": 0,
+   "sesudah_lebih_basah": true,
+   "bulanan_sesudah_pct": [
+    -51,
+    -36,
+    -53,
+    -50,
+    23,
+    23,
+    79,
+    119,
+    132,
+    45,
+    10,
+    -11
+   ],
+   "bulanan_elnino_pct": [
+    -4,
+    -5,
+    -37,
+    7,
+    -64,
+    -84,
+    -37,
+    -85,
+    -82,
+    -48,
+    -45,
+    -24
+   ]
+  },
+  {
+   "tahun_elnino": 2009,
+   "tahun_sesudah": 2010,
+   "oni_puncak": 1.5,
+   "hujan_elnino_mm": 2398,
+   "hujan_sesudah_mm": 3772,
+   "anom_elnino_pct": -11,
+   "anom_sesudah_pct": 39,
+   "sesudah_lebih_basah": true,
+   "bulanan_sesudah_pct": [
+    22,
+    -10,
+    6,
+    21,
+    35,
+    39,
+    132,
+    116,
+    218,
+    118,
+    27,
+    -10
+   ],
+   "bulanan_elnino_pct": [
+    9,
+    0,
+    -15,
+    -27,
+    -16,
+    -53,
+    -62,
+    -60,
+    -72,
+    -4,
+    57,
+    6
+   ]
+  },
+  {
+   "tahun_elnino": 2015,
+   "tahun_sesudah": 2016,
+   "oni_puncak": 2.59,
+   "hujan_elnino_mm": 2425,
+   "hujan_sesudah_mm": 2783,
+   "anom_elnino_pct": -10,
+   "anom_sesudah_pct": 3,
+   "sesudah_lebih_basah": true,
+   "bulanan_sesudah_pct": [
+    -42,
+    -17,
+    -5,
+    5,
+    3,
+    6,
+    8,
+    8,
+    91,
+    71,
+    13,
+    -10
+   ],
+   "bulanan_elnino_pct": [
+    12,
+    27,
+    -8,
+    16,
+    -16,
+    5,
+    -61,
+    -63,
+    -83,
+    -64,
+    -32,
+    18
+   ]
+  },
+  {
+   "tahun_elnino": 2023,
+   "tahun_sesudah": 2024,
+   "oni_puncak": 1.99,
+   "hujan_elnino_mm": 2452,
+   "hujan_sesudah_mm": 2888,
+   "anom_elnino_pct": -9,
+   "anom_sesudah_pct": 7,
+   "sesudah_lebih_basah": true,
+   "bulanan_sesudah_pct": [
+    10,
+    4,
+    -5,
+    -4,
+    5,
+    59,
+    -3,
+    93,
+    -5,
+    -9,
+    -19,
+    7
+   ],
+   "bulanan_elnino_pct": [
+    3,
+    13,
+    7,
+    19,
+    -35,
+    -27,
+    -10,
+    -70,
+    -55,
+    -24,
+    -3,
+    -13
+   ]
+  }
+ ],
+ "komposit_sesudah": [
+  {
+   "bulan": "Jan",
+   "rerata_pct": -20,
+   "min_pct": -51,
+   "maks_pct": 22,
+   "n_basah": 2,
+   "n": 6
+  },
+  {
+   "bulan": "Feb",
+   "rerata_pct": -22,
+   "min_pct": -47,
+   "maks_pct": 4,
+   "n_basah": 1,
+   "n": 6
+  },
+  {
+   "bulan": "Mar",
+   "rerata_pct": -19,
+   "min_pct": -53,
+   "maks_pct": 6,
+   "n_basah": 1,
+   "n": 6
+  },
+  {
+   "bulan": "Apr",
+   "rerata_pct": -18,
+   "min_pct": -59,
+   "maks_pct": 21,
+   "n_basah": 2,
+   "n": 6
+  },
+  {
+   "bulan": "Mei",
+   "rerata_pct": 22,
+   "min_pct": -1,
+   "maks_pct": 69,
+   "n_basah": 5,
+   "n": 6
+  },
+  {
+   "bulan": "Jun",
+   "rerata_pct": 17,
+   "min_pct": -27,
+   "maks_pct": 59,
+   "n_basah": 5,
+   "n": 6
+  },
+  {
+   "bulan": "Jul",
+   "rerata_pct": 33,
+   "min_pct": -17,
+   "maks_pct": 132,
+   "n_basah": 3,
+   "n": 6
+  },
+  {
+   "bulan": "Agu",
+   "rerata_pct": 49,
+   "min_pct": -46,
+   "maks_pct": 119,
+   "n_basah": 5,
+   "n": 6
+  },
+  {
+   "bulan": "Sep",
+   "rerata_pct": 86,
+   "min_pct": -7,
+   "maks_pct": 218,
+   "n_basah": 4,
+   "n": 6
+  },
+  {
+   "bulan": "Okt",
+   "rerata_pct": 46,
+   "min_pct": -9,
+   "maks_pct": 118,
+   "n_basah": 4,
+   "n": 6
+  },
+  {
+   "bulan": "Nov",
+   "rerata_pct": 8,
+   "min_pct": -19,
+   "maks_pct": 31,
+   "n_basah": 4,
+   "n": 6
+  },
+  {
+   "bulan": "Des",
+   "rerata_pct": -8,
+   "min_pct": -26,
+   "maks_pct": 7,
+   "n_basah": 2,
+   "n": 6
+  }
+ ],
+ "tahun_berjalan": {
+  "tahun": 2026,
+  "bulanan_pct": [
+   -4,
+   13,
+   -1,
+   -7,
+   18,
+   -50,
+   -84,
+   -92,
+   -79,
+   -45,
+   5,
+   null
+  ],
+  "oni_terakhir": {
+   "musim": "SON",
+   "tahun": 2026,
+   "nilai": 2.73
+  }
+ },
+ "ringkas": {
+  "n": 6,
+  "n_sesudah_lebih_basah": 5,
+  "rerata_anom_sesudah_pct": 4,
+  "rerata_anom_elnino_pct": -15
+ },
+ "banjir_dibi_per_tahun": {
+  "2008": 34,
+  "2009": 5,
+  "2010": 40,
+  "2011": 5,
+  "2012": 15,
+  "2013": 14,
+  "2014": 5,
+  "2015": 1,
+  "2016": 13,
+  "2017": 34,
+  "2018": 14,
+  "2019": 20,
+  "2020": 53,
+  "2021": 57,
+  "2022": 50,
+  "2023": 39,
+  "2024": 14,
+  "2025": 42,
+  "2026": 8
+ },
+ "dibuat_wita": "2026-12-30 00:11",
+ "chirps_sampai": "2026-11-30"
+}
