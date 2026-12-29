@@ -135,6 +135,59 @@ def nama_pos(n):
                     for w in str(n).split())
 
 
+KECAMATAN = Path(__file__).resolve().parent.parent / "data" / "static" / "batas_kecamatan_kalsel.geojson"
+KEC_TOP = 3          # kecamatan yang disebut per kab/kota berstatus WASPADA ke atas
+KEC_SCALE = 2000     # m; kecamatan terkecil di Banjarmasin ±20 km²
+
+
+def kunci(nama):
+    """Kunci nama wilayah: 'Hulusungai Selatan', 'Hulu Sungai Selatan' → 'hulusungaiselatan'."""
+    return "".join(ch for ch in str(nama or "").lower() if ch.isalpha())
+
+
+def kecamatan_teratas(rows, status, t72, max_daily):
+    """Kecamatan dengan hujan ramalan tertinggi di tiap kab/kota berstatus ≥ WASPADA.
+
+    Info pendamping, bukan status: urut menurut rata-rata status piksel, lalu hujan 72 jam.
+    Mengembalikan {wilayah: [{kec, status_maks, t72, puncak}, ...]}.
+    """
+    aktif = {kunci(r["wilayah"]): r["wilayah"] for r in rows if r["status"] >= 1}
+    if not aktif or not KECAMATAN.exists():
+        return {}
+    feats = []
+    for f in json.loads(KECAMATAN.read_text())["features"]:
+        p = f["properties"]
+        if kunci(p["kab"]) in aktif:
+            feats.append(ee.Feature(ee.Geometry(f["geometry"], None, False).simplify(200),
+                                    {"kec": p["kec"], "kab": aktif[kunci(p["kab"])]}))
+    if not feats:
+        return {}
+    img = (status.rename("st").addBands(t72.rename("t72")).addBands(max_daily.rename("pk"))).toFloat()
+    try:
+        out = img.reduceRegions(collection=ee.FeatureCollection(feats),
+                                reducer=ee.Reducer.mean().combine(ee.Reducer.max(), "", True),
+                                scale=KEC_SCALE).getInfo()
+    except ee.EEException as e:
+        log(f"Peringatan: statistik kecamatan gagal ({e}); baris kecamatan dilewati")
+        return {}
+    per = {}
+    for f in out["features"]:
+        p = f["properties"]
+        if p.get("t72_mean") is None:
+            continue
+        per.setdefault(p["kab"], []).append({
+            "kec": p["kec"], "st_mean": p.get("st_mean") or 0,
+            "status_maks": int(round(p.get("st_max") or 0)),
+            "t72": round(float(p["t72_mean"]), 1), "puncak": round(float(p.get("pk_mean") or 0), 1)})
+    hasil = {}
+    for kab, lst in per.items():
+        lst.sort(key=lambda d: (-d["st_mean"], -d["t72"]))
+        hasil[kab] = [{k: v for k, v in d.items() if k != "st_mean"} for d in lst[:KEC_TOP]
+                      if d["status_maks"] >= 1] or [{k: v for k, v in lst[0].items() if k != "st_mean"}]
+    log("Kecamatan teratas: " + "; ".join(f"{k}: " + ", ".join(d["kec"] for d in v) for k, v in hasil.items()))
+    return hasil
+
+
 def log(msg):
     print(f"[AWAS] {msg}", flush=True)
 
@@ -353,6 +406,9 @@ def compute():
         })
 
     rows.sort(key=lambda r: (-r["status"], -(r["t72_max"] or 0)))
+    kec = kecamatan_teratas(rows, status, t72, max_daily)
+    for r in rows:
+        r["kec_teratas"] = "; ".join(f"{d['kec']} {d['t72']:g} mm" for d in kec.get(r["wilayah"], []))
 
     run_wita = run_utc.astimezone(WITA)
     meta = {
@@ -371,6 +427,9 @@ def compute():
         "catatan": "Ambang awal, belum dikalibrasi dengan kejadian banjir historis.",
         "sungai": sungai_info(accum(run_raw, mode, 0, 72)),
         "penakar": penakar_info(),
+        "kecamatan_teratas": kec,
+        "kecamatan_catatan": ("Kecamatan dengan rata-rata hujan ramalan tertinggi di kab/kota berstatus WASPADA ke "
+                              "atas. Info pendamping, bukan status kecamatan (resolusi GFS ±28 km)."),
     }
     return meta, rows, run_utc
 
@@ -381,7 +440,7 @@ def compute():
 CSV_FIELDS = ["wilayah", "status", "status_label", "luas_pct", "alasan", "status_piksel_maks",
               "puncak_hari", "puncak_mm",
               "h1_mean", "h1_max", "h2_mean", "h2_max", "h3_mean", "h3_max",
-              "t72_mean", "t72_max", "ante_mean"]
+              "t72_mean", "t72_max", "ante_mean", "kec_teratas"]
 
 
 def write_csv(path, meta, rows):
@@ -454,6 +513,10 @@ def build_message(meta, rows, prev_status, min_status, force_send=False, prev_su
                 f"    puncak {r['puncak_mm']} mm ({r['puncak_hari']}), "
                 f"72 jam {r['t72_max']} mm, anteseden {r['ante_mean']} mm"
             )
+            kec = (meta.get("kecamatan_teratas") or {}).get(r["wilayah"]) or []
+            if kec:
+                lines.append("    📍 perhatian lebih: " + ", ".join(
+                    f"Kec. {d['kec']} ({d['t72']:g} mm/72 jam)" for d in kec))
     else:
         lines.append("🟢 Semua kabupaten/kota AMAN")
     if force_send:
@@ -484,6 +547,9 @@ def build_message(meta, rows, prev_status, min_status, force_send=False, prev_su
         lines.append("    hari pengamatan mulai 07.00 WITA; nilai hari ini masih bisa bertambah")
     elif p_off:
         lines += ["", "✅ Info penakar BWS: semua pos kembali di bawah ambang"]
+    if any((meta.get("kecamatan_teratas") or {}).get(r["wilayah"]) for r in aktif):
+        lines += ["", "<i>📍 = kecamatan dengan rata-rata hujan ramalan tertinggi di kab/kota itu; "
+                      "info pendamping, bukan status kecamatan.</i>"]
     lines += ["", "<i>Ambang awal, belum dikalibrasi. Sumber: NOAA GFS via GEE, JAXA GSMaP, "
                   "pos BWS Kalimantan III.</i>"]
     return "\n".join(lines)
