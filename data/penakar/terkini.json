@@ -1,0 +1,139 @@
+{
+ "dibuat": "2026-12-29T16:16+08:00",
+ "ambang_1h": 80.0,
+ "ambang_3h": 150.0,
+ "pos": [
+  {
+   "slug": "pch-buntok",
+   "nama": "PCH BUNTOK",
+   "lat": -1.7157,
+   "lon": 114.8489,
+   "tanggal": "2026-12-29",
+   "umur_hari": 0,
+   "hujan_1h": 0.0,
+   "hujan_3h": 0.0,
+   "lewat_ambang": false
+  },
+  {
+   "slug": "pch-liang-anggang",
+   "nama": "PCH LIANG ANGGANG",
+   "lat": -3.5237,
+   "lon": 114.7153,
+   "tanggal": "2026-12-29",
+   "umur_hari": 0,
+   "hujan_1h": 0.0,
+   "hujan_3h": 21.0,
+   "lewat_ambang": false
+  },
+  {
+   "slug": "pch-mangunang",
+   "nama": "PCH MANGUNANG",
+   "lat": -2.6602,
+   "lon": 115.3957,
+   "tanggal": "2026-12-29",
+   "umur_hari": 0,
+   "hujan_1h": 0.0,
+   "hujan_3h": 0.0,
+   "lewat_ambang": false
+  },
+  {
+   "slug": "pch-mantewe",
+   "nama": "PCH MANTEWE",
+   "lat": -3.2043268382960726,
+   "lon": 115.66306749721332,
+   "tanggal": "2026-12-29",
+   "umur_hari": 0,
+   "hujan_1h": 0.0,
+   "hujan_3h": null,
+   "lewat_ambang": false
+  },
+  {
+   "slug": "pch-ulm",
+   "nama": "PCH ULM",
+   "lat": -3.296589,
+   "lon": 114.587092,
+   "tanggal": "2026-12-29",
+   "umur_hari": 0,
+   "hujan_1h": 0.0,
+   "hujan_3h": 9.5,
+   "lewat_ambang": false
+  },
+  {
+   "slug": "pos-arr-tabak-kanilan",
+   "nama": "POS ARR TABAK KANILAN",
+   "lat": null,
+   "lon": null,
+   "tanggal": "2026-11-15",
+   "umur_hari": 44,
+   "hujan_1h": 2.0,
+   "hujan_3h": 3.0,
+   "lewat_ambang": false
+  },
+  {
+   "slug": "pda-pch-gudang-tengah",
+   "nama": "PDA PCH GUDANG TENGAH",
+   "lat": -33279.0,
+   "lon": 1147141.0,
+   "tanggal": "2026-12-29",
+   "umur_hari": 0,
+   "hujan_1h": 0.0,
+   "hujan_3h": 8.0,
+   "lewat_ambang": false
+  },
+  {
+   "slug": "pda-pch-marabahan",
+   "nama": "PDA PCH MARABAHAN",
+   "lat": -2.9783,
+   "lon": 114.7766,
+   "tanggal": "2026-12-29",
+   "umur_hari": 0,
+   "hujan_1h": 0.0,
+   "hujan_3h": 2.5,
+   "lewat_ambang": false
+  },
+  {
+   "slug": "pos-aws-kahakan",
+   "nama": "POS AWS KAHAKAN",
+   "lat": -2.6058,
+   "lon": 115.4394,
+   "tanggal": "2026-12-29",
+   "umur_hari": 0,
+   "hujan_1h": 0.0,
+   "hujan_3h": 1.0,
+   "lewat_ambang": false
+  },
+  {
+   "slug": "pos-aws-muara-teweh",
+   "nama": "POS AWS MUARA TEWEH",
+   "lat": -0.9480861592638232,
+   "lon": 114.90038504716269,
+   "tanggal": "2026-12-29",
+   "umur_hari": 0,
+   "hujan_1h": 0.0,
+   "hujan_3h": 2.0,
+   "lewat_ambang": false
+  },
+  {
+   "slug": "pos-aws-tampa",
+   "nama": "POS AWS TAMPA",
+   "lat": -1.9239,
+   "lon": 115.1185,
+   "tanggal": "2026-12-29",
+   "umur_hari": 0,
+   "hujan_1h": 0.0,
+   "hujan_3h": 18.5,
+   "lewat_ambang": false
+  },
+  {
+   "slug": "pos-aws-tatakan",
+   "nama": "POS AWS TATAKAN",
+   "lat": -2.8871,
+   "lon": 115.2409,
+   "tanggal": "2026-12-28",
+   "umur_hari": 1,
+   "hujan_1h": 0.0,
+   "hujan_3h": 0.0,
+   "lewat_ambang": false
+  }
+ ]
+}
