@@ -27,7 +27,7 @@ OUT = os.path.join(ROOT, "data", "static", "batas_kecamatan_kalsel.geojson")
 OUT_MD = os.path.join(ROOT, "data", "static", "batas_kecamatan_kalsel.md")
 KAB = os.path.join(ROOT, "data", "static", "batas_kabkota_kalsel.geojson")
 BIG = "https://geoservices.big.go.id/rbi/rest/services"
-BBOX = "114.2,-4.3,116.7,-1.2"  # Kalsel
+BBOX = "113.8,-5.8,117.2,-0.9"  # Kalsel, termasuk pulau-pulau kecil di selatan
 S = requests.Session()
 S.headers["User-Agent"] = "awas-kalsel/1.0 (peringatan dini banjir; github.com/2540820310001-lab/awas-kalsel)"
 
@@ -117,6 +117,8 @@ def from_big():
             kab = pick(p, "WADMKK", "KABKOT")
             if kec and kab and f.get("geometry"):
                 rows.append((kab, kec, pick(p, "KDCPUM", "KDCBPS", "KODE") or "", f["geometry"]))
+            else:
+                log(f"  dilewati: kec={kec} kab={kab} kode={p.get('KDCPUM')} geometri={'ada' if f.get('geometry') else 'kosong'}")
         if len(rows) > 50:
             return rows, f"BIG geoservices — {url.replace(BIG, 'rbi/rest/services')} ({name})"
         log(f"  hanya {len(rows)} fitur Kalsel, lewati")
