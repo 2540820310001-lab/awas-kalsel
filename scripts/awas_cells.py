@@ -55,6 +55,15 @@ CFG = {
     "W_RAIN3": 0.40, "W_ANOM": 0.30, "W_WET": 0.30,
     "RAIN3_FULL_MM": 200,      # hujan 3 hari yang dianggap skor 100
     "RAIN7_FULL_MM": 300,
+    # Skor bahaya disamakan dengan ambang status AWAS (awas_gfs72.py):
+    # hujan harian 50/100/150 mm atau 3 hari 100/150/200 mm → skor 30/60/80
+    # (WASPADA/SIAGA/AWAS); 1,5× ambang AWAS → 100. Tanah jenuh (hujan teramati
+    # 3 hari ≥100 mm) menaikkan satu tingkat, seperti aturan status kabupaten.
+    "T_DAILY": (50, 100, 150),
+    "T_3HARI": (100, 150, 200),
+    "SKOR_TINGKAT": (30, 60, 80),
+    "T_JENUH_MM": 100,
+    "BOBOT_LAHAN": 0.2,        # kerentanan lahan menggeser skor ±10 (vuln 0…100)
     "LOSS_FULL_FRAC": 0.20,    # 20% luas sel hilang tutupan pohon dalam 3 tahun → skor 100
     "POP_FULL_PER_KM2": 3000,
     "BUILT_FULL_FRAC": 0.25,
@@ -320,6 +329,29 @@ def static_props(r):
     }
 
 
+def skor_hujan(x, ambang):
+    """0→0, ambang ke-1/2/3 → 30/60/80, 1,5× ambang ke-3 → 100 (linear di antaranya)."""
+    xs = (0.0,) + tuple(float(a) for a in ambang) + (1.5 * ambang[-1],)
+    ys = (0.0,) + tuple(float(v) for v in CFG["SKOR_TINGKAT"]) + (100.0,)
+    if x <= 0:
+        return 0.0
+    for i in range(1, len(xs)):
+        if x <= xs[i]:
+            return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1])
+    return 100.0
+
+
+def naik_tingkat(skor):
+    """Geser skor satu tingkat status ke atas (aturan tanah jenuh)."""
+    t = (0.0,) + tuple(float(v) for v in CFG["SKOR_TINGKAT"]) + (100.0,)
+    for i in range(1, len(t)):
+        if skor < t[i]:
+            frac = (skor - t[i - 1]) / (t[i] - t[i - 1])
+            j = min(i + 1, len(t) - 1)
+            return t[i] + frac * (t[j] - t[i]) if j > i else 100.0
+    return 100.0
+
+
 def day_props(r, st, d):
     rain3 = rain_window(r, d, 3)
     rain7 = rain_window(r, d, 7)
@@ -331,10 +363,18 @@ def day_props(r, st, d):
     trig = (CFG["W_RAIN3"] * clamp(rain3 / CFG["RAIN3_FULL_MM"] * 100)
             + CFG["W_ANOM"] * clamp((anom + 1) / 5 * 100)
             + CFG["W_WET"] * wet)
-    hazard = 0.5 * st["vuln"] + 0.5 * trig
-    risk = hazard * (0.5 + 0.5 * st["expo"] / 100)
-    return {"rain3": round(rain3), "rain7": round(rain7), "anom": round(anom, 1),
-            "wet": round(wet), "hazard": round(hazard), "risk": round(risk)}
+    # --- skor bahaya berbasis ambang AWAS ---
+    harian = num(r.get(f"O{1 - d}")) if d <= 0 else num(r.get(f"F{d}"))
+    s_hujan = max(skor_hujan(harian, CFG["T_DAILY"]), skor_hujan(rain3, CFG["T_3HARI"]))
+    ante = rain_window(r, min(d, 1) - 1, 3)            # hujan teramati 3 hari sebelum hari d
+    jenuh = ante >= CFG["T_JENUH_MM"]
+    if jenuh and s_hujan >= CFG["SKOR_TINGKAT"][0]:
+        s_hujan = naik_tingkat(s_hujan)
+    hazard = clamp(s_hujan + CFG["BOBOT_LAHAN"] * (st["vuln"] - 50))
+    risk = clamp(hazard * (0.75 + 0.5 * st["expo"] / 100))
+    return {"rain1": round(harian), "rain3": round(rain3), "rain7": round(rain7), "anom": round(anom, 1),
+            "wet": round(wet), "jenuh": int(jenuh), "trig": round(trig),
+            "hazard": round(hazard), "risk": round(risk)}
 
 
 def round_geom(g, nd=4):

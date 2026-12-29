@@ -2,8 +2,9 @@ name: AWAS Kalsel - Sel Indeks Banjir H0-H7
 
 on:
   schedule:
-    # UTC. 06:41 dan 18:41 UTC = 14:41 dan 02:41 WITA
-    - cron: "41 6,18 * * *"
+    # UTC, 4× sehari, 20 menit setelah alert GFS (menit 23) agar memakai run GFS yang sama:
+    # 05:43, 11:43, 17:43, 23:43 UTC = 13:43, 19:43, 01:43, 07:43 WITA
+    - cron: "43 5,11,17,23 * * *"
   workflow_dispatch:
 
 permissions:
