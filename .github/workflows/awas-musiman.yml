@@ -1,0 +1,34 @@
+name: AWAS Kalsel - Prakiraan musiman (NMME)
+
+on:
+  schedule:
+    # NMME dirilis sekitar tanggal 8–10 tiap bulan; jalan tanggal 11 dan 18 (cadangan), 04:07 UTC
+    - cron: "7 4 11,18 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: awas-musiman
+  cancel-in-progress: false
+
+jobs:
+  musiman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests numpy xarray netCDF4
+      - name: Prakiraan musiman Kalsel
+        run: python scripts/awas_musiman.py
+      - name: Simpan ke repo
+        run: |
+          git config user.name "awas-bot"
+          git config user.email "awas-bot@users.noreply.github.com"
+          git add data/iklim/musiman.json
+          git commit -m "Prakiraan musiman $(date -u +'%Y-%m-%d')" || echo "tidak ada perubahan"
+          git pull --rebase -q && git push
