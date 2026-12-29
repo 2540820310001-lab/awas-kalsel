@@ -169,7 +169,7 @@ def poligon(gj):
 def kecamatan_teratas(rows, status, t72, max_daily):
     """Kecamatan dengan hujan ramalan tertinggi di tiap kab/kota berstatus ≥ WASPADA.
 
-    Info pendamping, bukan status: urut menurut rata-rata status piksel, lalu hujan 72 jam.
+    Info pendamping, bukan status: kecamatan yang ikut melewati ambang, urut menurut rata-rata hujan 72 jam.
     Mengembalikan {wilayah: [{kec, status_maks, t72, puncak}, ...]}.
     """
     aktif = {kunci(r["wilayah"]): r["wilayah"] for r in rows if r["status"] >= 1}
@@ -205,7 +205,7 @@ def kecamatan_teratas(rows, status, t72, max_daily):
             "t72": round(float(p["t72_mean"]), 1), "puncak": round(float(p.get("pk_mean") or 0), 1)})
     hasil = {}
     for kab, lst in per.items():
-        lst.sort(key=lambda d: (-d["st_mean"], -d["t72"]))
+        lst.sort(key=lambda d: (-(d["status_maks"] >= 1), -d["t72"]))  # yang kena ambang dulu, lalu hujan 72 jam
         hasil[kab] = [{k: v for k, v in d.items() if k != "st_mean"} for d in lst[:KEC_TOP]
                       if d["status_maks"] >= 1] or [{k: v for k, v in lst[0].items() if k != "st_mean"}]
     log("Kecamatan teratas: " + "; ".join(f"{k}: " + ", ".join(d["kec"] for d in v) for k, v in hasil.items()))
