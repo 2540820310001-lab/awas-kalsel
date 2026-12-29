@@ -244,7 +244,7 @@ def compute_raw(cells):
     mode = detect_accum_mode(run_raw, hours)
     # Citra hasil sum()/subtract() punya proyeksi bawaan 1°; tanpa setDefaultProjection,
     # resample("bilinear") menghaluskan hujan ke grid ±100 km dan puncak lokal hilang.
-    gfs_proj = ee.Image(run_raw.first()).projection()
+    gfs_proj = p_at(run_raw, 24 if 24 in hours else hours[-1]).projection()  # jam 0 tanpa band hujan
     fdays = [accum(run_raw, mode, 24 * (j - 1), 24 * j).rename(f"F{j}").setDefaultProjection(gfs_proj)
              for j in range(1, 8)]
     obs, obs_src = gsmap_daily(now)
