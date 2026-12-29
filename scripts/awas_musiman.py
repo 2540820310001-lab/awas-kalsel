@@ -50,23 +50,21 @@ def daftar_model():
     return nama
 
 
-def buka(model, jalur):
+# Perataan dikerjakan di server IRI (bahasa Ingrid): kotak Kalsel lalu rerata X, Y dan anggota ansambel,
+# sehingga yang diunduh hanya deret S × L kecil, bukan medan global.
+RATA = (f"/X/{LON[0]}/{LON[1]}/RANGEEDGES/Y/{LAT[0]}/{LAT[1]}/RANGEEDGES/%5BX/Y%5Daverage/%5BM%5Daverage")
+
+
+def buka(model, jalur, ekor=""):
     for j in jalur:
-        url = f"{IRI}/.{model}/.{j}/.prec/dods"
+        url = f"{IRI}/.{model}/.{j}/.prec{RATA}{ekor}/dods"
         try:
             ds = xr.open_dataset(url, decode_times=False)
-            return ds["prec"], url
+            da = ds["prec"].load()
+            return da, url
         except Exception as e:  # noqa: BLE001
-            log(f"  {model}: {j} tidak bisa dibuka ({e.__class__.__name__})")
+            log(f"  {model}: {j} tidak bisa dibuka ({e.__class__.__name__}: {str(e)[:100]})")
     return None, None
-
-
-def kotak(da):
-    x = da["X"].values
-    y = da["Y"].values
-    xs = slice(*LON) if x[0] < x[-1] else slice(LON[1], LON[0])
-    ys = slice(*LAT) if y[0] < y[-1] else slice(LAT[1], LAT[0])
-    return da.sel(X=xs, Y=ys)
 
 
 def bulan_dari_S(s):
@@ -76,20 +74,17 @@ def bulan_dari_S(s):
 
 
 def satu_model(model):
-    fc, url_fc = buka(model, JALUR_FC)
-    hc, url_hc = buka(model, JALUR_HC)
-    if fc is None or hc is None:
+    fc, url_fc = buka(model, JALUR_FC, "/S/last/VALUE")
+    if fc is None:
         return None
-    s_akhir = float(fc["S"].values[-1])
+    hc, _ = buka(model, JALUR_HC)
+    if hc is None:
+        return None
+    s_akhir = float(np.atleast_1d(fc["S"].values)[-1]) if "S" in fc.coords else None
     th, bl = bulan_dari_S(s_akhir)
-    f = kotak(fc.sel(S=s_akhir)).mean(["X", "Y"])
-    if "M" in f.dims:
-        f = f.mean("M")
-    f = f.load()
-    # hindcast dengan bulan awal yang sama
+    f = fc.squeeze()
     s_hc = [s for s in hc["S"].values if bulan_dari_S(s)[1] == bl]
-    h = kotak(hc.sel(S=s_hc)).mean(["X", "Y"])
-    h = h.mean([d for d in ("S", "M") if d in h.dims]).load()
+    h = hc.sel(S=s_hc).mean("S")
     out = []
     for L in f["L"].values:
         try:
@@ -98,10 +93,9 @@ def satu_model(model):
             continue
         if not np.isfinite(fv) or not np.isfinite(hv) or hv <= 0:
             continue
-        # L = 0,5 → bulan awal itu sendiri; target = S + floor(L)
-        idx = (bl - 1) + int(np.floor(L))
+        idx = (bl - 1) + int(np.floor(L))  # L = 0,5 → bulan awal itu sendiri
         out.append({"tahun": th + idx // 12, "bulan": idx % 12 + 1, "anom_pct": round((fv / hv - 1) * 100)})
-    log(f"  {model}: mulai {BULAN[bl - 1]} {th}, {len(out)} bulan, anomali {[o['anom_pct'] for o in out]}")
+    log(f"  {model}: mulai {BULAN[bl - 1]} {th}, hindcast {len(s_hc)} th, anomali {[o['anom_pct'] for o in out]}")
     return {"model": model, "mulai": f"{th}-{bl:02d}", "bulan": out, "sumber": url_fc}
 
 
