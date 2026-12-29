@@ -92,6 +92,9 @@ def nino34_mingguan_cpc():
         if len(angka) == 8:
             d = datetime.strptime(m.group(1).title(), "%d%b%Y").date()
             out.append((d.isoformat(), float(angka[5])))
+    baris = [ln for ln in (t or "").splitlines() if re.match(r"\s*\d{2}[A-Z]{3}\d{4}", ln)]
+    if baris:
+        log(f"  contoh baris terakhir: {baris[-1]!r}")
     log(f"Niño 3.4 mingguan CPC: {len(out)} minggu" + (f", terakhir {out[-1]}" if out else ""))
     return out[-104:]
 
@@ -116,9 +119,12 @@ def oisst_mingguan(minggu=104):
         return img.reduceRegions(fc, ee.Reducer.mean(), 25000).map(
             lambda f: f.set("t", a.format("YYYY-MM-dd")))
 
-    res = ee.FeatureCollection(ee.List.sequence(0, minggu - 1).map(satu)).flatten().getInfo()
+    feats = []
+    for i0 in range(0, minggu, 8):  # sedikit-sedikit: EE membatasi agregasi bersamaan
+        blok = ee.FeatureCollection(ee.List.sequence(i0, min(i0 + 8, minggu) - 1).map(satu)).flatten().getInfo()
+        feats += blok["features"]
     per = {}
-    for f in res["features"]:
+    for f in feats:
         p = f["properties"]
         if p.get("mean") is not None:
             per.setdefault(p["t"], {})[p["k"]] = p["mean"]
@@ -133,7 +139,14 @@ def oisst_mingguan(minggu=104):
 
 # --------------------------------------------------------------------------- MJO
 def mjo_bom(hari=90):
-    t = ambil("http://www.bom.gov.au/climate/mjo/graphics/rmm.74toRealtime.txt")
+    t = None
+    for url in ("https://www.bom.gov.au/clim_data/IDCKGEM000/rmm.74toRealtime.txt",
+                "http://www.bom.gov.au/climate/mjo/graphics/rmm.74toRealtime.txt"):
+        t = ambil(url)
+        if t and "RMM" in t[:400].upper() or (t and re.search(r"^\s*\d{4}\s+\d+\s+\d+\s+-?\d", t, re.M)):
+            log(f"MJO dari {url}")
+            break
+        t = None
     out = []
     for ln in (t or "").splitlines():
         a = ln.split()
@@ -158,7 +171,7 @@ def geom_kalsel():
     def dua_d(c):
         return [round(c[0], 4), round(c[1], 4)] if isinstance(c[0], (int, float)) else [dua_d(x) for x in c]
     gj = mapping(g)
-    return ee.Geometry({"type": gj["type"], "coordinates": dua_d(json.loads(json.dumps(gj)))}, None, False)
+    return ee.Geometry({"type": gj["type"], "coordinates": dua_d(json.loads(json.dumps(gj))["coordinates"])}, None, False)
 
 
 def chirps_bulanan():
