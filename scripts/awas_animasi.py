@@ -138,12 +138,42 @@ def bingkai_gfs(sejak_utc):
     return out, run_utc
 
 
+def bingkai_isi(obs_akhir, run_utc):
+    """Isi jeda antara pengamatan satelit terakhir dan run GFS terbaru dengan jam 0–6
+    dari run GFS sebelumnya (tiap run 6 jam: jendela (0,3] dan (3,6])."""
+    if run_utc - obs_akhir < timedelta(hours=LANGKAH_GFS):
+        return []
+    awal = obs_akhir - timedelta(hours=6)
+    gfs = (ee.ImageCollection("NOAA/GFS0P25")
+           .filterDate(awal.strftime("%Y-%m-%dT%H:%M:%S"), run_utc.strftime("%Y-%m-%dT%H:%M:%S"))
+           .filter(ee.Filter.lte("forecast_hours", 6)).select("total_precipitation_surface"))
+    runs = sorted(set(gfs.aggregate_array("creation_time").getInfo()))
+    out = []
+    for c in runs:
+        c_utc = datetime.fromtimestamp(c / 1000, timezone.utc)
+        run = gfs.filter(ee.Filter.eq("creation_time", c))
+        hours = run.aggregate_array("forecast_hours").getInfo()
+        if not all(h in hours for h in (3, 6)):
+            continue
+        mode = "cumulative" if 1 not in hours else detect_accum_mode(run, sorted(hours))
+        proj = p_at(run, 3).projection()
+        for a, b in ((0, 3), (3, 6)):
+            akhir = c_utc + timedelta(hours=b)
+            if akhir <= obs_akhir or akhir > run_utc:
+                continue
+            rate = hujan_jendela(run, mode, a, b).divide(b - a)
+            out.append(("isi", akhir, rate.setDefaultProjection(proj).resample("bilinear")))
+    log(f"Pengisi jeda: {len(out)} bingkai dari {len(runs)} run GFS sebelumnya")
+    return out
+
+
 def main():
     init_ee()
     OUT.mkdir(parents=True, exist_ok=True)
     obs, obs_src = bingkai_gsmap()
     gfs, run_utc = bingkai_gfs(obs[-1][1])
-    semua = obs + gfs
+    isi = bingkai_isi(obs[-1][1], run_utc)
+    semua = obs + isi + gfs
 
     def kerja(item):
         jenis, akhir, rate = item
@@ -151,7 +181,7 @@ def main():
         maks = gambar(rate, OUT / nama)
         ok = maks is not None
         return {"maks_mm_jam": round(maks, 1) if ok else None,
-                "file": nama, "jenis": "pengamatan" if jenis == "obs" else "ramalan",
+                "file": nama, "jenis": {"obs": "pengamatan", "isi": "model", "gfs": "ramalan"}[jenis],
                 "waktu_utc": akhir.strftime("%Y-%m-%dT%H:%MZ"),
                 "waktu_wita": akhir.astimezone(WITA).strftime("%Y-%m-%d %H:%M"),
                 "satuan": "mm/jam" if jenis == "obs" else f"mm/jam (rata-rata {LANGKAH_GFS} jam)"} if ok else None
@@ -168,8 +198,9 @@ def main():
         "run_gfs_wita": run_utc.astimezone(WITA).strftime("%Y-%m-%d %H:%M"),
         "pengamatan_terakhir_wita": obs[-1][1].astimezone(WITA).strftime("%Y-%m-%d %H:%M"),
         # jeda antara pengamatan terakhir dan bingkai ramalan pertama (data satelit di GEE bisa tertinggal)
-        "jeda_jam": round(((gfs[0][1] - timedelta(hours=LANGKAH_GFS)) - obs[-1][1]).total_seconds() / 3600, 1)
-        if gfs else None,
+        "jeda_jam": round((run_utc - obs[-1][1]).total_seconds() / 3600, 1),
+        "catatan_model": ("Bingkai 'model' mengisi jeda antara pengamatan satelit terakhir dan run GFS terbaru, "
+                          "memakai ramalan 0–6 jam dari run GFS sebelumnya."),
         "legenda": [{"warna": w, "label": lb} for w, lb in zip(WARNA, LABEL)],
         "frames": frames,
     }
@@ -177,6 +208,7 @@ def main():
     ukuran = sum(p.stat().st_size for p in OUT.glob("*.png")) / 1e6
     log(f"Tersimpan {len(frames)} bingkai ({ukuran:.1f} MB): "
         f"{sum(f['jenis'] == 'pengamatan' for f in frames)} pengamatan, "
+        f"{sum(f['jenis'] == 'model' for f in frames)} model pengisi jeda, "
         f"{sum(f['jenis'] == 'ramalan' for f in frames)} ramalan")
 
 
