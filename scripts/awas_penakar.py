@@ -216,6 +216,15 @@ def ringkas_tma(p):
     # lonjakan tak wajar: naik/turun >2 m dari hari data sebelumnya tetapi nyaris rata sepanjang hari
     # (pola pergeseran datum/sensor, bukan banjir yang naik bertahap)
     lonjak = abs(out["ubah_m"]) > 2.0 and (v[-1][3] - v[-1][2]) < 0.2
+    # pergeseran level: lompatan seperti itu dalam 30 hari terakhir dan level belum kembali
+    # (sensor/datum berpindah lalu stabil di level baru, bukan banjir yang naik-turun)
+    for j in range(len(v) - 1, max(0, len(v) - 31), -1):
+        a, b = v[j - 1], v[j]
+        if abs(b[1] - a[1]) > 2.0 and (b[3] - b[2]) < 0.2:
+            if abs(v[-1][1] - a[1]) > 1.5:
+                lonjak = True
+                out["catatan"] = f"level bergeser {b[1] - a[1]:+.2f} m pada {b[0]} dan belum kembali"
+            break
     if macet or lonjak or abs(v[-1][1] - med) > batas:
         out["kelas"] = "diragukan"
     elif v[-1][1] >= p98:
@@ -284,7 +293,8 @@ def tulis_geojson(pos, terkini, tma=None):
             if p["slug"] in tm:
                 t = tm[p["slug"]]
                 prop.update({"tma_kelas": t["kelas"], "tma_p90_m": t["p90_m"], "tma_p98_m": t["p98_m"],
-                             "tma_naik_cepat": t["naik_cepat"], "tma_n_acuan": t["n_acuan"]})
+                             "tma_naik_cepat": t["naik_cepat"], "tma_n_acuan": t["n_acuan"],
+                             "tma_catatan": t.get("catatan")})
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": list(xy)}, "properties": prop})
     gj = {"type": "FeatureCollection", "dibuat_wita": datetime.now(WITA).strftime("%Y-%m-%d %H:%M"),
           "ambang_1h": AMBANG_1H, "ambang_3h": AMBANG_3H,
