@@ -1,0 +1,43 @@
+name: AWAS Kalsel - Ubin elevasi FABDEM (alat profil)
+
+# Sekali jalan (manual). Elevasi tidak berubah, jadi tidak perlu jadwal.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: awas-dem
+  cancel-in-progress: false
+
+jobs:
+  dem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt numpy pillow requests shapely
+      - name: Buat ubin FABDEM
+        env:
+          GEE_SERVICE_ACCOUNT_KEY: ${{ secrets.GEE_SERVICE_ACCOUNT_KEY }}
+          GEE_PROJECT: ee-helioscopejay
+          OUT: out_dem
+        run: python scripts/awas_dem_ubin.py
+      - name: Terbitkan ke branch data-dem (tanpa riwayat)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out_dem
+          git init -q
+          git checkout -q -b data-dem
+          git config user.name "awas-kalsel-bot"
+          git config user.email "awas-kalsel-bot@users.noreply.github.com"
+          git add .
+          git commit -qm "Ubin FABDEM Kalsel $(date -u +'%Y-%m-%d')"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data-dem
+          echo "Terbit: https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data-dem/index.json"
