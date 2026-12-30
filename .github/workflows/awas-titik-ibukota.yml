@@ -1,0 +1,50 @@
+name: AWAS Kalsel - Hujan bulanan ibu kota kab/kota
+
+# Tanggal 3 dan 18 tiap bulan; manual dari tab Actions (FULL=1 untuk hitung ulang 1981-sekarang).
+on:
+  schedule:
+    - cron: "41 2 3,18 * *"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "1 = hitung ulang semua tahun"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: awas-titik-ibukota
+  cancel-in-progress: false
+
+jobs:
+  titik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependensi
+        run: pip install -r requirements.txt pyproj
+      - name: Ambil hujan bulanan titik ibu kota
+        env:
+          GEE_SERVICE_ACCOUNT_KEY: ${{ secrets.GEE_SERVICE_ACCOUNT_KEY }}
+          GEE_PROJECT: ee-helioscopejay
+          FULL: ${{ github.event.inputs.full }}
+        run: python scripts/awas_titik_ibukota.py
+      - name: Simpan hasil ke repo
+        run: |
+          git config user.name "awas-kalsel-bot"
+          git config user.email "awas-kalsel-bot@users.noreply.github.com"
+          git add data/titik/
+          if git diff --cached --quiet; then
+            echo "Tidak ada hasil baru"
+          else
+            git commit -m "Hujan bulanan ibu kota $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase
+            git push
+          fi
