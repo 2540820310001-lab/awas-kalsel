@@ -1,5 +1,5 @@
 {
- "dibuat": "2026-12-31T05:44+08:00",
+ "dibuat": "2026-12-31T06:44+08:00",
  "ambang_1h": 80.0,
  "ambang_3h": 150.0,
  "pos": [
@@ -21,8 +21,8 @@
    "lon": 114.7153,
    "tanggal": "2026-12-31",
    "umur_hari": 0,
-   "hujan_1h": 52.0,
-   "hujan_3h": 130.0,
+   "hujan_1h": 53.5,
+   "hujan_3h": 133.0,
    "lewat_ambang": false
   },
   {
