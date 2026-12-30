@@ -12,7 +12,6 @@ Nama berkas: <bujur barat>_<lintang selatan>.png, mis. 114.75_-3.50.png
 Keluaran: folder OUT (default data_dem/) berisi blok PNG dan index.json.
 Lisensi FABDEM: CC BY-NC-SA 4.0 (non-komersial, berbagi serupa).
 """
-import io
 import json
 import math
 import os
@@ -21,7 +20,6 @@ import time
 from pathlib import Path
 
 import numpy as np
-import requests
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,18 +59,16 @@ def daftar_blok():
 
 
 def unduh(ee, img, lon0, lat0):
+    """computePixels (izin komputasi biasa; tidak perlu izin thumbnails/download EE)."""
     res = 1 / 3600
-    url = img.getDownloadURL({
-        "format": "NPY", "crs": "EPSG:4326",
-        "crsTransform": [res, 0, lon0, 0, -res, lat0 + BLOK],
-        "dimensions": f"{PX}x{PX}",
-    })
+    grid = {"dimensions": {"width": PX, "height": PX},
+            "affineTransform": {"scaleX": res, "shearX": 0, "translateX": lon0,
+                                "shearY": 0, "scaleY": -res, "translateY": lat0 + BLOK},
+            "crsCode": "EPSG:4326"}
     for i in range(5):
         try:
-            r = requests.get(url, timeout=180)
-            r.raise_for_status()
-            a = np.load(io.BytesIO(r.content))
-            return a[a.dtype.names[0]] if a.dtype.names else a
+            a = ee.data.computePixels({"expression": img.rename("z").toFloat(), "fileFormat": "NUMPY_NDARRAY", "grid": grid})
+            return a["z"]
         except Exception as e:  # noqa: BLE001
             log(f"blok {lon0},{lat0}: gagal ({str(e)[:120]}); coba lagi {i + 1}/5")
             time.sleep(10 * (i + 1))
