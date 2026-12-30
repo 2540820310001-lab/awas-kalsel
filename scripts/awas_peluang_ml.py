@@ -198,7 +198,7 @@ def hitung():
     D["kontrib"] = list(((X - np.array(M["skala_rerata"])) / np.array(M["skala_sd"])) * np.array(M["koef"]))
     akhir = D.dropna(subset=["s3_mean"]).tanggal.max()
     if "hulu_s3" in FIT:  # tanggal terakhir yang hujan kab/kota dan hulunya sama-sama lengkap
-        akhir = min(akhir, D.dropna(subset=["hulu_s3"]).tanggal.max())
+        akhir = min(akhir, pd.to_datetime(pd.read_csv(HULU_CSV, usecols=["tanggal"]).tanggal.max()))
     D = D[D.tanggal <= akhir]
     a = M["ambang"]
     lv = lambda p: "tinggi" if p >= a["tinggi"] else ("sedang" if p >= a["sedang"] else "rendah")  # noqa: E731
