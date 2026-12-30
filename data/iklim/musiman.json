@@ -1,0 +1,476 @@
+{
+ "dibuat_wita": "2026-12-30 08:57",
+ "mulai": "2026-12",
+ "sumber": "Copernicus C3S, seasonal-monthly-single-levels (CC-BY 4.0)",
+ "area_nwse": [
+  -1.25,
+  114.25,
+  -4.25,
+  116.75
+ ],
+ "catatan": "Anomali hujan bulanan rata-rata kotak Kalsel: rerata ansambel tiap model dibanding klimatologi hindcast model itu sendiri (1993–2016). Keandalan menurun untuk bulan yang lebih jauh.",
+ "model": [
+  "ECMWF (sistem 51)",
+  "Météo-France (sistem 9)",
+  "DWD (sistem 22)",
+  "CMCC (sistem 4)",
+  "NCEP (sistem 2)",
+  "JMA (sistem 4)",
+  "ECCC (sistem 5)",
+  "BOM (sistem 2)"
+ ],
+ "gabungan": [
+  {
+   "tahun": 2026,
+   "bulan": 12,
+   "label": "Des 2026",
+   "rerata_pct": 2,
+   "median_pct": 4,
+   "min_pct": -30,
+   "maks_pct": 21,
+   "n_basah": 5,
+   "n": 8
+  },
+  {
+   "tahun": 2027,
+   "bulan": 1,
+   "label": "Jan 2027",
+   "rerata_pct": -1,
+   "median_pct": -16,
+   "min_pct": -24,
+   "maks_pct": 35,
+   "n_basah": 3,
+   "n": 8
+  },
+  {
+   "tahun": 2027,
+   "bulan": 2,
+   "label": "Feb 2027",
+   "rerata_pct": -19,
+   "median_pct": -29,
+   "min_pct": -38,
+   "maks_pct": 30,
+   "n_basah": 1,
+   "n": 8
+  },
+  {
+   "tahun": 2027,
+   "bulan": 3,
+   "label": "Mar 2027",
+   "rerata_pct": -28,
+   "median_pct": -32,
+   "min_pct": -47,
+   "maks_pct": 24,
+   "n_basah": 1,
+   "n": 8
+  },
+  {
+   "tahun": 2027,
+   "bulan": 4,
+   "label": "Apr 2027",
+   "rerata_pct": -17,
+   "median_pct": -27,
+   "min_pct": -42,
+   "maks_pct": 32,
+   "n_basah": 1,
+   "n": 8
+  },
+  {
+   "tahun": 2027,
+   "bulan": 5,
+   "label": "Mei 2027",
+   "rerata_pct": 17,
+   "median_pct": 20,
+   "min_pct": -28,
+   "maks_pct": 41,
+   "n_basah": 7,
+   "n": 8
+  }
+ ],
+ "per_model": [
+  {
+   "model": "ECMWF (sistem 51)",
+   "pusat": "ecmwf",
+   "bulan": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "mm_hari": 10.16,
+     "normal_mm_hari": 9.17,
+     "anom_pct": 11
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "mm_hari": 8.14,
+     "normal_mm_hari": 9.47,
+     "anom_pct": -14
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "mm_hari": 6.99,
+     "normal_mm_hari": 9.6,
+     "anom_pct": -27
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "mm_hari": 6.67,
+     "normal_mm_hari": 9.5,
+     "anom_pct": -30
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "mm_hari": 8.37,
+     "normal_mm_hari": 8.69,
+     "anom_pct": -4
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "mm_hari": 10.11,
+     "normal_mm_hari": 7.19,
+     "anom_pct": 41
+    }
+   ]
+  },
+  {
+   "model": "Météo-France (sistem 9)",
+   "pusat": "meteo_france",
+   "bulan": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "mm_hari": 14.34,
+     "normal_mm_hari": 12.82,
+     "anom_pct": 12
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "mm_hari": 10.31,
+     "normal_mm_hari": 12.78,
+     "anom_pct": -19
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "mm_hari": 7.78,
+     "normal_mm_hari": 12.56,
+     "anom_pct": -38
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "mm_hari": 7.49,
+     "normal_mm_hari": 11.64,
+     "anom_pct": -36
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "mm_hari": 9.94,
+     "normal_mm_hari": 10.88,
+     "anom_pct": -9
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "mm_hari": 11.05,
+     "normal_mm_hari": 10.28,
+     "anom_pct": 7
+    }
+   ]
+  },
+  {
+   "model": "DWD (sistem 22)",
+   "pusat": "dwd",
+   "bulan": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "mm_hari": 5.42,
+     "normal_mm_hari": 7.79,
+     "anom_pct": -30
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "mm_hari": 10.3,
+     "normal_mm_hari": 7.75,
+     "anom_pct": 33
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "mm_hari": 9.47,
+     "normal_mm_hari": 7.28,
+     "anom_pct": 30
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "mm_hari": 9.86,
+     "normal_mm_hari": 7.94,
+     "anom_pct": 24
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "mm_hari": 10.69,
+     "normal_mm_hari": 8.12,
+     "anom_pct": 32
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "mm_hari": 11.26,
+     "normal_mm_hari": 8.82,
+     "anom_pct": 28
+    }
+   ]
+  },
+  {
+   "model": "CMCC (sistem 4)",
+   "pusat": "cmcc",
+   "bulan": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "mm_hari": 11.25,
+     "normal_mm_hari": 10.51,
+     "anom_pct": 7
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "mm_hari": 9.01,
+     "normal_mm_hari": 11.19,
+     "anom_pct": -19
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "mm_hari": 7.5,
+     "normal_mm_hari": 10.88,
+     "anom_pct": -31
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "mm_hari": 6.73,
+     "normal_mm_hari": 10.35,
+     "anom_pct": -35
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "mm_hari": 7.59,
+     "normal_mm_hari": 10.75,
+     "anom_pct": -29
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "mm_hari": 10.68,
+     "normal_mm_hari": 8.95,
+     "anom_pct": 19
+    }
+   ]
+  },
+  {
+   "model": "NCEP (sistem 2)",
+   "pusat": "ncep",
+   "bulan": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "mm_hari": 6.71,
+     "normal_mm_hari": 7.44,
+     "anom_pct": -10
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "mm_hari": 10.78,
+     "normal_mm_hari": 8.0,
+     "anom_pct": 35
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "mm_hari": 6.61,
+     "normal_mm_hari": 7.23,
+     "anom_pct": -9
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "mm_hari": 4.82,
+     "normal_mm_hari": 6.72,
+     "anom_pct": -28
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "mm_hari": 3.88,
+     "normal_mm_hari": 6.7,
+     "anom_pct": -42
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "mm_hari": 4.3,
+     "normal_mm_hari": 5.96,
+     "anom_pct": -28
+    }
+   ]
+  },
+  {
+   "model": "JMA (sistem 4)",
+   "pusat": "jma",
+   "bulan": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "mm_hari": 11.01,
+     "normal_mm_hari": 10.75,
+     "anom_pct": 2
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "mm_hari": 7.81,
+     "normal_mm_hari": 10.34,
+     "anom_pct": -24
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "mm_hari": 6.41,
+     "normal_mm_hari": 9.95,
+     "anom_pct": -36
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "mm_hari": 5.18,
+     "normal_mm_hari": 9.83,
+     "anom_pct": -47
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "mm_hari": 6.8,
+     "normal_mm_hari": 9.25,
+     "anom_pct": -26
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "mm_hari": 8.25,
+     "normal_mm_hari": 6.84,
+     "anom_pct": 21
+    }
+   ]
+  },
+  {
+   "model": "ECCC (sistem 5)",
+   "pusat": "eccc",
+   "bulan": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "mm_hari": 10.39,
+     "normal_mm_hari": 8.59,
+     "anom_pct": 21
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "mm_hari": 8.88,
+     "normal_mm_hari": 7.52,
+     "anom_pct": 18
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "mm_hari": 6.56,
+     "normal_mm_hari": 6.91,
+     "anom_pct": -5
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "mm_hari": 5.87,
+     "normal_mm_hari": 8.09,
+     "anom_pct": -27
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "mm_hari": 6.4,
+     "normal_mm_hari": 9.46,
+     "anom_pct": -32
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "mm_hari": 8.9,
+     "normal_mm_hari": 8.19,
+     "anom_pct": 9
+    }
+   ]
+  },
+  {
+   "model": "BOM (sistem 2)",
+   "pusat": "bom",
+   "bulan": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "mm_hari": 9.05,
+     "normal_mm_hari": 9.13,
+     "anom_pct": -1
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "mm_hari": 7.02,
+     "normal_mm_hari": 8.87,
+     "anom_pct": -21
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "mm_hari": 5.54,
+     "normal_mm_hari": 8.76,
+     "anom_pct": -37
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "mm_hari": 5.17,
+     "normal_mm_hari": 8.82,
+     "anom_pct": -41
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "mm_hari": 6.72,
+     "normal_mm_hari": 9.27,
+     "anom_pct": -28
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "mm_hari": 10.02,
+     "normal_mm_hari": 7.26,
+     "anom_pct": 38
+    }
+   ]
+  }
+ ]
+}
