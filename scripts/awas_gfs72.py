@@ -550,77 +550,85 @@ def build_message(meta, rows, prev_status, min_status, force_send=False, prev_su
         return None
 
     aktif = [r for r in rows if r["status"] >= 1]
-    judul = ("<b>📋 AWAS Kalsel — Ringkasan Hujan 72 Jam</b>" if force_send and not naik and not turun
-             else "<b>⚠️ AWAS Kalsel — Prakiraan Hujan 72 Jam</b>")
-    lines = [
-        judul,
-        "<i>Peringatan tingkat kabupaten/kota</i>",
-        f"Run GFS: {meta['run_gfs_wita']} WITA",
-        f"Berlaku s.d.: {meta['berlaku_sampai_wita']} WITA",
-        "",
-    ]
+    BLN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+    run = datetime.strptime(meta["run_gfs_wita"], "%Y-%m-%d %H:%M")
+    sampai = datetime.strptime(meta["berlaku_sampai_wita"], "%Y-%m-%d %H:%M")
+    tgl = lambda d: f"{d.day} {BLN[d.month - 1]} {d:%H.%M}"  # noqa: E731
+    mm = lambda v: "-" if v is None else f"{float(v):.0f}"  # noqa: E731
+    m_ = lambda v: f"{float(v):.2f}".replace(".", ",")  # noqa: E731
+
+    def hari(h):  # "H+3" -> "H+3, 1 Jan"
+        try:
+            d = run + timedelta(days=int(str(h).split("+")[1]) - 1)
+            return f"{h}, {d.day} {BLN[d.month - 1]}"
+        except (IndexError, ValueError):
+            return str(h)
+
+    judul = ("📋 <b>AWAS Kalsel · Ringkasan hujan 72 jam</b>" if force_send and not naik and not turun
+             else "⚠️ <b>AWAS Kalsel · Prakiraan hujan 72 jam</b>")
+    lines = [judul, f"<i>Berlaku {tgl(run)} – {tgl(sampai)} WITA (GFS)</i>"]
+    kec_all = meta.get("kecamatan_teratas") or {}
     if aktif:
-        for r in aktif:
-            mark = " ⬆️" if r in naik else ""
-            lines.append(
-                f"{STATUS_ICON[r['status']]} <b>{r['status_label']}</b> — {r['wilayah']}{mark} "
-                f"(±{r['luas_pct']}% wilayah)\n"
-                f"    alasan: {r['alasan'] or '-'}\n"
-                f"    puncak {r['puncak_mm']} mm ({r['puncak_hari']}), "
-                f"72 jam {r['t72_max']} mm, anteseden {r['ante_mean']} mm"
-            )
-            kec = (meta.get("kecamatan_teratas") or {}).get(r["wilayah"]) or []
-            if kec:
-                lines.append("    📍 perhatian lebih: " + ", ".join(
-                    f"Kec. {d['kec']} ({d['t72']:g} mm/72 jam)" for d in kec))
+        for st in (3, 2, 1):
+            grup = sorted([r for r in aktif if r["status"] == st], key=lambda r: -(r["t72_max"] or 0))
+            if not grup:
+                continue
+            lines += ["", f"{STATUS_ICON[st]} <b>{STATUS_LABEL[st]}</b> · {len(grup)} wilayah"]
+            for r in grup:
+                lines.append(f"<b>{r['wilayah']}</b>{' ⬆️' if r in naik else ''} · {r['luas_pct']}% wilayah")
+                lines.append(f"   ☔ 72 jam {mm(r['t72_max'])} mm · puncak {mm(r['puncak_mm'])} mm ({hari(r['puncak_hari'])})")
+                if "tanah jenuh" in (r.get("alasan") or ""):
+                    lines.append(f"   💧 tanah jenuh: hujan 3 hari lalu {mm(r['ante_mean'])} mm")
+                kec = kec_all.get(r["wilayah"]) or []
+                if kec:
+                    lines.append("   📍 " + " · ".join(f"{d['kec']} {mm(d['t72'])}" for d in kec) + " mm")
     else:
-        lines.append("🟢 Semua kabupaten/kota AMAN")
+        lines += ["", "🟢 Semua kabupaten/kota <b>AMAN</b>"]
     if force_send:
-        teratas = sorted(rows, key=lambda r: -(r["t72_max"] or 0))[:3]
-        lines.append("")
-        lines.append("Akumulasi 72 jam tertinggi:")
-        for r in teratas:
-            lines.append(f"  • {r['wilayah']}: {r['t72_max']} mm "
-                         f"(puncak {r['puncak_mm']} mm, {r['puncak_hari']})")
+        lines += ["", "<b>Hujan 72 jam tertinggi</b>"]
+        for r in sorted(rows, key=lambda r: -(r["t72_max"] or 0))[:3]:
+            lines.append(f"   • {r['wilayah']}: {mm(r['t72_max'])} mm (puncak {mm(r['puncak_mm'])} mm, {hari(r['puncak_hari'])})")
     if turun:
-        lines.append("")
-        lines.append("✅ Kembali di bawah ambang: " + ", ".join(r["wilayah"] for r in turun))
+        lines += ["", "✅ Kembali aman: " + ", ".join(r["wilayah"] for r in turun)]
+
+    info = []
     for s in sungai:
         if s["aktif"]:
-            lines += ["", f"🌊 <b>Info {s['nama']} (eksperimental)</b>{' ⬆️' if s in s_on else ''}",
-                      f"    hujan GFS 72 jam rata-rata tangkapan hulu AWLR {s['pos']}: "
-                      f"{s['t72_mm']} mm (ambang {s['ambang_mm']} mm)",
-                      f"    {s['keterangan']}"]
+            info += ["", f"🌊 <b>{s['nama']}</b>{' ⬆️' if s in s_on else ''} <i>(eksperimen)</i>",
+                     f"   Hujan hulu (tangkapan AWLR {s['pos']}) 72 jam {mm(s['t72_mm'])} mm, ambang {mm(s['ambang_mm'])} mm",
+                     f"   {s['keterangan'][0].upper() + s['keterangan'][1:]}"]
         elif s in s_off:
-            lines += ["", f"✅ Info {s['nama']}: hujan tangkapan kembali di bawah {s['ambang_mm']} mm "
-                          f"({s['t72_mm']} mm)"]
+            info += ["", f"✅ {s['nama']}: hujan hulu kembali di bawah {mm(s['ambang_mm'])} mm ({mm(s['t72_mm'])} mm)"]
     if pk_aktif:
-        lines += ["", f"🌧️ <b>Info penakar BWS (eksperimental)</b>{' ⬆️' if p_on else ''}",
-                  f"    hujan teramati ≥{pk['ambang_1h']:g} mm/hari atau ≥{pk['ambang_3h']:g} mm/3 hari:"]
+        info += ["", f"🌧️ <b>Hujan teramati pos BWS</b>{' ⬆️' if p_on else ''} <i>(eksperimen)</i>"]
         for p in sorted(pk_aktif.values(), key=lambda p: -(p.get("hujan_3h") or p.get("hujan_1h") or 0)):
-            lines.append(f"  • {nama_pos(p['nama'])}: {p['hujan_1h']} mm ({p['tanggal']}), "
-                         f"3 hari {p['hujan_3h']} mm{' ⬆️' if p in p_on else ''}")
-        lines.append("    hari pengamatan mulai 07.00 WITA; nilai hari ini masih bisa bertambah")
+            info.append(f"   • {nama_pos(p['nama'])}: {mm(p['hujan_1h'])} mm hari ini, "
+                        f"{mm(p['hujan_3h'])} mm 3 hari{' ⬆️' if p in p_on else ''}")
     elif p_off:
-        lines += ["", "✅ Info penakar BWS: semua pos kembali di bawah ambang"]
+        info += ["", "✅ Hujan pos BWS: semua kembali di bawah ambang"]
     if ma_aktif:
-        lines += ["", f"📈 <b>Muka air pos BWS (eksperimental)</b>{' ⬆️' if t_on else ''}"]
-        for p in sorted(ma_aktif.values(), key=lambda p: p["nama"]):
+        info += ["", f"📈 <b>Muka air pos BWS</b>{' ⬆️' if t_on else ''} <i>(eksperimen)</i>"]
+        for p in sorted(ma_aktif.values(), key=lambda p: (not p.get("naik_cepat"), p["nama"])):
             ket = []
-            if p["kelas"] == "sangat_tinggi":
-                ket.append(f"≥ acuan tinggi {p['p98_m']} m")
             if p.get("naik_cepat"):
-                ket.append(f"naik {p['ubah_m']:+.2f} m/hari")
-            lines.append(f"  • {nama_pos(p['nama'])}: {p['rerata_m']} m ({p['tanggal']}), "
-                         f"{', '.join(ket)}{' ⬆️' if p in t_on else ''}")
-        lines.append("    acuan = persentil 98 arsip pos 2024–2026, bukan ambang siaga resmi BWS")
+                ket.append(f"naik {m_(p['ubah_m'])} m/hari")
+            if p["kelas"] == "sangat_tinggi":
+                ket.append(f"di atas acuan tinggi {m_(p['p98_m'])} m")
+            info.append(f"   • {nama_pos(p['nama'])}: {m_(p['rerata_m'])} m, {' · '.join(ket)}{' ⬆️' if p in t_on else ''}")
     elif t_off:
-        lines += ["", "✅ Muka air pos BWS: semua kembali di bawah acuan tinggi"]
-    if any((meta.get("kecamatan_teratas") or {}).get(r["wilayah"]) for r in aktif):
-        lines += ["", "<i>📍 = kecamatan dengan rata-rata hujan ramalan tertinggi di kab/kota itu; "
-                      "info pendamping, bukan status kecamatan.</i>"]
-    lines += ["", "<i>Ambang awal, belum dikalibrasi. Sumber: NOAA GFS via GEE, JAXA GSMaP, "
-                  "pos BWS Kalimantan III.</i>"]
+        info += ["", "✅ Muka air pos BWS: semua kembali di bawah acuan tinggi"]
+    lines += info
+
+    ket = [f"WASPADA/SIAGA/AWAS = hujan harian ≥{T_DAILY_LVL[1]}/{T_DAILY_LVL[2]}/{T_DAILY_LVL[3]} mm "
+           f"atau 72 jam ≥{T_72_LVL[1]}/{T_72_LVL[2]}/{T_72_LVL[3]} mm di ≥{round(CFG['AREA_FRAC'] * 100)}% wilayah"]
+    if any(kec_all.get(r["wilayah"]) for r in aktif):
+        ket.append("📍 kecamatan dengan hujan ramalan tertinggi (mm/72 jam), bukan status kecamatan")
+    if pk_aktif:
+        ket.append("hari pengamatan pos mulai 07.00 WITA")
+    if ma_aktif:
+        ket.append("acuan muka air = persentil 98 arsip pos 2024–2026, bukan siaga resmi BWS")
+    lines += ["", "<i>" + ". ".join(k[0].upper() + k[1:] for k in ket) + ". Ambang belum dikalibrasi penuh. Sumber: NOAA GFS, JAXA GSMaP, "
+                  "BWS Kalimantan III.</i>"]
     return "\n".join(lines)
 
 
