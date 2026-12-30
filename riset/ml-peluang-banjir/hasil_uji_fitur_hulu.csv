@@ -1,0 +1,5 @@
+model,ambang,ROC_AUC,PR_AUC,tertangkap,episode,POD,FAR,CSI,palsu
+tanpa hulu,POD≈aturan,0.843,0.052,30,54,0.556,0.899,0.093,268
+tanpa hulu,FAR≈aturan,0.843,0.052,41,54,0.759,0.915,0.082,443
+dengan hulu,POD≈aturan,0.844,0.053,32,54,0.593,0.899,0.094,286
+dengan hulu,FAR≈aturan,0.844,0.053,40,54,0.741,0.918,0.08,445

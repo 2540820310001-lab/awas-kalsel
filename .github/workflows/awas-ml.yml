@@ -1,0 +1,45 @@
+name: AWAS Kalsel - Indeks banjir ML (eksperimen)
+
+# Dua kali sehari: perbarui hujan GSMaP harian per kab/kota dan hulunya, lalu hitung indeks.
+# Tidak mengubah status AWAS, peta sel, atau Telegram.
+on:
+  schedule:
+    - cron: "29 1,13 * * *"   # 09:29 dan 21:29 WITA
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: awas-ml
+  cancel-in-progress: false
+
+jobs:
+  ml:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependensi
+        run: pip install -r requirements.txt pandas
+      - name: Hitung indeks ML
+        env:
+          GEE_SERVICE_ACCOUNT_KEY: ${{ secrets.GEE_SERVICE_ACCOUNT_KEY }}
+          GEE_PROJECT: ee-helioscopejay
+        run: python scripts/awas_peluang_ml.py
+      - name: Simpan hasil ke repo
+        run: |
+          git config user.name "awas-kalsel-bot"
+          git config user.email "awas-kalsel-bot@users.noreply.github.com"
+          git add data/ml/ data/kalibrasi/harian_kab_gsmap.csv data/kalibrasi/hulu/
+          if git diff --cached --quiet; then
+            echo "Tidak ada hasil baru"
+          else
+            git commit -m "Indeks banjir ML $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase
+            git push
+          fi

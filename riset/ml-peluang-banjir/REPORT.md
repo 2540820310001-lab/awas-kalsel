@@ -60,3 +60,16 @@ Contoh garis waktu. Hulu Sungai Tengah Jan 2021 (peluang maks 13,9%) dan Tanah L
 1. Ganti fitur "tetangga" dengan hujan daerah tangkapan hulu (HydroBASINS) untuk HSU, Barito Kuala dan Banjarmasin.
 2. Jalankan model berdampingan dengan aturan sekarang selama musim hujan 2026/2027, sebagai info eksperimental, sebelum dipakai menggantikan aturan.
 3. Kalibrasi ulang peluang tiap tahun ketika data DIBI baru masuk.
+
+## Tambahan 30 Des 2026: hujan daerah tangkapan hulu
+
+Penulis menambahkan hujan 3, 9 dan 15 hari di daerah tangkapan hulu luar tiap kab/kota (sub-DAS HydroBASINS level 12 yang airnya masuk dari luar wilayah; `scripts/awas_hulu_kab.py`). Hulu HSU seluas 5.804 km² (Balangan, HST, Tabalong), sedangkan Barito Kuala dan Tapin mencakup DAS Barito di Kalteng (52–55 ribu km²). Uji memakai protokol yang sama, dengan data mulai 15 Jan 2018 agar hujan 15 hari lengkap.
+
+| Model logistik, ambang POD≈aturan | Tertangkap | POD | FAR | CSI | Peringatan palsu | ROC-AUC |
+|---|---|---|---|---|---|---|
+| Tanpa fitur hulu | 30 | 0.556 | 0.899 | 0.093 | 268 | 0.843 |
+| Dengan fitur hulu | 32 | 0.593 | 0.899 | 0.094 | 286 | 0.844 |
+
+`hasil_uji_fitur_hulu.csv`
+
+Fitur hulu hampir tidak mengubah kinerja. Banjir di HSU dan Barito Kuala periode uji tetap tidak tertangkap oleh kedua versi. Dugaan penulis, banjir di sana lebih ditentukan oleh genangan rawa yang bertahan berminggu-minggu dan tinggi muka air Sungai Negara/Barito, bukan oleh hujan beberapa hari. Data muka air (pos AWLR BWS) kemungkinan lebih berguna daripada hujan hulu untuk wilayah ini. Fitur hulu tetap dipakai di model operasional eksperimental karena tidak merugikan.
