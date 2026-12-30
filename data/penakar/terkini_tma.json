@@ -1,5 +1,5 @@
 {
- "dibuat": "2026-12-30T02:45+08:00",
+ "dibuat": "2026-12-30T08:16+08:00",
  "acuan": "Persentil 90 dan 98 TMA rerata harian arsip pos sejak 2024; bukan ambang siaga resmi BWS (tidak tersedia di data BWS)",
  "naik_cepat_m": 0.5,
  "pos": [
@@ -29,6 +29,7 @@
    "p90_m": 4.06,
    "p98_m": 5.39,
    "naik_cepat": false,
+   "catatan": "level bergeser +3.31 m pada 2026-01-17 dan belum kembali",
    "kelas": "diragukan"
   },
   {
@@ -36,9 +37,9 @@
    "nama": "PDA HAYAPING",
    "tanggal": "2026-12-30",
    "umur_hari": 0,
-   "rerata_m": 1.88,
+   "rerata_m": 1.81,
    "maks_m": 1.92,
-   "ubah_m": -0.91,
+   "ubah_m": -0.98,
    "n_acuan": 912,
    "p90_m": 1.42,
    "p98_m": 2.48,
@@ -71,6 +72,7 @@
    "p90_m": 3.91,
    "p98_m": 4.67,
    "naik_cepat": false,
+   "catatan": "level bergeser -12.94 m pada 2026-08-10 dan belum kembali",
    "kelas": "diragukan"
   },
   {
@@ -78,13 +80,13 @@
    "nama": "PDA MUARA TAWEH",
    "tanggal": "2026-12-30",
    "umur_hari": 0,
-   "rerata_m": 20.43,
-   "maks_m": 20.48,
-   "ubah_m": 0.49,
+   "rerata_m": 20.5,
+   "maks_m": 20.59,
+   "ubah_m": 0.56,
    "n_acuan": 583,
    "p90_m": 25.32,
    "p98_m": 26.46,
-   "naik_cepat": false,
+   "naik_cepat": true,
    "kelas": "normal"
   },
   {
@@ -92,23 +94,24 @@
    "nama": "PDA PATAS",
    "tanggal": "2026-12-30",
    "umur_hari": 0,
-   "rerata_m": 8.56,
+   "rerata_m": 8.41,
    "maks_m": 8.61,
-   "ubah_m": -0.13,
+   "ubah_m": -0.28,
    "n_acuan": 766,
    "p90_m": 5.91,
    "p98_m": 6.38,
    "naik_cepat": false,
-   "kelas": "sangat_tinggi"
+   "catatan": "level bergeser +3.46 m pada 2026-12-29 dan belum kembali",
+   "kelas": "diragukan"
   },
   {
    "slug": "pos-awlr-lampihong",
    "nama": "POS AWLR LAMPIHONG",
    "tanggal": "2026-12-30",
    "umur_hari": 0,
-   "rerata_m": 6.65,
+   "rerata_m": 6.58,
    "maks_m": 6.67,
-   "ubah_m": -0.05,
+   "ubah_m": -0.12,
    "n_acuan": 255,
    "p90_m": 5.23,
    "p98_m": 6.18,
@@ -120,9 +123,9 @@
    "nama": "POS AWLR TAMPA",
    "tanggal": "2026-12-30",
    "umur_hari": 0,
-   "rerata_m": 4.7,
+   "rerata_m": 4.69,
    "maks_m": 4.7,
-   "ubah_m": 0.02,
+   "ubah_m": 0.01,
    "n_acuan": 620,
    "p90_m": 4.27,
    "p98_m": 4.54,
@@ -134,9 +137,9 @@
    "nama": "POS AWLR TANJUNG",
    "tanggal": "2026-12-30",
    "umur_hari": 0,
-   "rerata_m": 2.5,
+   "rerata_m": 2.05,
    "maks_m": 2.74,
-   "ubah_m": -1.57,
+   "ubah_m": -2.02,
    "n_acuan": 0,
    "p90_m": null,
    "p98_m": null,
@@ -162,14 +165,14 @@
    "nama": "PDA PCH MARABAHAN",
    "tanggal": "2026-12-30",
    "umur_hari": 0,
-   "rerata_m": 12.65,
+   "rerata_m": 12.45,
    "maks_m": 12.67,
-   "ubah_m": 0.58,
+   "ubah_m": 0.38,
    "n_acuan": 900,
    "p90_m": 12.31,
    "p98_m": 12.46,
-   "naik_cepat": true,
-   "kelas": "sangat_tinggi"
+   "naik_cepat": false,
+   "kelas": "tinggi"
   }
  ]
 }
