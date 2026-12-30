@@ -105,11 +105,12 @@ def soi_cpc():
     t = ambil("https://www.cpc.ncep.noaa.gov/data/indices/soi")
     nilai = {}
     for ln in (t or "").splitlines():
-        m = re.match(r"\s*(\d{4})((?:\s+-?\d+\.\d+){1,12})\s*$", ln)
-        if not m:
+        # kolom lebar tetap: "-999.9" bisa menempel ke angka sebelumnya tanpa spasi
+        m = re.match(r"\s*(\d{4})\s*((?:-?\d+\.\d)+.*)$", ln)
+        if not m or not (1900 < int(m.group(1)) < 2100):
             continue
         y = int(m.group(1))
-        for i, v in enumerate(re.findall(r"-?\d+\.\d+", m.group(2))):
+        for i, v in enumerate(re.findall(r"-?\d+\.\d", m.group(2))[:12]):
             v = float(v)
             if v > -99:
                 nilai[(y, i + 1)] = v
