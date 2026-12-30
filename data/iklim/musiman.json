@@ -1,5 +1,5 @@
 {
- "dibuat_wita": "2026-12-30 08:57",
+ "dibuat_wita": "2026-12-30 10:33",
  "mulai": "2026-12",
  "sumber": "Copernicus C3S, seasonal-monthly-single-levels (CC-BY 4.0)",
  "area_nwse": [
@@ -87,6 +87,63 @@
    "n": 8
   }
  ],
+ "nino34_gabungan": [
+  {
+   "tahun": 2026,
+   "bulan": 12,
+   "label": "Des 2026",
+   "rerata_c": 3.91,
+   "min_c": 3.27,
+   "maks_c": 4.55,
+   "n": 8
+  },
+  {
+   "tahun": 2027,
+   "bulan": 1,
+   "label": "Jan 2027",
+   "rerata_c": 4.01,
+   "min_c": 3.15,
+   "maks_c": 4.7,
+   "n": 8
+  },
+  {
+   "tahun": 2027,
+   "bulan": 2,
+   "label": "Feb 2027",
+   "rerata_c": 3.69,
+   "min_c": 2.88,
+   "maks_c": 4.55,
+   "n": 8
+  },
+  {
+   "tahun": 2027,
+   "bulan": 3,
+   "label": "Mar 2027",
+   "rerata_c": 3.09,
+   "min_c": 2.3,
+   "maks_c": 4.17,
+   "n": 8
+  },
+  {
+   "tahun": 2027,
+   "bulan": 4,
+   "label": "Apr 2027",
+   "rerata_c": 2.64,
+   "min_c": 1.67,
+   "maks_c": 3.85,
+   "n": 8
+  },
+  {
+   "tahun": 2027,
+   "bulan": 5,
+   "label": "Mei 2027",
+   "rerata_c": 2.45,
+   "min_c": 1.16,
+   "maks_c": 3.92,
+   "n": 8
+  }
+ ],
+ "nino34_catatan": "Anomali suhu muka laut Niño 3.4 (°C) tiap model terhadap klimatologi hindcast model itu sendiri (1993–2016); acuan ini sedikit berbeda dari ONI NOAA (normal 30 tahun bergeser).",
  "per_model": [
   {
    "model": "ECMWF (sistem 51)",
@@ -133,6 +190,38 @@
      "mm_hari": 10.11,
      "normal_mm_hari": 7.19,
      "anom_pct": 41
+    }
+   ],
+   "nino34": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "anom_c": 3.92
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "anom_c": 4.11
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "anom_c": 3.88
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "anom_c": 3.37
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "anom_c": 3.12
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "anom_c": 2.97
     }
    ]
   },
@@ -182,6 +271,38 @@
      "normal_mm_hari": 10.28,
      "anom_pct": 7
     }
+   ],
+   "nino34": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "anom_c": 4.06
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "anom_c": 4.06
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "anom_c": 3.54
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "anom_c": 2.53
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "anom_c": 1.92
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "anom_c": 1.98
+    }
    ]
   },
   {
@@ -229,6 +350,38 @@
      "mm_hari": 11.26,
      "normal_mm_hari": 8.82,
      "anom_pct": 28
+    }
+   ],
+   "nino34": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "anom_c": 4.55
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "anom_c": 4.7
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "anom_c": 4.55
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "anom_c": 4.17
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "anom_c": 3.85
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "anom_c": 3.92
     }
    ]
   },
@@ -278,6 +431,38 @@
      "normal_mm_hari": 8.95,
      "anom_pct": 19
     }
+   ],
+   "nino34": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "anom_c": 3.76
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "anom_c": 3.8
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "anom_c": 3.39
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "anom_c": 2.83
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "anom_c": 2.42
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "anom_c": 2.37
+    }
    ]
   },
   {
@@ -325,6 +510,38 @@
      "mm_hari": 4.3,
      "normal_mm_hari": 5.96,
      "anom_pct": -28
+    }
+   ],
+   "nino34": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "anom_c": 3.27
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "anom_c": 3.15
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "anom_c": 2.88
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "anom_c": 2.3
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "anom_c": 1.67
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "anom_c": 1.16
     }
    ]
   },
@@ -374,6 +591,38 @@
      "normal_mm_hari": 6.84,
      "anom_pct": 21
     }
+   ],
+   "nino34": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "anom_c": 3.66
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "anom_c": 3.86
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "anom_c": 3.73
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "anom_c": 3.21
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "anom_c": 2.75
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "anom_c": 2.57
+    }
    ]
   },
   {
@@ -422,6 +671,38 @@
      "normal_mm_hari": 8.19,
      "anom_pct": 9
     }
+   ],
+   "nino34": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "anom_c": 4.1
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "anom_c": 4.34
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "anom_c": 3.97
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "anom_c": 3.38
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "anom_c": 3.02
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "anom_c": 2.5
+    }
    ]
   },
   {
@@ -469,6 +750,38 @@
      "mm_hari": 10.02,
      "normal_mm_hari": 7.26,
      "anom_pct": 38
+    }
+   ],
+   "nino34": [
+    {
+     "tahun": 2026,
+     "bulan": 12,
+     "anom_c": 3.97
+    },
+    {
+     "tahun": 2027,
+     "bulan": 1,
+     "anom_c": 4.1
+    },
+    {
+     "tahun": 2027,
+     "bulan": 2,
+     "anom_c": 3.57
+    },
+    {
+     "tahun": 2027,
+     "bulan": 3,
+     "anom_c": 2.9
+    },
+    {
+     "tahun": 2027,
+     "bulan": 4,
+     "anom_c": 2.4
+    },
+    {
+     "tahun": 2027,
+     "bulan": 5,
+     "anom_c": 2.11
     }
    ]
   }
