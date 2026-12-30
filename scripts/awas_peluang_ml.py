@@ -166,14 +166,24 @@ def perbarui_hujan():
     if os.environ.get("NO_GEE") == "1" or not os.environ.get("GEE_SERVICE_ACCOUNT_KEY"):
         log("Pembaruan hujan GEE dilewati")
         return
-    import awas_kalibrasi as K
     kemarin = (datetime.now(timezone.utc) + timedelta(hours=8)).date() - timedelta(days=1)
-    K.build_daily_table("gsmap", date(2018, 1, 1), kemarin)
+    # mulai dari 3 hari sebelum data terakhir: permintaan kecil, hari yang belum lengkap ikut diperbarui
+    akhir = pd.read_csv(KAL / "harian_kab_gsmap.csv", usecols=["tanggal"]).tanggal.max()
+    mulai = min(datetime.strptime(akhir, "%Y-%m-%d").date() - timedelta(days=3), kemarin)
+    try:
+        import awas_kalibrasi as K
+        K.build_daily_table("gsmap", mulai, kemarin)
+    except Exception as e:  # noqa: BLE001  GEE sibuk: hitung dari data yang ada
+        log(f"Pembaruan hujan kab/kota gagal ({str(e)[:160]}); pakai data yang ada")
     if HULU_CSV.exists():
-        import awas_hulu_kab as H
-        os.environ.setdefault("START", "2018-01-01")
-        os.environ["END"] = kemarin.isoformat()
-        H.main()
+        try:
+            import awas_hulu_kab as H
+            akhir_h = pd.read_csv(HULU_CSV, usecols=["tanggal"]).tanggal.max()
+            os.environ["START"] = (datetime.strptime(akhir_h, "%Y-%m-%d").date() - timedelta(days=3)).isoformat()
+            os.environ["END"] = kemarin.isoformat()
+            H.main()
+        except Exception as e:  # noqa: BLE001
+            log(f"Pembaruan hujan hulu gagal ({str(e)[:160]}); pakai data yang ada")
 
 
 def hitung():
