@@ -1,9 +1,9 @@
-name: AWAS Kalsel - Prakiraan musiman (NMME)
+name: AWAS Kalsel - Prakiraan musiman (C3S)
 
 on:
   schedule:
-    # NMME dirilis sekitar tanggal 8–10 tiap bulan; jalan tanggal 11 dan 18 (cadangan), 04:07 UTC
-    - cron: "7 4 11,18 * *"
+    # C3S dirilis tanggal 13 tiap bulan pukul 12 UTC; jalan tanggal 14 dan 20 (cadangan), 04:07 UTC
+    - cron: "7 4 14,20 * *"
   workflow_dispatch:
 
 permissions:
@@ -16,15 +16,17 @@ concurrency:
 jobs:
   musiman:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests numpy xarray netCDF4
+      - run: pip install "cdsapi>=0.7.7" numpy xarray netCDF4
       - name: Prakiraan musiman Kalsel
-        run: python scripts/awas_musiman.py
+        env:
+          CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
+        run: python scripts/awas_musiman_c3s.py
       - name: Simpan ke repo
         run: |
           git config user.name "awas-bot"
