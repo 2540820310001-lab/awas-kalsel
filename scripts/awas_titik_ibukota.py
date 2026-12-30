@@ -97,9 +97,7 @@ def produk_di_pos(ee):
     fc = ee.FeatureCollection([ee.Feature(ee.Geometry.Point([p["lon"], p["lat"]]), {"kode": p["slug"]}) for p in pos])
     col = {
         "imerg": ee.ImageCollection("NASA/GPM_L3/IMERG_MONTHLY_V07").select("precipitation"),
-        "gsmap_g": ee.ImageCollection("JAXA/GPM_L3/GSMaP/v8/operational")
-                   .filter(ee.Filter.listContains("system:band_names", "gaugeCalibratedPrecipitation"))
-                   .select("gaugeCalibratedPrecipitation"),
+        "gsmap_g": ee.ImageCollection("JAXA/GPM_L3/GSMaP/v8/operational").select("hourlyPrecipRateGC"),
         "persiann": ee.ImageCollection("NOAA/PERSIANN-CDR").select("precipitation"),
         "chirps": ee.ImageCollection("UCSB-CHG/CHIRPS/DAILY").select("precipitation"),
         "era5": ee.ImageCollection("ECMWF/ERA5_LAND/MONTHLY_AGGR").select("total_precipitation_sum"),
