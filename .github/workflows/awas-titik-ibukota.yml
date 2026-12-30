@@ -21,7 +21,7 @@ concurrency:
 jobs:
   titik:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,13 +29,15 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: Install dependensi
-        run: pip install -r requirements.txt pyproj
+        run: pip install -r requirements.txt pyproj pandas statsmodels
       - name: Ambil hujan bulanan titik ibu kota
         env:
           GEE_SERVICE_ACCOUNT_KEY: ${{ secrets.GEE_SERVICE_ACCOUNT_KEY }}
           GEE_PROJECT: ee-helioscopejay
           FULL: ${{ github.event.inputs.full }}
         run: python scripts/awas_titik_ibukota.py
+      - name: Prakiraan 2027 (12 metode) dan akurasi satelit
+        run: python scripts/awas_titik_prakiraan.py
       - name: Simpan hasil ke repo
         run: |
           git config user.name "awas-kalsel-bot"

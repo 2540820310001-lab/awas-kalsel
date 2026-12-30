@@ -77,6 +77,63 @@ def ambil(ee, fc, img, scale, what):
     return {f["properties"]["kode"]: f["properties"] for f in res["features"]}
 
 
+def produk_di_pos(ee):
+    """Hujan bulanan 5 produk satelit di titik pos BWS dalam 20 km dari ibu kota (2024-sekarang)."""
+    import csv
+    from math import hypot
+    pos = []
+    with open(ROOT / "data" / "penakar" / "pos.csv") as f:
+        for r in csv.DictReader(f):
+            try:
+                la, lo = float(r["lat"]), float(r["lon"])
+            except ValueError:
+                continue
+            hj = ROOT / "data" / "penakar" / "harian" / f"{r['slug']}.csv"
+            if not hj.exists() or "hujan_mm" not in hj.read_text().split("\n")[0]:
+                continue
+            dk = min((hypot((la - t[3]) * 111, (lo - t[4]) * 111), t[0]) for t in TITIK)
+            if dk[0] <= 20:
+                pos.append({"slug": r["slug"], "nama": r["nama"], "lat": la, "lon": lo})
+    fc = ee.FeatureCollection([ee.Feature(ee.Geometry.Point([p["lon"], p["lat"]]), {"kode": p["slug"]}) for p in pos])
+    col = {
+        "imerg": ee.ImageCollection("NASA/GPM_L3/IMERG_MONTHLY_V07").select("precipitation"),
+        "gsmap_g": ee.ImageCollection("JAXA/GPM_L3/GSMaP/v8/operational").select("gaugeCalibratedPrecipitation"),
+        "persiann": ee.ImageCollection("NOAA/PERSIANN-CDR").select("precipitation"),
+        "chirps": ee.ImageCollection("UCSB-CHG/CHIRPS/DAILY").select("precipitation"),
+        "era5": ee.ImageCollection("ECMWF/ERA5_LAND/MONTHLY_AGGR").select("total_precipitation_sum"),
+    }
+    akhir = {k: retry(lambda c=c: ee.Date(c.aggregate_max("system:time_start")).format("YYYY-MM-dd").getInfo(), f"tanggal {k}")
+             for k, c in col.items()}
+    now = datetime.now(timezone.utc)
+    out = {p["slug"]: {} for p in pos}
+    for y in range(2024, now.year + 1):
+        bands = []
+        for m in range(1, 13):
+            d0 = f"{y}-{m:02d}-01"
+            if d0 > now.strftime("%Y-%m-%d"):
+                break
+            d1 = ee.Date(d0).advance(1, "month")
+            jam = monthrange(y, m)[1] * 24
+            for k, c in col.items():
+                if d0 > akhir[k]:
+                    continue
+                c2 = c.filterDate(d0, d1)
+                img = {"imerg": lambda: c2.first().multiply(jam), "era5": lambda: c2.first().multiply(1000)}.get(k, lambda: c2.sum())()
+                bands.append(img.rename(f"{k}_{m}"))
+        if not bands:
+            continue
+        res = retry(lambda: ee.Image.cat(bands).reduceRegions(fc, ee.Reducer.first(), scale=5000).getInfo(), f"produk pos {y}")
+        for f in res["features"]:
+            pr = f["properties"]
+            for b, v in pr.items():
+                if "_" in b and b.rsplit("_", 1)[1].isdigit() and v is not None:
+                    k, m = b.rsplit("_", 1)
+                    out[pr["kode"]].setdefault(f"{y}-{int(m):02d}", {})[k] = round(v, 1)
+        log(f"produk pos {y} selesai")
+    # bulan berjalan / produk yang belum lengkap sebulan tidak dipakai untuk akurasi
+    return {"pos": pos, "akhir": akhir, "bulanan": out}
+
+
 def main():
     ee = init_ee()
     fc = ee.FeatureCollection([ee.Feature(ee.Geometry.Point([lon, lat]).buffer(RADIUS), {"kode": k})
@@ -151,6 +208,12 @@ def main():
         titik.append({"kode": k, "kab": kab, "ibukota": kota, "lat": lat, "lon": lon, "utm_e": e, "utm_n": n,
                       "normal_chirps_1991_2020": normal, "bulanan": b})
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        pp = produk_di_pos(ee)
+        (OUT.parent / "produk_di_pos.json").write_text(json.dumps(pp, separators=(",", ":"), ensure_ascii=False))
+        log(f"Produk satelit di {len(pp['pos'])} pos tersimpan")
+    except Exception as e:  # noqa: BLE001
+        log(f"Produk di pos gagal: {str(e)[:200]}")
     OUT.write_text(json.dumps({
         "dibuat_utc": now.strftime("%Y-%m-%d %H:%M"), "radius_m": RADIUS,
         "sampai": {"chirps": ch_akhir, "imerg_final": im_akhir, "gsmap": gs_akhir},
