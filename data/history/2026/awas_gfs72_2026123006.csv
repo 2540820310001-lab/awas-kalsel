@@ -1,0 +1,14 @@
+run_gfs_wita,berlaku_sampai_wita,wilayah,status,status_label,luas_pct,alasan,status_piksel_maks,puncak_hari,puncak_mm,h1_mean,h1_max,h2_mean,h2_max,h3_mean,h3_max,t72_mean,t72_max,ante_mean,kec_teratas
+2026-12-30 14:00,2027-01-02 14:00,Tapin,1,WASPADA,89,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,WASPADA,H+3,94.7,18.8,22.0,21.9,27.2,71.6,94.7,112.3,133.4,3.8,Tapin Tengah 126.3 mm; Tapin Selatan 125.3 mm; Bungur 120.7 mm
+2026-12-30 14:00,2027-01-02 14:00,Banjar,1,WASPADA,18,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,WASPADA,H+3,84.2,14.7,20.1,16.4,21.6,35.3,84.2,66.3,120.5,4.4,Telaga Bauntung 104.8 mm; Cintapuri Darussalam 91.9 mm; Paramasan 87 mm
+2026-12-30 14:00,2027-01-02 14:00,Baritokuala,1,WASPADA,55,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,WASPADA,H+3,79.5,14.5,21.3,20.1,27.2,50.9,79.5,85.5,118.8,3.9,Bakumpai 113.6 mm; Tabukan 111.9 mm; Marabahan 110.4 mm
+2026-12-30 14:00,2027-01-02 14:00,Hulusungai Selatan,1,WASPADA,36,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,WASPADA,H+3,72.4,17.6,22.0,22.3,27.2,43.5,72.4,83.4,114.7,3.5,Kalumpang 107.2 mm; Sungai Raya 103.9 mm; Simpur 97.9 mm
+2026-12-30 14:00,2027-01-02 14:00,Hulusungai Tengah,0,AMAN,0,,AMAN,H+3,43.7,14.2,18.2,23.5,29.2,24.2,43.7,61.8,83.5,3.3,
+2026-12-30 14:00,2027-01-02 14:00,Tanahbumbu,0,AMAN,0,,AMAN,H+3,46.3,16.7,21.5,14.0,23.9,11.4,46.3,42.1,80.4,6.3,
+2026-12-30 14:00,2027-01-02 14:00,Kota Banjarmasin,0,AMAN,0,,AMAN,H+3,36.4,9.9,11.3,16.6,18.9,29.4,36.4,56.0,66.4,4.1,
+2026-12-30 14:00,2027-01-02 14:00,Kota Baru,0,AMAN,0,,AMAN,H+2,31.7,12.5,21.5,19.4,31.7,6.1,25.8,38.0,64.2,7.3,
+2026-12-30 14:00,2027-01-02 14:00,Hulusungai Utara,0,AMAN,0,,AMAN,H+3,26.5,17.6,20.7,19.1,22.8,13.4,26.5,50.1,63.8,3.2,
+2026-12-30 14:00,2027-01-02 14:00,Kota Banjarbaru,0,AMAN,0,,AMAN,H+3,30.3,10.6,12.9,13.9,15.2,23.9,30.3,48.4,57.9,4.4,
+2026-12-30 14:00,2027-01-02 14:00,Balangan,0,AMAN,0,,AMAN,H+2,31.7,13.3,18.3,23.4,31.7,10.4,16.7,47.1,55.5,4.2,
+2026-12-30 14:00,2027-01-02 14:00,Tabalong,0,AMAN,0,,AMAN,H+3,20.5,13.1,18.1,13.2,20.4,8.2,20.5,34.5,47.4,4.6,
+2026-12-30 14:00,2027-01-02 14:00,Tanahlaut,0,AMAN,0,,AMAN,H+3,22.3,8.9,13.1,13.0,16.5,14.0,22.3,35.9,47.1,8.0,
