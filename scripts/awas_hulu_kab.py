@@ -98,8 +98,9 @@ def delineate(ee):
 
 def rain_table(ee, catch, start, end, chunk, done):
     col = ee.ImageCollection("JAXA/GPM_L3/GSMaP/v8/operational").select("hourlyPrecipRate")
-    last = retry(lambda: ee.Date(col.aggregate_max("system:time_start")).format("YYYY-MM-dd").getInfo(), "tanggal GSMaP")
-    last = datetime.strptime(last, "%Y-%m-%d").date() - timedelta(days=1)
+    ts = retry(lambda: col.aggregate_max("system:time_start").getInfo(), "waktu GSMaP")
+    # hari WITA lengkap terakhir: citra jam terakhir (awal jam) + 8 jam WITA + 1 jam durasi
+    last = (datetime.fromtimestamp(ts / 1000, timezone.utc) + timedelta(hours=9)).date() - timedelta(days=1)
     end = min(end, last) if end else last
     fc = ee.FeatureCollection([ee.Feature(ee.Geometry(c["geometry"]), {"kode": c["kode"]})
                                for c in catch if c["geometry"]])
