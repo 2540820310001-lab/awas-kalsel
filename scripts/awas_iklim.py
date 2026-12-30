@@ -99,6 +99,61 @@ def nino34_mingguan_cpc():
     return out[-104:]
 
 
+def soi_cpc():
+    """SOI bulanan NOAA CPC (Tahiti - Darwin, terstandar). [(tahun, bulan, nilai)].
+    Berkas berisi dua tabel (anomali, lalu terstandar) dengan baris tahun yang sama; tabel kedua menimpa yang pertama."""
+    t = ambil("https://www.cpc.ncep.noaa.gov/data/indices/soi")
+    nilai = {}
+    for ln in (t or "").splitlines():
+        m = re.match(r"\s*(\d{4})((?:\s+-?\d+\.\d+){1,12})\s*$", ln)
+        if not m:
+            continue
+        y = int(m.group(1))
+        for i, v in enumerate(re.findall(r"-?\d+\.\d+", m.group(2))):
+            v = float(v)
+            if v > -99:
+                nilai[(y, i + 1)] = v
+    out = [(y, b, v) for (y, b), v in sorted(nilai.items())]
+    log(f"SOI CPC: {len(out)} bulan" + (f", terakhir {out[-1]}" if out else ""))
+    return out
+
+
+def status_soi(v):
+    if v is None:
+        return "-"
+    if v <= -1.0:
+        return "Negatif kuat (mendukung El Niño)"
+    if v <= -0.5:
+        return "Negatif (mendukung El Niño)"
+    if v >= 1.0:
+        return "Positif kuat (mendukung La Niña)"
+    if v >= 0.5:
+        return "Positif (mendukung La Niña)"
+    return "Netral"
+
+
+def oni_sesudah(oni, kejadian):
+    """Lintasan ONI pada tahun sesudah El Niño kuat (DJF..NDJ) dan kompositnya: bahan prakiraan ENSO analog."""
+    o = {(y, s): v for y, s, v in oni}
+    baris = []
+    for k in kejadian:
+        y = k["tahun_sesudah"]
+        seri = [o.get((y, s)) for s in range(12)]
+        if any(v is not None for v in seri):
+            baris.append({"tahun": y, "oni_puncak": k["oni_puncak"], "oni": seri,
+                          "akhir_tahun": seri[10] if seri[10] is not None else None})
+    komp = []
+    for s in range(12):
+        v = sorted(r["oni"][s] for r in baris if r["oni"][s] is not None)
+        if not v:
+            komp.append({"musim": MUSIM[s], "rerata": None})
+            continue
+        q = statistics.quantiles(v, n=4, method="inclusive") if len(v) >= 2 else [v[0]] * 3
+        komp.append({"musim": MUSIM[s], "rerata": round(statistics.mean(v), 2), "q25": round(q[0], 2),
+                     "q75": round(q[2], 2), "min": v[0], "maks": v[-1], "n_lanina": sum(x <= -0.5 for x in v), "n": len(v)})
+    return {"tahun": baris, "komposit": komp}
+
+
 # --------------------------------------------------------------------------- IOD dan Niño 3.4 dari OISST
 KOTAK = {
     "nino34": [-170, -5, -120, 5],
@@ -280,7 +335,7 @@ def analog(oni, hujan):
     sekarang = {"tahun": y_now, "bulanan_pct": anom_bulan(y_now),
                 "oni_terakhir": {"musim": MUSIM[oni[-1][1]], "tahun": oni[-1][0], "nilai": oni[-1][2]} if oni else None}
     banjir = banjir_per_tahun()
-    return {"ambang_oni": AMBANG_KUAT, "normal": f"{KLIM[0]}–{KLIM[1]}",
+    return {"oni_sesudah": oni_sesudah(oni, kejadian),"ambang_oni": AMBANG_KUAT, "normal": f"{KLIM[0]}–{KLIM[1]}",
             "normal_bulanan_mm": [round(norm[m]) for m in range(1, 13)], "normal_tahunan_mm": round(norm_th),
             "kejadian": baris, "komposit_sesudah": komposit, "tahun_berjalan": sekarang,
             "ringkas": {"n": len(baris), "n_sesudah_lebih_basah": sum(r["sesudah_lebih_basah"] for r in baris),
@@ -338,6 +393,7 @@ def main():
             for y, s, v in oni:
                 w.writerow([y, MUSIM[s], v])
     wk = nino34_mingguan_cpc()
+    soi = soi_cpc()
     try:
         oisst, oisst_akhir = oisst_mingguan()
     except Exception as e:  # noqa: BLE001
@@ -361,6 +417,12 @@ def main():
         "mjo": {"terakhir": mjo[-1] if mjo else None, "seri": mjo,
                 "catatan": "Fase 4–5 = pusat MJO di atas Benua Maritim (Kalimantan); bila amplitudo ≥1, hujan lebat lebih mungkin.",
                 "sumber": (mjo[-1].get("indeks") if mjo and mjo[-1].get("indeks") else "Bureau of Meteorology Australia (RMM)")},
+        "soi": {"nilai": soi[-1][2] if soi else None, "bulan": f"{soi[-1][0]}-{soi[-1][1]:02d}" if soi else None,
+                "rerata_3bln": round(statistics.mean(v for _, _, v in soi[-3:]), 2) if len(soi) >= 3 else None,
+                "status": status_soi(statistics.mean(v for _, _, v in soi[-3:]) if len(soi) >= 3 else None),
+                "seri": [{"t": f"{y}-{b:02d}", "v": v} for y, b, v in soi[-24:]],
+                "catatan": "SOI = beda tekanan udara Tahiti dan Darwin (terstandar). Negatif berkepanjangan = El Niño, positif = La Niña.",
+                "sumber": "NOAA CPC (Southern Oscillation Index)"},
         "ramalan_resmi": RAMALAN_RESMI,
         "chirps_sampai": chirps_akhir,
     }
@@ -375,6 +437,9 @@ def main():
         log(f"  El Niño {r['tahun_elnino']} (ONI {r['oni_puncak']:+.1f}): {r['hujan_elnino_mm']} mm "
             f"({r['anom_elnino_pct']:+d}%) → {r['tahun_sesudah']}: {r['hujan_sesudah_mm']} mm ({r['anom_sesudah_pct']:+d}%)")
     log(f"Ringkas analog: {an.get('ringkas')}")
+    log(f"SOI: {iklim['soi']['nilai']} ({iklim['soi']['bulan']}), 3 bulan {iklim['soi']['rerata_3bln']} → {iklim['soi']['status']}")
+    for r in an.get("oni_sesudah", {}).get("tahun", []):
+        log(f"  ONI {r['tahun']}: {r['oni']}")
 
 
 if __name__ == "__main__":
