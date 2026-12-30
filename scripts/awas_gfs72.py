@@ -622,7 +622,7 @@ def build_message(meta, rows, prev_status, min_status, force_send=False, prev_su
     ket = [f"WASPADA/SIAGA/AWAS = hujan harian ≥{T_DAILY_LVL[1]}/{T_DAILY_LVL[2]}/{T_DAILY_LVL[3]} mm "
            f"atau 72 jam ≥{T_72_LVL[1]}/{T_72_LVL[2]}/{T_72_LVL[3]} mm di ≥{round(CFG['AREA_FRAC'] * 100)}% wilayah"]
     if any(kec_all.get(r["wilayah"]) for r in aktif):
-        ket.append("📍 kecamatan dengan hujan ramalan tertinggi (mm/72 jam), bukan status kecamatan")
+        ket.append("📍 = Kecamatan dengan hujan ramalan tertinggi (mm/72 jam), bukan status kecamatan")
     if pk_aktif:
         ket.append("hari pengamatan pos mulai 07.00 WITA")
     if ma_aktif:
