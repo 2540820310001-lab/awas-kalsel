@@ -1,5 +1,5 @@
 {
- "dibuat": "2026-12-31T20:59+08:00",
+ "dibuat": "2027-01-01T05:17+08:00",
  "ambang_1h": 80.0,
  "ambang_3h": 150.0,
  "pos": [
@@ -9,7 +9,7 @@
    "lat": -1.7157,
    "lon": 114.8489,
    "tanggal": "2026-12-31",
-   "umur_hari": 0,
+   "umur_hari": 1,
    "hujan_1h": 0.0,
    "hujan_3h": 0.5,
    "lewat_ambang": false
@@ -19,10 +19,10 @@
    "nama": "PCH LIANG ANGGANG",
    "lat": -3.5237,
    "lon": 114.7153,
-   "tanggal": "2026-12-31",
+   "tanggal": "2027-01-01",
    "umur_hari": 0,
    "hujan_1h": 0.0,
-   "hujan_3h": 80.0,
+   "hujan_3h": 56.0,
    "lewat_ambang": false
   },
   {
@@ -30,10 +30,10 @@
    "nama": "PCH MANGUNANG",
    "lat": -2.6602,
    "lon": 115.3957,
-   "tanggal": "2026-12-31",
+   "tanggal": "2027-01-01",
    "umur_hari": 0,
-   "hujan_1h": 0.5,
-   "hujan_3h": 1.5,
+   "hujan_1h": 0.0,
+   "hujan_3h": 1.0,
    "lewat_ambang": false
   },
   {
@@ -42,7 +42,7 @@
    "lat": -3.2043268382960726,
    "lon": 115.66306749721332,
    "tanggal": "2026-12-29",
-   "umur_hari": 2,
+   "umur_hari": 3,
    "hujan_1h": 0.0,
    "hujan_3h": null,
    "lewat_ambang": false
@@ -52,10 +52,10 @@
    "nama": "PCH ULM",
    "lat": -3.296589,
    "lon": 114.587092,
-   "tanggal": "2026-12-31",
+   "tanggal": "2027-01-01",
    "umur_hari": 0,
    "hujan_1h": 0.0,
-   "hujan_3h": 87.0,
+   "hujan_3h": 59.0,
    "lewat_ambang": false
   },
   {
@@ -64,7 +64,7 @@
    "lat": null,
    "lon": null,
    "tanggal": "2026-11-15",
-   "umur_hari": 46,
+   "umur_hari": 47,
    "hujan_1h": 2.0,
    "hujan_3h": 3.0,
    "lewat_ambang": false
@@ -74,10 +74,10 @@
    "nama": "PDA PCH GUDANG TENGAH",
    "lat": -33279.0,
    "lon": 1147141.0,
-   "tanggal": "2026-12-31",
+   "tanggal": "2027-01-01",
    "umur_hari": 0,
-   "hujan_1h": 0.0,
-   "hujan_3h": 114.0,
+   "hujan_1h": NaN,
+   "hujan_3h": null,
    "lewat_ambang": false
   },
   {
@@ -85,10 +85,10 @@
    "nama": "PDA PCH MARABAHAN",
    "lat": -2.9783,
    "lon": 114.7766,
-   "tanggal": "2026-12-31",
+   "tanggal": "2027-01-01",
    "umur_hari": 0,
-   "hujan_1h": 2.0,
-   "hujan_3h": 2.5,
+   "hujan_1h": NaN,
+   "hujan_3h": null,
    "lewat_ambang": false
   },
   {
@@ -96,7 +96,7 @@
    "nama": "POS AWS KAHAKAN",
    "lat": -2.6058,
    "lon": 115.4394,
-   "tanggal": "2026-12-31",
+   "tanggal": "2027-01-01",
    "umur_hari": 0,
    "hujan_1h": 0.0,
    "hujan_3h": 0.0,
@@ -107,10 +107,10 @@
    "nama": "POS AWS MUARA TEWEH",
    "lat": -0.9480861592638232,
    "lon": 114.90038504716269,
-   "tanggal": "2026-12-31",
+   "tanggal": "2027-01-01",
    "umur_hari": 0,
-   "hujan_1h": 0.0,
-   "hujan_3h": 0.0,
+   "hujan_1h": 16.0,
+   "hujan_3h": 35.0,
    "lewat_ambang": false
   },
   {
@@ -118,10 +118,10 @@
    "nama": "POS AWS TAMPA",
    "lat": -1.9239,
    "lon": 115.1185,
-   "tanggal": "2026-12-31",
+   "tanggal": "2027-01-01",
    "umur_hari": 0,
    "hujan_1h": 0.0,
-   "hujan_3h": 0.5,
+   "hujan_3h": 1.0,
    "lewat_ambang": false
   },
   {
@@ -130,7 +130,7 @@
    "lat": -2.8871,
    "lon": 115.2409,
    "tanggal": "2026-12-31",
-   "umur_hari": 0,
+   "umur_hari": 1,
    "hujan_1h": 0.0,
    "hujan_3h": 0.0,
    "lewat_ambang": false
