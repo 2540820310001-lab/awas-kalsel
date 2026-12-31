@@ -1,10 +1,10 @@
 {
   "meta": {
     "sistem": "AWAS Kalsel — alert hujan 72 jam",
-    "run_gfs_utc": "2026-12-31 06:00",
-    "run_gfs_wita": "2026-12-31 14:00",
-    "berlaku_sampai_wita": "2027-01-03 14:00",
-    "dibuat_utc": "2026-12-31 15:45",
+    "run_gfs_utc": "2026-12-31 12:00",
+    "run_gfs_wita": "2026-12-31 20:00",
+    "berlaku_sampai_wita": "2027-01-03 20:00",
+    "dibuat_utc": "2026-12-31 20:16",
     "accum_mode": "bucket6h",
     "sumber": [
       "NOAA GFS 0.25° (NOAA/GFS0P25)",
@@ -34,7 +34,7 @@
         "nama": "Sungai Balangan",
         "ambang_mm": 40,
         "keterangan": "3 dari 4 peringatan serupa di arsip 2024–2026 diikuti kenaikan muka air ≥ 0,5 m dalam 3 hari",
-        "t72_mm": 100.9,
+        "t72_mm": 79.5,
         "aktif": true,
         "luas_km2": 1862.9
       }
@@ -76,162 +76,182 @@
     "kecamatan_teratas": {
       "Balangan": [
         {
-          "kec": "Paringin",
-          "status_maks": 2,
-          "t72": 138.6,
-          "puncak": 116.9
+          "kec": "Batu Mandi",
+          "status_maks": 1,
+          "t72": 92.0,
+          "puncak": 62.1
         },
         {
-          "kec": "Juai",
-          "status_maks": 2,
-          "t72": 121.8,
-          "puncak": 101.1
+          "kec": "Awayan",
+          "status_maks": 1,
+          "t72": 90.2,
+          "puncak": 62.4
         },
         {
-          "kec": "Paringin Selatan",
-          "status_maks": 2,
-          "t72": 121.4,
-          "puncak": 100.7
+          "kec": "Tebing Tinggi",
+          "status_maks": 1,
+          "t72": 90.2,
+          "puncak": 64.8
         }
       ],
       "Banjar": [
         {
           "kec": "Paramasan",
           "status_maks": 2,
-          "t72": 113.3,
-          "puncak": 89.9
+          "t72": 137.1,
+          "puncak": 80.2
         },
         {
-          "kec": "Sungai Pinang",
-          "status_maks": 1,
-          "t72": 108.2,
-          "puncak": 81.7
+          "kec": "Telaga Bauntung",
+          "status_maks": 2,
+          "t72": 120.7,
+          "puncak": 83.8
         },
         {
-          "kec": "Pengaron",
+          "kec": "Sambung Makmur",
           "status_maks": 1,
-          "t72": 95.6,
-          "puncak": 68.8
+          "t72": 79.0,
+          "puncak": 52.2
+        }
+      ],
+      "Baritokuala": [
+        {
+          "kec": "Cerbon",
+          "status_maks": 1,
+          "t72": 81.2,
+          "puncak": 58.8
+        },
+        {
+          "kec": "Rantau Badauh",
+          "status_maks": 1,
+          "t72": 74.2,
+          "puncak": 51.3
+        },
+        {
+          "kec": "Barambai",
+          "status_maks": 1,
+          "t72": 73.6,
+          "puncak": 50.9
         }
       ],
       "Hulusungai Selatan": [
         {
           "kec": "Loksado",
           "status_maks": 2,
-          "t72": 99.7,
-          "puncak": 78.5
+          "t72": 148.6,
+          "puncak": 80.1
         },
         {
           "kec": "Padang Batung",
           "status_maks": 1,
-          "t72": 77.0,
-          "puncak": 54.0
+          "t72": 135.1,
+          "puncak": 79.4
         },
         {
           "kec": "Telaga Langsat",
           "status_maks": 1,
-          "t72": 75.7,
-          "puncak": 53.3
+          "t72": 132.7,
+          "puncak": 70.4
         }
       ],
       "Hulusungai Tengah": [
         {
-          "kec": "Batang Alai Timur",
-          "status_maks": 2,
-          "t72": 106.1,
-          "puncak": 89.1
-        },
-        {
-          "kec": "Limpasu",
-          "status_maks": 1,
-          "t72": 93.0,
-          "puncak": 74.3
-        },
-        {
           "kec": "Hantakan",
           "status_maks": 1,
-          "t72": 92.6,
-          "puncak": 72.7
+          "t72": 134.2,
+          "puncak": 72.4
+        },
+        {
+          "kec": "Haruyan",
+          "status_maks": 1,
+          "t72": 126.8,
+          "puncak": 64.8
+        },
+        {
+          "kec": "Batang Alai Timur",
+          "status_maks": 2,
+          "t72": 121.1,
+          "puncak": 79.7
+        }
+      ],
+      "Hulusungai Utara": [
+        {
+          "kec": "Amuntai Tengah",
+          "status_maks": 1,
+          "t72": 91.5,
+          "puncak": 58.7
+        },
+        {
+          "kec": "Banjang",
+          "status_maks": 1,
+          "t72": 91.1,
+          "puncak": 59.6
+        },
+        {
+          "kec": "Sungai Pandan",
+          "status_maks": 1,
+          "t72": 88.6,
+          "puncak": 55.8
         }
       ],
       "Kota Baru": [
         {
           "kec": "Hampang",
           "status_maks": 3,
-          "t72": 141.8,
-          "puncak": 122.8
+          "t72": 181.3,
+          "puncak": 103.9
         },
         {
           "kec": "Kelumpang Hulu",
-          "status_maks": 2,
-          "t72": 90.7,
-          "puncak": 73.3
+          "status_maks": 3,
+          "t72": 148.5,
+          "puncak": 96.0
         },
         {
-          "kec": "Sungai Durian",
-          "status_maks": 1,
-          "t72": 65.1,
-          "puncak": 46.5
-        }
-      ],
-      "Tabalong": [
-        {
-          "kec": "Tanta",
+          "kec": "Kelumpang Hilir",
           "status_maks": 2,
-          "t72": 111.9,
-          "puncak": 89.4
-        },
-        {
-          "kec": "Murung Pudak",
-          "status_maks": 2,
-          "t72": 107.2,
-          "puncak": 85.3
-        },
-        {
-          "kec": "Muara Harus",
-          "status_maks": 1,
-          "t72": 88.8,
-          "puncak": 65.9
+          "t72": 123.9,
+          "puncak": 66.6
         }
       ],
       "Tanahbumbu": [
         {
           "kec": "Mantewe",
           "status_maks": 2,
-          "t72": 110.4,
-          "puncak": 86.3
+          "t72": 135.5,
+          "puncak": 67.5
         },
         {
-          "kec": "Teluk Kepayang",
-          "status_maks": 2,
-          "t72": 99.5,
-          "puncak": 71.7
-        },
-        {
-          "kec": "Angsana",
+          "kec": "Simpang Empat",
           "status_maks": 1,
-          "t72": 81.7,
-          "puncak": 47.7
+          "t72": 119.6,
+          "puncak": 61.9
+        },
+        {
+          "kec": "Batu Licin",
+          "status_maks": 1,
+          "t72": 119.2,
+          "puncak": 71.2
         }
       ],
       "Tapin": [
         {
           "kec": "Piani",
-          "status_maks": 1,
-          "t72": 97.0,
-          "puncak": 74.1
+          "status_maks": 2,
+          "t72": 142.0,
+          "puncak": 85.3
         },
         {
-          "kec": "Hatungun",
-          "status_maks": 1,
-          "t72": 87.6,
-          "puncak": 62.5
+          "kec": "Bungur",
+          "status_maks": 2,
+          "t72": 136.0,
+          "puncak": 95.2
         },
         {
-          "kec": "Salam Babaris",
+          "kec": "Lokpaikat",
           "status_maks": 1,
-          "t72": 73.9,
-          "puncak": 50.2
+          "t72": 129.4,
+          "puncak": 84.2
         }
       ]
     },
@@ -239,243 +259,223 @@
   },
   "wilayah": [
     {
-      "wilayah": "Kota Baru",
-      "status": 2,
-      "status_label": "SIAGA",
-      "luas_pct": 12,
-      "alasan": "hujan harian ≥100 mm; akumulasi 72 jam ≥150 mm",
-      "status_piksel_maks": "SIAGA",
-      "h1_mean": 17.3,
-      "h1_max": 32.1,
-      "h2_mean": 47.3,
-      "h2_max": 148.0,
-      "h3_mean": 4.9,
-      "h3_max": 34.5,
-      "t72_mean": 69.6,
-      "t72_max": 169.1,
-      "ante_mean": 7.0,
-      "puncak_hari": "H+2",
-      "puncak_mm": 148.0,
-      "kec_teratas": "Hampang 141.8 mm; Kelumpang Hulu 90.7 mm; Sungai Durian 65.1 mm"
-    },
-    {
       "wilayah": "Tanahbumbu",
       "status": 2,
       "status_label": "SIAGA",
-      "luas_pct": 15,
-      "alasan": "hujan harian ≥100 mm; akumulasi 72 jam ≥150 mm",
-      "status_piksel_maks": "SIAGA",
-      "h1_mean": 21.7,
-      "h1_max": 33.0,
-      "h2_mean": 66.7,
-      "h2_max": 148.0,
-      "h3_mean": 4.5,
-      "h3_max": 6.3,
-      "t72_mean": 92.9,
-      "t72_max": 169.1,
-      "ante_mean": 10.1,
+      "luas_pct": 17,
+      "alasan": "akumulasi 72 jam ≥150 mm; hujan harian ≥100 mm",
+      "status_piksel_maks": "AWAS",
+      "h1_mean": 52.0,
+      "h1_max": 108.2,
+      "h2_mean": 47.8,
+      "h2_max": 118.9,
+      "h3_mean": 6.3,
+      "h3_max": 12.1,
+      "t72_mean": 106.0,
+      "t72_max": 227.4,
+      "ante_mean": 9.8,
       "puncak_hari": "H+2",
-      "puncak_mm": 148.0,
-      "kec_teratas": "Mantewe 110.4 mm; Teluk Kepayang 99.5 mm; Angsana 81.7 mm"
+      "puncak_mm": 118.9,
+      "kec_teratas": "Mantewe 135.5 mm; Simpang Empat 119.6 mm; Batu Licin 119.2 mm"
     },
     {
-      "wilayah": "Balangan",
+      "wilayah": "Kota Baru",
       "status": 2,
       "status_label": "SIAGA",
-      "luas_pct": 15,
-      "alasan": "hujan harian ≥100 mm",
-      "status_piksel_maks": "SIAGA",
-      "h1_mean": 18.1,
-      "h1_max": 21.1,
-      "h2_mean": 78.7,
-      "h2_max": 133.8,
-      "h3_mean": 1.5,
-      "h3_max": 1.8,
-      "t72_mean": 98.3,
-      "t72_max": 155.9,
-      "ante_mean": 3.3,
+      "luas_pct": 17,
+      "alasan": "akumulasi 72 jam ≥150 mm; hujan harian ≥100 mm",
+      "status_piksel_maks": "AWAS",
+      "h1_mean": 38.7,
+      "h1_max": 107.9,
+      "h2_mean": 51.6,
+      "h2_max": 118.9,
+      "h3_mean": 4.3,
+      "h3_max": 18.2,
+      "t72_mean": 94.6,
+      "t72_max": 224.5,
+      "ante_mean": 6.6,
       "puncak_hari": "H+2",
-      "puncak_mm": 133.8,
-      "kec_teratas": "Paringin 138.6 mm; Juai 121.8 mm; Paringin Selatan 121.4 mm"
-    },
-    {
-      "wilayah": "Tabalong",
-      "status": 1,
-      "status_label": "WASPADA",
-      "luas_pct": 60,
-      "alasan": "hujan harian ≥50 mm",
-      "status_piksel_maks": "SIAGA",
-      "h1_mean": 19.8,
-      "h1_max": 24.8,
-      "h2_mean": 58.0,
-      "h2_max": 133.8,
-      "h3_mean": 1.3,
-      "h3_max": 4.4,
-      "t72_mean": 79.1,
-      "t72_max": 155.9,
-      "ante_mean": 3.9,
-      "puncak_hari": "H+2",
-      "puncak_mm": 133.8,
-      "kec_teratas": "Tanta 111.9 mm; Murung Pudak 107.2 mm; Muara Harus 88.8 mm"
+      "puncak_mm": 118.9,
+      "kec_teratas": "Hampang 181.3 mm; Kelumpang Hulu 148.5 mm; Kelumpang Hilir 123.9 mm"
     },
     {
       "wilayah": "Banjar",
       "status": 1,
       "status_label": "WASPADA",
-      "luas_pct": 48,
+      "luas_pct": 31,
       "alasan": "hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm",
       "status_piksel_maks": "SIAGA",
-      "h1_mean": 18.7,
-      "h1_max": 24.0,
-      "h2_mean": 50.6,
-      "h2_max": 119.5,
-      "h3_mean": 5.1,
-      "h3_max": 7.4,
-      "t72_mean": 74.4,
-      "t72_max": 141.2,
-      "ante_mean": 13.5,
-      "puncak_hari": "H+2",
-      "puncak_mm": 119.5,
-      "kec_teratas": "Paramasan 113.3 mm; Sungai Pinang 108.2 mm; Pengaron 95.6 mm"
-    },
-    {
-      "wilayah": "Tapin",
-      "status": 1,
-      "status_label": "WASPADA",
-      "luas_pct": 24,
-      "alasan": "hujan harian ≥50 mm",
-      "status_piksel_maks": "SIAGA",
-      "h1_mean": 18.2,
-      "h1_max": 19.8,
-      "h2_mean": 47.7,
-      "h2_max": 102.1,
-      "h3_mean": 3.5,
-      "h3_max": 6.1,
-      "t72_mean": 69.4,
-      "t72_max": 124.9,
-      "ante_mean": 8.1,
-      "puncak_hari": "H+2",
-      "puncak_mm": 102.1,
-      "kec_teratas": "Piani 97 mm; Hatungun 87.6 mm; Salam Babaris 73.9 mm"
+      "h1_mean": 42.6,
+      "h1_max": 98.4,
+      "h2_mean": 25.0,
+      "h2_max": 86.2,
+      "h3_mean": 5.8,
+      "h3_max": 15.2,
+      "t72_mean": 73.3,
+      "t72_max": 171.8,
+      "ante_mean": 13.3,
+      "puncak_hari": "H+1",
+      "puncak_mm": 98.4,
+      "kec_teratas": "Paramasan 137.1 mm; Telaga Bauntung 120.7 mm; Sambung Makmur 79 mm"
     },
     {
       "wilayah": "Hulusungai Selatan",
       "status": 1,
       "status_label": "WASPADA",
-      "luas_pct": 30,
+      "luas_pct": 63,
       "alasan": "hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm",
       "status_piksel_maks": "SIAGA",
-      "h1_mean": 18.7,
-      "h1_max": 20.4,
-      "h2_mean": 47.8,
-      "h2_max": 103.4,
-      "h3_mean": 3.0,
-      "h3_max": 3.9,
-      "t72_mean": 69.5,
-      "t72_max": 122.7,
+      "h1_mean": 57.3,
+      "h1_max": 90.2,
+      "h2_mean": 51.1,
+      "h2_max": 87.8,
+      "h3_mean": 1.6,
+      "h3_max": 2.8,
+      "t72_mean": 110.0,
+      "t72_max": 163.9,
       "ante_mean": 5.0,
-      "puncak_hari": "H+2",
-      "puncak_mm": 103.4,
-      "kec_teratas": "Loksado 99.7 mm; Padang Batung 77 mm; Telaga Langsat 75.7 mm"
+      "puncak_hari": "H+1",
+      "puncak_mm": 90.2,
+      "kec_teratas": "Loksado 148.6 mm; Padang Batung 135.1 mm; Telaga Langsat 132.7 mm"
+    },
+    {
+      "wilayah": "Tapin",
+      "status": 1,
+      "status_label": "WASPADA",
+      "luas_pct": 76,
+      "alasan": "hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm",
+      "status_piksel_maks": "SIAGA",
+      "h1_mean": 66.2,
+      "h1_max": 98.4,
+      "h2_mean": 33.1,
+      "h2_max": 76.6,
+      "h3_mean": 2.7,
+      "h3_max": 4.3,
+      "t72_mean": 102.0,
+      "t72_max": 157.9,
+      "ante_mean": 8.0,
+      "puncak_hari": "H+1",
+      "puncak_mm": 98.4,
+      "kec_teratas": "Piani 142 mm; Bungur 136 mm; Lokpaikat 129.4 mm"
     },
     {
       "wilayah": "Hulusungai Tengah",
       "status": 1,
       "status_label": "WASPADA",
-      "luas_pct": 70,
-      "alasan": "hujan harian ≥50 mm",
+      "luas_pct": 100,
+      "alasan": "hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm",
       "status_piksel_maks": "SIAGA",
-      "h1_mean": 18.0,
-      "h1_max": 20.1,
-      "h2_mean": 61.1,
-      "h2_max": 105.8,
-      "h3_mean": 2.0,
-      "h3_max": 2.9,
-      "t72_mean": 81.1,
-      "t72_max": 122.2,
+      "h1_mean": 48.3,
+      "h1_max": 80.1,
+      "h2_mean": 67.7,
+      "h2_max": 91.8,
+      "h3_mean": 0.5,
+      "h3_max": 1.3,
+      "t72_mean": 116.6,
+      "t72_max": 151.8,
       "ante_mean": 3.5,
       "puncak_hari": "H+2",
-      "puncak_mm": 105.8,
-      "kec_teratas": "Batang Alai Timur 106.1 mm; Limpasu 93 mm; Hantakan 92.6 mm"
+      "puncak_mm": 91.8,
+      "kec_teratas": "Hantakan 134.2 mm; Haruyan 126.8 mm; Batang Alai Timur 121.1 mm"
+    },
+    {
+      "wilayah": "Balangan",
+      "status": 1,
+      "status_label": "WASPADA",
+      "luas_pct": 73,
+      "alasan": "hujan harian ≥50 mm",
+      "status_piksel_maks": "WASPADA",
+      "h1_mean": 25.3,
+      "h1_max": 39.9,
+      "h2_mean": 56.7,
+      "h2_max": 79.9,
+      "h3_mean": 0.2,
+      "h3_max": 0.6,
+      "t72_mean": 82.2,
+      "t72_max": 115.1,
+      "ante_mean": 2.9,
+      "puncak_hari": "H+2",
+      "puncak_mm": 79.9,
+      "kec_teratas": "Batu Mandi 92 mm; Awayan 90.2 mm; Tebing Tinggi 90.2 mm"
+    },
+    {
+      "wilayah": "Hulusungai Utara",
+      "status": 1,
+      "status_label": "WASPADA",
+      "luas_pct": 38,
+      "alasan": "hujan harian ≥50 mm",
+      "status_piksel_maks": "WASPADA",
+      "h1_mean": 29.6,
+      "h1_max": 36.4,
+      "h2_mean": 47.7,
+      "h2_max": 62.7,
+      "h3_mean": 0.5,
+      "h3_max": 1.4,
+      "t72_mean": 77.9,
+      "t72_max": 98.7,
+      "ante_mean": 2.7,
+      "puncak_hari": "H+2",
+      "puncak_mm": 62.7,
+      "kec_teratas": "Amuntai Tengah 91.5 mm; Banjang 91.1 mm; Sungai Pandan 88.6 mm"
+    },
+    {
+      "wilayah": "Baritokuala",
+      "status": 1,
+      "status_label": "WASPADA",
+      "luas_pct": 19,
+      "alasan": "hujan harian ≥50 mm",
+      "status_piksel_maks": "WASPADA",
+      "h1_mean": 41.4,
+      "h1_max": 65.4,
+      "h2_mean": 20.0,
+      "h2_max": 32.8,
+      "h3_mean": 5.8,
+      "h3_max": 14.4,
+      "t72_mean": 67.3,
+      "t72_max": 88.5,
+      "ante_mean": 14.7,
+      "puncak_hari": "H+1",
+      "puncak_mm": 65.4,
+      "kec_teratas": "Cerbon 81.2 mm; Rantau Badauh 74.2 mm; Barambai 73.6 mm"
     },
     {
       "wilayah": "Tanahlaut",
       "status": 0,
       "status_label": "AMAN",
-      "luas_pct": 0,
+      "luas_pct": 2,
       "alasan": "",
       "status_piksel_maks": "WASPADA",
-      "h1_mean": 17.5,
-      "h1_max": 28.4,
-      "h2_mean": 18.2,
-      "h2_max": 54.5,
-      "h3_mean": 4.6,
-      "h3_max": 13.5,
-      "t72_mean": 40.3,
-      "t72_max": 81.4,
-      "ante_mean": 24.3,
+      "h1_mean": 20.3,
+      "h1_max": 25.1,
+      "h2_mean": 23.8,
+      "h2_max": 55.4,
+      "h3_mean": 8.0,
+      "h3_max": 15.2,
+      "t72_mean": 52.1,
+      "t72_max": 87.6,
+      "ante_mean": 24.1,
       "puncak_hari": "H+2",
-      "puncak_mm": 54.5,
+      "puncak_mm": 55.4,
       "kec_teratas": ""
     },
     {
-      "wilayah": "Hulusungai Utara",
+      "wilayah": "Tabalong",
       "status": 0,
       "status_label": "AMAN",
-      "luas_pct": 1,
+      "luas_pct": 2,
       "alasan": "",
       "status_piksel_maks": "WASPADA",
-      "h1_mean": 18.6,
-      "h1_max": 20.8,
-      "h2_mean": 29.0,
-      "h2_max": 54.3,
-      "h3_mean": 2.0,
-      "h3_max": 2.6,
-      "t72_mean": 49.7,
-      "t72_max": 76.4,
-      "ante_mean": 2.8,
+      "h1_mean": 21.6,
+      "h1_max": 29.8,
+      "h2_mean": 45.5,
+      "h2_max": 54.4,
+      "h3_mean": 0.3,
+      "h3_max": 0.8,
+      "t72_mean": 67.3,
+      "t72_max": 83.4,
+      "ante_mean": 3.1,
       "puncak_hari": "H+2",
-      "puncak_mm": 54.3,
-      "kec_teratas": ""
-    },
-    {
-      "wilayah": "Baritokuala",
-      "status": 0,
-      "status_label": "AMAN",
-      "luas_pct": 0,
-      "alasan": "",
-      "status_piksel_maks": "WASPADA",
-      "h1_mean": 14.9,
-      "h1_max": 17.9,
-      "h2_mean": 21.3,
-      "h2_max": 50.2,
-      "h3_mean": 1.3,
-      "h3_max": 3.1,
-      "t72_mean": 37.5,
-      "t72_max": 67.8,
-      "ante_mean": 14.8,
-      "puncak_hari": "H+2",
-      "puncak_mm": 50.2,
-      "kec_teratas": ""
-    },
-    {
-      "wilayah": "Kota Banjarbaru",
-      "status": 0,
-      "status_label": "AMAN",
-      "luas_pct": 0,
-      "alasan": "",
-      "status_piksel_maks": "AMAN",
-      "h1_mean": 13.2,
-      "h1_max": 16.0,
-      "h2_mean": 14.5,
-      "h2_max": 23.8,
-      "h3_mean": 4.6,
-      "h3_max": 5.9,
-      "t72_mean": 32.2,
-      "t72_max": 45.7,
-      "ante_mean": 19.2,
-      "puncak_hari": "H+2",
-      "puncak_mm": 23.8,
+      "puncak_mm": 54.4,
       "kec_teratas": ""
     },
     {
@@ -485,17 +485,37 @@
       "luas_pct": 0,
       "alasan": "",
       "status_piksel_maks": "AMAN",
-      "h1_mean": 12.9,
-      "h1_max": 13.6,
-      "h2_mean": 11.9,
-      "h2_max": 14.8,
-      "h3_mean": 2.0,
-      "h3_max": 2.6,
-      "t72_mean": 26.8,
-      "t72_max": 30.9,
-      "ante_mean": 19.6,
-      "puncak_hari": "H+2",
-      "puncak_mm": 14.8,
+      "h1_mean": 32.2,
+      "h1_max": 37.3,
+      "h2_mean": 19.5,
+      "h2_max": 21.5,
+      "h3_mean": 11.1,
+      "h3_max": 13.3,
+      "t72_mean": 62.8,
+      "t72_max": 64.0,
+      "ante_mean": 19.5,
+      "puncak_hari": "H+1",
+      "puncak_mm": 37.3,
+      "kec_teratas": ""
+    },
+    {
+      "wilayah": "Kota Banjarbaru",
+      "status": 0,
+      "status_label": "AMAN",
+      "luas_pct": 0,
+      "alasan": "",
+      "status_piksel_maks": "AMAN",
+      "h1_mean": 25.5,
+      "h1_max": 31.7,
+      "h2_mean": 20.8,
+      "h2_max": 23.7,
+      "h3_mean": 9.6,
+      "h3_max": 13.2,
+      "t72_mean": 55.9,
+      "t72_max": 60.4,
+      "ante_mean": 19.0,
+      "puncak_hari": "H+1",
+      "puncak_mm": 31.7,
       "kec_teratas": ""
     }
   ]

@@ -1,0 +1,14 @@
+run_gfs_wita,berlaku_sampai_wita,wilayah,status,status_label,luas_pct,alasan,status_piksel_maks,puncak_hari,puncak_mm,h1_mean,h1_max,h2_mean,h2_max,h3_mean,h3_max,t72_mean,t72_max,ante_mean,kec_teratas
+2026-12-31 20:00,2027-01-03 20:00,Tanahbumbu,2,SIAGA,17,akumulasi 72 jam ≥150 mm; hujan harian ≥100 mm,AWAS,H+2,118.9,52.0,108.2,47.8,118.9,6.3,12.1,106.0,227.4,9.8,Mantewe 135.5 mm; Simpang Empat 119.6 mm; Batu Licin 119.2 mm
+2026-12-31 20:00,2027-01-03 20:00,Kota Baru,2,SIAGA,17,akumulasi 72 jam ≥150 mm; hujan harian ≥100 mm,AWAS,H+2,118.9,38.7,107.9,51.6,118.9,4.3,18.2,94.6,224.5,6.6,Hampang 181.3 mm; Kelumpang Hulu 148.5 mm; Kelumpang Hilir 123.9 mm
+2026-12-31 20:00,2027-01-03 20:00,Banjar,1,WASPADA,31,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,SIAGA,H+1,98.4,42.6,98.4,25.0,86.2,5.8,15.2,73.3,171.8,13.3,Paramasan 137.1 mm; Telaga Bauntung 120.7 mm; Sambung Makmur 79 mm
+2026-12-31 20:00,2027-01-03 20:00,Hulusungai Selatan,1,WASPADA,63,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,SIAGA,H+1,90.2,57.3,90.2,51.1,87.8,1.6,2.8,110.0,163.9,5.0,Loksado 148.6 mm; Padang Batung 135.1 mm; Telaga Langsat 132.7 mm
+2026-12-31 20:00,2027-01-03 20:00,Tapin,1,WASPADA,76,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,SIAGA,H+1,98.4,66.2,98.4,33.1,76.6,2.7,4.3,102.0,157.9,8.0,Piani 142 mm; Bungur 136 mm; Lokpaikat 129.4 mm
+2026-12-31 20:00,2027-01-03 20:00,Hulusungai Tengah,1,WASPADA,100,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,SIAGA,H+2,91.8,48.3,80.1,67.7,91.8,0.5,1.3,116.6,151.8,3.5,Hantakan 134.2 mm; Haruyan 126.8 mm; Batang Alai Timur 121.1 mm
+2026-12-31 20:00,2027-01-03 20:00,Balangan,1,WASPADA,73,hujan harian ≥50 mm,WASPADA,H+2,79.9,25.3,39.9,56.7,79.9,0.2,0.6,82.2,115.1,2.9,Batu Mandi 92 mm; Awayan 90.2 mm; Tebing Tinggi 90.2 mm
+2026-12-31 20:00,2027-01-03 20:00,Hulusungai Utara,1,WASPADA,38,hujan harian ≥50 mm,WASPADA,H+2,62.7,29.6,36.4,47.7,62.7,0.5,1.4,77.9,98.7,2.7,Amuntai Tengah 91.5 mm; Banjang 91.1 mm; Sungai Pandan 88.6 mm
+2026-12-31 20:00,2027-01-03 20:00,Baritokuala,1,WASPADA,19,hujan harian ≥50 mm,WASPADA,H+1,65.4,41.4,65.4,20.0,32.8,5.8,14.4,67.3,88.5,14.7,Cerbon 81.2 mm; Rantau Badauh 74.2 mm; Barambai 73.6 mm
+2026-12-31 20:00,2027-01-03 20:00,Tanahlaut,0,AMAN,2,,WASPADA,H+2,55.4,20.3,25.1,23.8,55.4,8.0,15.2,52.1,87.6,24.1,
+2026-12-31 20:00,2027-01-03 20:00,Tabalong,0,AMAN,2,,WASPADA,H+2,54.4,21.6,29.8,45.5,54.4,0.3,0.8,67.3,83.4,3.1,
+2026-12-31 20:00,2027-01-03 20:00,Kota Banjarmasin,0,AMAN,0,,AMAN,H+1,37.3,32.2,37.3,19.5,21.5,11.1,13.3,62.8,64.0,19.5,
+2026-12-31 20:00,2027-01-03 20:00,Kota Banjarbaru,0,AMAN,0,,AMAN,H+1,31.7,25.5,31.7,20.8,23.7,9.6,13.2,55.9,60.4,19.0,
