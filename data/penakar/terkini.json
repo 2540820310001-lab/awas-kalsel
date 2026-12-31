@@ -1,5 +1,5 @@
 {
- "dibuat": "2027-01-01T05:17+08:00",
+ "dibuat": "2027-01-01T06:38+08:00",
  "ambang_1h": 80.0,
  "ambang_3h": 150.0,
  "pos": [
@@ -109,8 +109,8 @@
    "lon": 114.90038504716269,
    "tanggal": "2027-01-01",
    "umur_hari": 0,
-   "hujan_1h": 16.0,
-   "hujan_3h": 35.0,
+   "hujan_1h": 19.0,
+   "hujan_3h": 41.0,
    "lewat_ambang": false
   },
   {
