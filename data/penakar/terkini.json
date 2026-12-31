@@ -1,5 +1,5 @@
 {
- "dibuat": "2026-12-31T06:44+08:00",
+ "dibuat": "2026-12-31T11:38+08:00",
  "ambang_1h": 80.0,
  "ambang_3h": 150.0,
  "pos": [
@@ -8,8 +8,8 @@
    "nama": "PCH BUNTOK",
    "lat": -1.7157,
    "lon": 114.8489,
-   "tanggal": "2026-12-30",
-   "umur_hari": 1,
+   "tanggal": "2026-12-31",
+   "umur_hari": 0,
    "hujan_1h": 0.0,
    "hujan_3h": 0.5,
    "lewat_ambang": false
@@ -21,8 +21,8 @@
    "lon": 114.7153,
    "tanggal": "2026-12-31",
    "umur_hari": 0,
-   "hujan_1h": 53.5,
-   "hujan_3h": 133.0,
+   "hujan_1h": 0.0,
+   "hujan_3h": 80.0,
    "lewat_ambang": false
   },
   {
@@ -32,8 +32,8 @@
    "lon": 115.3957,
    "tanggal": "2026-12-31",
    "umur_hari": 0,
-   "hujan_1h": 0.0,
-   "hujan_3h": 1.0,
+   "hujan_1h": 0.5,
+   "hujan_3h": 1.5,
    "lewat_ambang": false
   },
   {
@@ -54,8 +54,8 @@
    "lon": 114.587092,
    "tanggal": "2026-12-31",
    "umur_hari": 0,
-   "hujan_1h": 53.0,
-   "hujan_3h": 140.0,
+   "hujan_1h": 0.0,
+   "hujan_3h": 87.0,
    "lewat_ambang": false
   },
   {
@@ -76,8 +76,8 @@
    "lon": 1147141.0,
    "tanggal": "2026-12-31",
    "umur_hari": 0,
-   "hujan_1h": NaN,
-   "hujan_3h": null,
+   "hujan_1h": 0.0,
+   "hujan_3h": 114.0,
    "lewat_ambang": false
   },
   {
@@ -87,8 +87,8 @@
    "lon": 114.7766,
    "tanggal": "2026-12-31",
    "umur_hari": 0,
-   "hujan_1h": NaN,
-   "hujan_3h": null,
+   "hujan_1h": 2.0,
+   "hujan_3h": 2.5,
    "lewat_ambang": false
   },
   {
