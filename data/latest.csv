@@ -1,14 +1,14 @@
 run_gfs_wita,berlaku_sampai_wita,wilayah,status,status_label,luas_pct,alasan,status_piksel_maks,puncak_hari,puncak_mm,h1_mean,h1_max,h2_mean,h2_max,h3_mean,h3_max,t72_mean,t72_max,ante_mean,kec_teratas
-2026-12-31 02:00,2027-01-03 02:00,Baritokuala,2,SIAGA,19,hujan harian ≥100 mm; akumulasi 72 jam ≥150 mm,AWAS,H+2,163.6,18.3,21.2,61.3,163.6,7.8,28.9,87.4,195.9,2.5,Kuripan 172.9 mm; Bakumpai 148.2 mm; Tabukan 140.9 mm
-2026-12-31 02:00,2027-01-03 02:00,Tapin,2,SIAGA,22,hujan harian ≥100 mm; akumulasi 72 jam ≥150 mm,AWAS,H+2,159.2,18.9,21.2,65.4,159.2,24.3,68.4,108.6,193.7,3.1,Candi Laras Utara 146.3 mm; Candi Laras Selatan 123.5 mm; Bakarangan 104.1 mm
-2026-12-31 02:00,2027-01-03 02:00,Hulusungai Selatan,1,WASPADA,93,akumulasi 72 jam ≥100 mm; hujan harian ≥50 mm,SIAGA,H+2,111.6,19.2,20.8,52.6,111.6,44.3,69.7,116.1,156.0,3.1,Daha Barat 135 mm; Daha Selatan 123.8 mm; Kalumpang 119.4 mm
-2026-12-31 02:00,2027-01-03 02:00,Hulusungai Utara,1,WASPADA,52,akumulasi 72 jam ≥100 mm,WASPADA,H+2,83.8,19.6,24.3,40.6,83.8,40.8,48.9,101.0,129.5,2.9,Paminggir 111.2 mm; Babirik 103.5 mm; Danau Panggang 102.6 mm
-2026-12-31 02:00,2027-01-03 02:00,Hulusungai Tengah,1,WASPADA,30,akumulasi 72 jam ≥100 mm; hujan harian ≥50 mm,WASPADA,H+3,65.5,19.7,21.7,33.8,51.9,38.1,65.5,91.6,126.2,2.9,Haruyan 107.6 mm; Hantakan 104.6 mm; Labuan Amas Selatan 99.8 mm
-2026-12-31 02:00,2027-01-03 02:00,Tanahbumbu,1,WASPADA,12,hujan harian ≥50 mm,WASPADA,H+3,68.6,14.7,25.3,20.5,35.6,30.0,68.6,65.2,116.1,4.4,Angsana 88.7 mm; Satui 87.8 mm; Sungai Loban 71.1 mm
-2026-12-31 02:00,2027-01-03 02:00,Banjar,0,AMAN,6,,WASPADA,H+2,69.8,18.6,24.1,22.7,69.8,20.3,67.0,61.7,118.7,3.1,
-2026-12-31 02:00,2027-01-03 02:00,Kota Baru,0,AMAN,0,,WASPADA,H+3,61.8,12.6,26.6,15.0,33.3,17.2,61.8,44.7,106.3,4.2,
-2026-12-31 02:00,2027-01-03 02:00,Tabalong,0,AMAN,0,,AMAN,H+3,43.5,18.4,29.1,28.2,38.7,13.3,43.5,59.9,98.4,3.1,
-2026-12-31 02:00,2027-01-03 02:00,Balangan,0,AMAN,0,,AMAN,H+3,35.5,24.0,28.5,21.0,32.6,14.7,35.5,59.7,90.2,3.1,
-2026-12-31 02:00,2027-01-03 02:00,Tanahlaut,0,AMAN,0,,AMAN,H+3,45.7,16.0,20.6,14.7,24.1,13.4,45.7,44.1,86.0,3.8,
-2026-12-31 02:00,2027-01-03 02:00,Kota Banjarmasin,0,AMAN,0,,AMAN,H+2,29.2,16.9,17.4,23.0,29.2,6.1,6.8,45.9,51.7,2.0,
-2026-12-31 02:00,2027-01-03 02:00,Kota Banjarbaru,0,AMAN,0,,AMAN,H+2,21.3,17.9,18.5,17.5,21.3,9.7,12.7,45.1,49.9,2.4,
+2026-12-31 08:00,2027-01-03 08:00,Baritokuala,1,WASPADA,35,hujan harian ≥50 mm,WASPADA,H+3,81.2,9.7,19.6,13.0,17.9,47.7,81.2,70.4,105.3,16.8,Tabunganen 100.1 mm; Tamban 95.1 mm; Mekarsari 92 mm
+2026-12-31 08:00,2027-01-03 08:00,Kota Banjarmasin,1,WASPADA,100,hujan harian ≥50 mm,WASPADA,H+3,75.7,14.4,15.8,13.0,15.8,63.3,75.7,90.7,101.1,21.3,Banjarmasin Barat 91.2 mm; Banjarmasin Selatan 91.2 mm; Banjarmasin Tengah 88.9 mm
+2026-12-31 08:00,2027-01-03 08:00,Tanahbumbu,1,WASPADA,11,hujan harian ≥50 mm,WASPADA,H+2,62.0,15.1,23.5,28.5,62.0,29.3,52.9,72.9,100.0,11.8,Mantewe 89.2 mm; Teluk Kepayang 77.4 mm
+2026-12-31 08:00,2027-01-03 08:00,Kota Banjarbaru,1,WASPADA,15,hujan harian ≥50 mm,WASPADA,H+3,60.1,12.3,14.2,13.0,15.6,42.1,60.1,67.4,82.3,20.8,Liang Anggang 72.2 mm
+2026-12-31 08:00,2027-01-03 08:00,Banjar,0,AMAN,8,,WASPADA,H+3,85.9,13.0,19.2,18.9,52.9,37.2,85.9,69.1,108.1,15.4,
+2026-12-31 08:00,2027-01-03 08:00,Tanahlaut,0,AMAN,9,,WASPADA,H+3,85.9,15.2,21.5,11.7,18.3,31.8,85.9,58.8,108.1,25.6,
+2026-12-31 08:00,2027-01-03 08:00,Kota Baru,0,AMAN,5,,WASPADA,H+2,61.0,15.5,35.1,31.2,61.0,8.6,24.7,55.3,98.3,7.8,
+2026-12-31 08:00,2027-01-03 08:00,Tapin,0,AMAN,0,,AMAN,H+2,48.3,9.5,13.3,14.6,48.3,25.4,42.4,49.5,78.7,10.1,
+2026-12-31 08:00,2027-01-03 08:00,Hulusungai Selatan,0,AMAN,0,,AMAN,H+2,44.4,9.3,13.4,20.2,44.4,14.9,20.7,44.4,72.0,6.9,
+2026-12-31 08:00,2027-01-03 08:00,Balangan,0,AMAN,0,,AMAN,H+2,44.4,18.8,30.5,28.9,44.4,6.3,11.0,54.1,65.8,4.1,
+2026-12-31 08:00,2027-01-03 08:00,Hulusungai Tengah,0,AMAN,0,,AMAN,H+2,41.2,11.0,13.8,25.2,41.2,9.7,14.6,45.9,65.5,4.9,
+2026-12-31 08:00,2027-01-03 08:00,Tabalong,0,AMAN,0,,AMAN,H+1,29.8,18.9,29.8,19.0,26.8,5.0,13.5,42.8,60.1,4.3,
+2026-12-31 08:00,2027-01-03 08:00,Hulusungai Utara,0,AMAN,0,,AMAN,H+2,19.4,8.4,13.9,17.5,19.4,13.9,18.8,39.8,42.5,4.5,
