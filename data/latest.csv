@@ -1,14 +1,14 @@
 run_gfs_wita,berlaku_sampai_wita,wilayah,status,status_label,luas_pct,alasan,status_piksel_maks,puncak_hari,puncak_mm,h1_mean,h1_max,h2_mean,h2_max,h3_mean,h3_max,t72_mean,t72_max,ante_mean,kec_teratas
-2026-12-31 08:00,2027-01-03 08:00,Baritokuala,1,WASPADA,35,hujan harian ≥50 mm,WASPADA,H+3,81.2,9.7,19.6,13.0,17.9,47.7,81.2,70.4,105.3,16.8,Tabunganen 100.1 mm; Tamban 95.1 mm; Mekarsari 92 mm
-2026-12-31 08:00,2027-01-03 08:00,Kota Banjarmasin,1,WASPADA,100,hujan harian ≥50 mm,WASPADA,H+3,75.7,14.4,15.8,13.0,15.8,63.3,75.7,90.7,101.1,21.3,Banjarmasin Barat 91.2 mm; Banjarmasin Selatan 91.2 mm; Banjarmasin Tengah 88.9 mm
-2026-12-31 08:00,2027-01-03 08:00,Tanahbumbu,1,WASPADA,11,hujan harian ≥50 mm,WASPADA,H+2,62.0,15.1,23.5,28.5,62.0,29.3,52.9,72.9,100.0,11.8,Mantewe 89.2 mm; Teluk Kepayang 77.4 mm
-2026-12-31 08:00,2027-01-03 08:00,Kota Banjarbaru,1,WASPADA,15,hujan harian ≥50 mm,WASPADA,H+3,60.1,12.3,14.2,13.0,15.6,42.1,60.1,67.4,82.3,20.8,Liang Anggang 72.2 mm
-2026-12-31 08:00,2027-01-03 08:00,Banjar,0,AMAN,8,,WASPADA,H+3,85.9,13.0,19.2,18.9,52.9,37.2,85.9,69.1,108.1,15.4,
-2026-12-31 08:00,2027-01-03 08:00,Tanahlaut,0,AMAN,9,,WASPADA,H+3,85.9,15.2,21.5,11.7,18.3,31.8,85.9,58.8,108.1,25.6,
-2026-12-31 08:00,2027-01-03 08:00,Kota Baru,0,AMAN,5,,WASPADA,H+2,61.0,15.5,35.1,31.2,61.0,8.6,24.7,55.3,98.3,7.8,
-2026-12-31 08:00,2027-01-03 08:00,Tapin,0,AMAN,0,,AMAN,H+2,48.3,9.5,13.3,14.6,48.3,25.4,42.4,49.5,78.7,10.1,
-2026-12-31 08:00,2027-01-03 08:00,Hulusungai Selatan,0,AMAN,0,,AMAN,H+2,44.4,9.3,13.4,20.2,44.4,14.9,20.7,44.4,72.0,6.9,
-2026-12-31 08:00,2027-01-03 08:00,Balangan,0,AMAN,0,,AMAN,H+2,44.4,18.8,30.5,28.9,44.4,6.3,11.0,54.1,65.8,4.1,
-2026-12-31 08:00,2027-01-03 08:00,Hulusungai Tengah,0,AMAN,0,,AMAN,H+2,41.2,11.0,13.8,25.2,41.2,9.7,14.6,45.9,65.5,4.9,
-2026-12-31 08:00,2027-01-03 08:00,Tabalong,0,AMAN,0,,AMAN,H+1,29.8,18.9,29.8,19.0,26.8,5.0,13.5,42.8,60.1,4.3,
-2026-12-31 08:00,2027-01-03 08:00,Hulusungai Utara,0,AMAN,0,,AMAN,H+2,19.4,8.4,13.9,17.5,19.4,13.9,18.8,39.8,42.5,4.5,
+2026-12-31 14:00,2027-01-03 14:00,Kota Baru,2,SIAGA,12,hujan harian ≥100 mm; akumulasi 72 jam ≥150 mm,SIAGA,H+2,148.0,17.3,32.1,47.3,148.0,4.9,34.5,69.6,169.1,7.0,Hampang 141.8 mm; Kelumpang Hulu 90.7 mm; Sungai Durian 65.1 mm
+2026-12-31 14:00,2027-01-03 14:00,Tanahbumbu,2,SIAGA,15,hujan harian ≥100 mm; akumulasi 72 jam ≥150 mm,SIAGA,H+2,148.0,21.7,33.0,66.7,148.0,4.5,6.3,92.9,169.1,10.1,Mantewe 110.4 mm; Teluk Kepayang 99.5 mm; Angsana 81.7 mm
+2026-12-31 14:00,2027-01-03 14:00,Balangan,2,SIAGA,15,hujan harian ≥100 mm,SIAGA,H+2,133.8,18.1,21.1,78.7,133.8,1.5,1.8,98.3,155.9,3.3,Paringin 138.6 mm; Juai 121.8 mm; Paringin Selatan 121.4 mm
+2026-12-31 14:00,2027-01-03 14:00,Tabalong,1,WASPADA,60,hujan harian ≥50 mm,SIAGA,H+2,133.8,19.8,24.8,58.0,133.8,1.3,4.4,79.1,155.9,3.9,Tanta 111.9 mm; Murung Pudak 107.2 mm; Muara Harus 88.8 mm
+2026-12-31 14:00,2027-01-03 14:00,Banjar,1,WASPADA,48,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,SIAGA,H+2,119.5,18.7,24.0,50.6,119.5,5.1,7.4,74.4,141.2,13.5,Paramasan 113.3 mm; Sungai Pinang 108.2 mm; Pengaron 95.6 mm
+2026-12-31 14:00,2027-01-03 14:00,Tapin,1,WASPADA,24,hujan harian ≥50 mm,SIAGA,H+2,102.1,18.2,19.8,47.7,102.1,3.5,6.1,69.4,124.9,8.1,Piani 97 mm; Hatungun 87.6 mm; Salam Babaris 73.9 mm
+2026-12-31 14:00,2027-01-03 14:00,Hulusungai Selatan,1,WASPADA,30,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,SIAGA,H+2,103.4,18.7,20.4,47.8,103.4,3.0,3.9,69.5,122.7,5.0,Loksado 99.7 mm; Padang Batung 77 mm; Telaga Langsat 75.7 mm
+2026-12-31 14:00,2027-01-03 14:00,Hulusungai Tengah,1,WASPADA,70,hujan harian ≥50 mm,SIAGA,H+2,105.8,18.0,20.1,61.1,105.8,2.0,2.9,81.1,122.2,3.5,Batang Alai Timur 106.1 mm; Limpasu 93 mm; Hantakan 92.6 mm
+2026-12-31 14:00,2027-01-03 14:00,Tanahlaut,0,AMAN,0,,WASPADA,H+2,54.5,17.5,28.4,18.2,54.5,4.6,13.5,40.3,81.4,24.3,
+2026-12-31 14:00,2027-01-03 14:00,Hulusungai Utara,0,AMAN,1,,WASPADA,H+2,54.3,18.6,20.8,29.0,54.3,2.0,2.6,49.7,76.4,2.8,
+2026-12-31 14:00,2027-01-03 14:00,Baritokuala,0,AMAN,0,,WASPADA,H+2,50.2,14.9,17.9,21.3,50.2,1.3,3.1,37.5,67.8,14.8,
+2026-12-31 14:00,2027-01-03 14:00,Kota Banjarbaru,0,AMAN,0,,AMAN,H+2,23.8,13.2,16.0,14.5,23.8,4.6,5.9,32.2,45.7,19.2,
+2026-12-31 14:00,2027-01-03 14:00,Kota Banjarmasin,0,AMAN,0,,AMAN,H+2,14.8,12.9,13.6,11.9,14.8,2.0,2.6,26.8,30.9,19.6,
