@@ -1,0 +1,38 @@
+name: AWAS Kalsel - Narasi suara video (MMS-TTS Indonesia)
+
+# Sekali jalan (manual). Membuat WAV narasi dari video/narasi_id.txt
+# dengan model facebook/mms-tts-ind (CC BY-NC 4.0, non-komersial).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: awas-narasi
+  cancel-in-progress: false
+
+jobs:
+  narasi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install "transformers>=4.40" scipy numpy
+      - name: Buat narasi
+        run: python scripts/awas_narasi.py video/narasi_id.txt out_narasi
+      - name: Terbitkan ke branch data-narasi (tanpa riwayat)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out_narasi
+          git init -q
+          git checkout -q -b data-narasi
+          git config user.name "awas-kalsel-bot"
+          git config user.email "awas-kalsel-bot@users.noreply.github.com"
+          git add .
+          git commit -qm "Narasi video AWAS $(date -u +'%Y-%m-%d')"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data-narasi

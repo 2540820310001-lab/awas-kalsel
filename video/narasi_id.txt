@@ -1,0 +1,12 @@
+s01|Kenalkan AWAS, sistem peringatan dini banjir untuk tiga belas kabupaten dan kota di Kalimantan Selatan.
+s02|Setiap enam jam, AWAS mengambil prakiraan hujan tiga hari dari GFS, dan hujan tiga hari terakhir dari satelit GSMaP.
+s03|Wilayah dibagi menjadi kotak kecil. Hujan lima puluh milimeter sehari berarti waspada, seratus siaga, dan seratus lima puluh awas.
+s04|Bila tanah sudah jenuh oleh hujan sebelumnya, tingkatnya dinaikkan satu, karena air lebih cepat meluap.
+s05|Status kabupaten baru naik bila sedikitnya sepuluh persen wilayahnya terkena. Satu titik hujan ekstrem tidak memicu alarm palsu.
+s06|Hasilnya tampil di peta web. Bila status naik ke siaga, atau kembali aman, pesan otomatis terkirim ke grup Telegram.
+s07|AWAS juga menyusun outlook musim 2027: lama musim hujan, bulan yang lebih kering, lebih basah, dan bulan siaga banjir.
+s08|Hujan bulanan 2027 tiap ibu kota diprakirakan dengan dua belas metode, lalu digabung dan diuji dengan pos hujan.
+s09|Indeks machine learning memberi pendapat kedua, berupa meteran kemungkinan banjir hari ini dan besok.
+s10|Pengguna dapat mengukur jarak dan luas, serta membuat penampang topografi dari titik A ke B.
+s11|Tersedia juga info gempa, tsunami, dan gelombang tinggi dari BMKG, dalam dua bahasa.
+s12|AWAS berjalan otomatis dengan data terbuka. Peringatan resmi tetap dari BMKG dan BPBD.
