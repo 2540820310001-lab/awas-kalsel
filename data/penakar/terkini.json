@@ -1,5 +1,5 @@
 {
- "dibuat": "2027-01-01T11:45+08:00",
+ "dibuat": "2027-01-01T19:48+08:00",
  "ambang_1h": 80.0,
  "ambang_3h": 150.0,
  "pos": [
@@ -10,8 +10,8 @@
    "lon": 114.8489,
    "tanggal": "2027-01-01",
    "umur_hari": 0,
-   "hujan_1h": 0.0,
-   "hujan_3h": 0.0,
+   "hujan_1h": 3.0,
+   "hujan_3h": 3.0,
    "lewat_ambang": false
   },
   {
@@ -21,8 +21,8 @@
    "lon": 114.7153,
    "tanggal": "2027-01-01",
    "umur_hari": 0,
-   "hujan_1h": 20.0,
-   "hujan_3h": 76.0,
+   "hujan_1h": 58.5,
+   "hujan_3h": 114.5,
    "lewat_ambang": false
   },
   {
@@ -54,8 +54,8 @@
    "lon": 114.587092,
    "tanggal": "2027-01-01",
    "umur_hari": 0,
-   "hujan_1h": 2.0,
-   "hujan_3h": 61.0,
+   "hujan_1h": 19.5,
+   "hujan_3h": 78.5,
    "lewat_ambang": false
   },
   {
@@ -76,8 +76,8 @@
    "lon": 1147141.0,
    "tanggal": "2027-01-01",
    "umur_hari": 0,
-   "hujan_1h": 11.5,
-   "hujan_3h": 64.0,
+   "hujan_1h": 27.5,
+   "hujan_3h": 80.0,
    "lewat_ambang": false
   },
   {
@@ -87,8 +87,8 @@
    "lon": 114.7766,
    "tanggal": "2027-01-01",
    "umur_hari": 0,
-   "hujan_1h": 43.0,
-   "hujan_3h": 45.5,
+   "hujan_1h": 43.5,
+   "hujan_3h": 46.0,
    "lewat_ambang": false
   },
   {
@@ -98,8 +98,8 @@
    "lon": 115.4394,
    "tanggal": "2027-01-01",
    "umur_hari": 0,
-   "hujan_1h": 1.5,
-   "hujan_3h": 1.5,
+   "hujan_1h": 3.5,
+   "hujan_3h": 3.5,
    "lewat_ambang": false
   },
   {
