@@ -1,14 +1,14 @@
 run_gfs_wita,berlaku_sampai_wita,wilayah,status,status_label,luas_pct,alasan,status_piksel_maks,puncak_hari,puncak_mm,h1_mean,h1_max,h2_mean,h2_max,h3_mean,h3_max,t72_mean,t72_max,ante_mean,kec_teratas
-2027-01-01 14:00,2027-01-04 14:00,Tabalong,2,SIAGA,13,hujan harian ≥100 mm,SIAGA,H+1,142.9,50.5,142.9,1.8,3.4,14.8,19.6,67.1,160.2,6.9,Bintang Ara 89.8 mm; Muara Uya 87 mm; Jaro 67.5 mm
-2027-01-01 14:00,2027-01-04 14:00,Tanahlaut,1,WASPADA,65,hujan harian ≥50 mm,SIAGA,H+3,116.1,5.7,13.1,10.3,14.8,56.7,116.1,72.7,134.5,30.3,Jorong 95.6 mm; Batu Ampar 82.7 mm; Bajuin 71.2 mm
-2027-01-01 14:00,2027-01-04 14:00,Banjar,1,WASPADA,62,hujan harian ≥50 mm,WASPADA,H+3,77.8,5.5,11.8,3.2,12.5,52.7,77.8,61.4,84.8,20.8,Pengaron 73.4 mm; Sungai Pinang 72.4 mm; Sambung Makmur 71.4 mm
-2027-01-01 14:00,2027-01-04 14:00,Kota Banjarbaru,1,WASPADA,94,hujan harian ≥50 mm,WASPADA,H+3,65.5,3.3,4.4,4.5,6.6,58.2,65.5,66.0,73.9,28.5,Landasan Ulin 69.2 mm; Liang Anggang 68.4 mm; Cempaka 65.1 mm
-2027-01-01 14:00,2027-01-04 14:00,Tapin,1,WASPADA,12,hujan harian ≥50 mm,WASPADA,H+3,61.5,5.8,15.4,2.0,3.8,37.7,61.5,45.5,67.8,15.9,Hatungun 69.6 mm; Salam Babaris 62 mm; Binuang 58.5 mm
-2027-01-01 14:00,2027-01-04 14:00,Baritokuala,1,WASPADA,24,hujan harian ≥50 mm,WASPADA,H+3,60.4,3.2,15.4,2.6,5.0,39.8,60.4,45.6,65.1,25.2,Tamban 59.8 mm; Mekarsari 59.7 mm; Alalak 59.2 mm
-2027-01-01 14:00,2027-01-04 14:00,Kota Banjarmasin,1,WASPADA,100,hujan harian ≥50 mm,WASPADA,H+3,59.6,2.2,2.6,2.9,3.2,58.3,59.6,63.4,64.3,30.5,Banjarmasin Barat 63.8 mm; Banjarmasin Tengah 63.6 mm; Banjarmasin Selatan 63.5 mm
-2027-01-01 14:00,2027-01-04 14:00,Kota Baru,0,AMAN,1,,WASPADA,H+3,91.1,20.9,53.2,5.0,28.6,25.3,91.1,51.1,137.0,23.9,
-2027-01-01 14:00,2027-01-04 14:00,Balangan,0,AMAN,1,,WASPADA,H+1,50.9,27.4,50.9,2.5,3.7,20.2,27.1,50.1,72.5,9.3,
-2027-01-01 14:00,2027-01-04 14:00,Tanahbumbu,0,AMAN,1,,WASPADA,H+3,59.7,13.4,22.2,5.2,9.6,33.5,59.7,52.1,70.4,19.7,
-2027-01-01 14:00,2027-01-04 14:00,Hulusungai Selatan,0,AMAN,0,,AMAN,H+3,42.9,11.9,21.9,2.0,3.9,27.1,42.9,41.0,52.9,11.9,
-2027-01-01 14:00,2027-01-04 14:00,Hulusungai Tengah,0,AMAN,0,,AMAN,H+3,30.4,14.1,18.0,2.5,3.6,25.1,30.4,41.7,48.8,9.5,
-2027-01-01 14:00,2027-01-04 14:00,Hulusungai Utara,0,AMAN,0,,AMAN,H+1,27.4,21.1,27.4,1.0,1.7,19.9,24.0,42.0,44.8,9.8,
+2027-01-01 20:00,2027-01-04 20:00,Tanahbumbu,1,WASPADA,35,hujan harian ≥50 mm; akumulasi 72 jam ≥100 mm,WASPADA,H+3,77.9,17.6,64.8,16.4,24.7,41.8,77.9,75.8,114.4,19.1,Kusan Hulu 108.9 mm; Kusan Tengah 106.4 mm; Kuranji 102.2 mm
+2027-01-01 20:00,2027-01-04 20:00,Tanahlaut,1,WASPADA,14,hujan harian ≥50 mm,WASPADA,H+1,73.0,27.4,73.0,14.1,21.6,13.4,20.9,54.9,105.4,23.7,Kintap 88.1 mm; Jorong 50.4 mm
+2027-01-01 20:00,2027-01-04 20:00,Kota Baru,0,AMAN,1,,WASPADA,H+3,63.5,14.2,41.5,12.3,28.2,16.1,63.5,42.7,96.6,23.5,
+2027-01-01 20:00,2027-01-04 20:00,Banjar,0,AMAN,0,,AMAN,H+1,42.7,14.0,42.7,13.5,22.4,16.8,30.2,44.3,75.7,17.3,
+2027-01-01 20:00,2027-01-04 20:00,Balangan,0,AMAN,0,,AMAN,H+1,46.1,11.8,46.1,11.6,13.5,10.9,15.4,34.4,67.0,9.3,
+2027-01-01 20:00,2027-01-04 20:00,Tabalong,0,AMAN,0,,AMAN,H+1,46.2,28.2,46.2,10.2,13.1,10.9,14.0,49.4,66.3,6.8,
+2027-01-01 20:00,2027-01-04 20:00,Hulusungai Selatan,0,AMAN,0,,AMAN,H+3,35.6,7.1,8.6,14.4,18.2,28.3,35.6,49.8,57.8,11.0,
+2027-01-01 20:00,2027-01-04 20:00,Tapin,0,AMAN,0,,AMAN,H+3,34.0,7.1,10.0,13.5,17.6,27.3,34.0,48.0,56.3,13.8,
+2027-01-01 20:00,2027-01-04 20:00,Kota Banjarbaru,0,AMAN,0,,AMAN,H+1,23.1,20.3,23.1,17.8,21.6,10.2,11.9,48.3,54.5,22.1,
+2027-01-01 20:00,2027-01-04 20:00,Baritokuala,0,AMAN,0,,AMAN,H+3,28.9,10.7,17.2,11.8,17.5,15.4,28.9,37.9,52.0,19.9,
+2027-01-01 20:00,2027-01-04 20:00,Hulusungai Tengah,0,AMAN,0,,AMAN,H+3,30.4,6.2,9.0,10.9,14.5,18.0,30.4,35.0,51.0,9.2,
+2027-01-01 20:00,2027-01-04 20:00,Hulusungai Utara,0,AMAN,0,,AMAN,H+3,22.6,6.9,8.5,12.9,17.8,16.7,22.6,36.5,46.9,9.3,
+2027-01-01 20:00,2027-01-04 20:00,Kota Banjarmasin,0,AMAN,0,,AMAN,H+1,16.3,14.4,16.3,13.3,14.1,10.1,11.5,37.8,41.2,23.2,
