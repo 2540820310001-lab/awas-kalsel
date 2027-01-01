@@ -8,5 +8,5 @@ s07|AWAS juga menyusun outlook musim 2027: lama musim hujan, bulan yang lebih ke
 s08|Hujan bulanan 2027 tiap ibu kota diprakirakan dengan dua belas metode, lalu digabung dan diuji dengan pos hujan.
 s09|Indeks machine learning memberi pendapat kedua, berupa meteran kemungkinan banjir hari ini dan besok.
 s10|Pengguna dapat mengukur jarak dan luas, serta membuat penampang topografi dari titik A ke B.
-s11|Tersedia juga info gempa, tsunami, dan gelombang tinggi dari BMKG, dalam dua bahasa.
+s11|Tersedia juga info gempa, tsunami, dan gelombang tinggi dari BMKG.
 s12|AWAS berjalan otomatis dengan data terbuka. Peringatan resmi tetap dari BMKG dan BPBD.
