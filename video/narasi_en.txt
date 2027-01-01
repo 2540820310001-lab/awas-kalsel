@@ -1,0 +1,12 @@
+s01|Meet awas, a flood early warning system for the thirteen regencies and cities of South Kalimantan.
+s02|Every six hours, awas takes a three day rain forecast from gee eff ess, and the last three days of rain from the gee ess map satellite.
+s03|The area is split into small cells. Fifty millimetres of rain a day means advisory, one hundred means watch, and one hundred and fifty means warning.
+s04|If the soil is already saturated by earlier rain, the level goes up one step, because water overflows faster.
+s05|A regency's status rises only when at least ten percent of its area is affected. One extreme spot does not cause a false alarm.
+s06|The results appear on the web map. When a status rises to watch, or returns to safe, a message is sent to the telegram group.
+s07|Awas also builds the twenty twenty seven seasonal outlook: the length of the rainy season, drier months, wetter months, and flood watch months.
+s08|Monthly rainfall for twenty twenty seven in each regency capital is forecast with twelve methods, combined, and checked against rain gauges.
+s09|A machine learning index gives a second opinion: a meter showing the chance of flooding today and tomorrow.
+s10|Users can measure distance and area, and draw a topographic cross section from point ay to point bee.
+s11|There is also earthquake, tsunami and high wave information from bee em kay gee.
+s12|Awas runs automatically on open data. Official warnings still come from bee em kay gee and bee pee bee dee.

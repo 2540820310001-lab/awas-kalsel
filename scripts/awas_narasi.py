@@ -1,6 +1,6 @@
-"""Buat narasi suara bahasa Indonesia untuk video penjelasan AWAS.
+"""Buat narasi suara untuk video penjelasan AWAS.
 
-Model: facebook/mms-tts-ind (Meta MMS-TTS, lisensi CC BY-NC 4.0, hanya non-komersial).
+Model: facebook/mms-tts-ind atau facebook/mms-tts-eng (argumen ke-3) (Meta MMS-TTS, lisensi CC BY-NC 4.0, hanya non-komersial).
 Masukan : video/narasi_id.txt  (baris "sNN|teks" atau satu kalimat per baris)
 Keluaran: narasi/sNN.wav (16 kHz mono) dan narasi/durasi.txt
 """
@@ -25,8 +25,9 @@ for i, b in enumerate(baris, 1):
         k, t = f"s{i:02d}", b
     item.append((k.strip(), t.strip()))
 
-tok = AutoTokenizer.from_pretrained("facebook/mms-tts-ind")
-model = VitsModel.from_pretrained("facebook/mms-tts-ind").eval()
+nama = sys.argv[3] if len(sys.argv) > 3 else "facebook/mms-tts-ind"
+tok = AutoTokenizer.from_pretrained(nama)
+model = VitsModel.from_pretrained(nama).eval()
 model.speaking_rate = 1.0
 model.noise_scale = 0.5
 

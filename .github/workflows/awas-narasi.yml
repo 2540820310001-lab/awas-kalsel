@@ -4,6 +4,10 @@ name: AWAS Kalsel - Narasi suara video (MMS-TTS Indonesia)
 # dengan model facebook/mms-tts-ind (CC BY-NC 4.0, non-komersial).
 on:
   workflow_dispatch:
+    inputs:
+      bahasa:
+        description: "id atau en"
+        default: "id"
 
 permissions:
   contents: write
@@ -23,16 +27,21 @@ jobs:
           python-version: "3.11"
       - run: pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install "transformers>=4.40" scipy numpy
       - name: Buat narasi
-        run: python scripts/awas_narasi.py video/narasi_id.txt out_narasi
+        env:
+          BAHASA: ${{ inputs.bahasa }}
+        run: |
+          if [ "$BAHASA" = "en" ]; then python scripts/awas_narasi.py video/narasi_en.txt out_narasi facebook/mms-tts-eng; else python scripts/awas_narasi.py video/narasi_id.txt out_narasi; fi
       - name: Terbitkan ke branch data-narasi (tanpa riwayat)
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BAHASA: ${{ inputs.bahasa }}
         run: |
           cd out_narasi
           git init -q
-          git checkout -q -b data-narasi
+          CAB=data-narasi; [ "$BAHASA" = "en" ] && CAB=data-narasi-en
+          git checkout -q -b $CAB
           git config user.name "awas-kalsel-bot"
           git config user.email "awas-kalsel-bot@users.noreply.github.com"
           git add .
           git commit -qm "Narasi video AWAS $(date -u +'%Y-%m-%d')"
-          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data-narasi
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" $CAB
