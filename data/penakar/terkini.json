@@ -1,5 +1,5 @@
 {
- "dibuat": "2027-01-02T05:49+08:00",
+ "dibuat": "2027-01-02T06:41+08:00",
  "ambang_1h": 80.0,
  "ambang_3h": 150.0,
  "pos": [
@@ -21,8 +21,8 @@
    "lon": 114.7153,
    "tanggal": "2027-01-02",
    "umur_hari": 0,
-   "hujan_1h": 0.5,
-   "hujan_3h": 59.5,
+   "hujan_1h": 21.0,
+   "hujan_3h": 100.5,
    "lewat_ambang": false
   },
   {
@@ -54,8 +54,8 @@
    "lon": 114.587092,
    "tanggal": "2027-01-02",
    "umur_hari": 0,
-   "hujan_1h": 0.0,
-   "hujan_3h": 20.0,
+   "hujan_1h": 2.0,
+   "hujan_3h": 24.0,
    "lewat_ambang": false
   },
   {
