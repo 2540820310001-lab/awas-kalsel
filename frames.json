@@ -1,0 +1,507 @@
+{
+ "dibuat_wita": "2027-01-02 23:49",
+ "batas": [
+  [
+   -4.7,
+   113.8
+  ],
+  [
+   -0.8,
+   117.0
+  ]
+ ],
+ "sumber_pengamatan": "JAXA/GPM_L3/GSMaP/v8/operational",
+ "sumber_ramalan": "NOAA GFS 0.25° (NOAA/GFS0P25)",
+ "run_gfs_wita": "2027-01-02 14:00",
+ "pengamatan_terakhir_wita": "2027-01-01 12:00",
+ "jeda_jam": 26.0,
+ "catatan_model": "Bingkai 'model' mengisi jeda antara pengamatan satelit terakhir dan run GFS terbaru, memakai ramalan 0–6 jam dari run GFS sebelumnya.",
+ "legenda": [
+  {
+   "warna": "#a6dcf7",
+   "label": "0,5–1"
+  },
+  {
+   "warna": "#4fb3ec",
+   "label": "1–2"
+  },
+  {
+   "warna": "#1f78d1",
+   "label": "2–5"
+  },
+  {
+   "warna": "#2ca25f",
+   "label": "5–10"
+  },
+  {
+   "warna": "#f2c12e",
+   "label": "10–20"
+  },
+  {
+   "warna": "#e66b1f",
+   "label": "20–50"
+  },
+  {
+   "warna": "#b3261e",
+   "label": "≥50"
+  }
+ ],
+ "frames": [
+  {
+   "maks_mm_jam": 6.1,
+   "file": "obs_2026123105.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T05:00Z",
+   "waktu_wita": "2026-12-31 13:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 0.8,
+   "file": "obs_2026123106.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T06:00Z",
+   "waktu_wita": "2026-12-31 14:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 2.1,
+   "file": "obs_2026123107.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T07:00Z",
+   "waktu_wita": "2026-12-31 15:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 2.7,
+   "file": "obs_2026123108.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T08:00Z",
+   "waktu_wita": "2026-12-31 16:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 2.4,
+   "file": "obs_2026123109.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T09:00Z",
+   "waktu_wita": "2026-12-31 17:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 2.5,
+   "file": "obs_2026123110.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T10:00Z",
+   "waktu_wita": "2026-12-31 18:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 3.3,
+   "file": "obs_2026123111.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T11:00Z",
+   "waktu_wita": "2026-12-31 19:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 3.0,
+   "file": "obs_2026123112.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T12:00Z",
+   "waktu_wita": "2026-12-31 20:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 4.7,
+   "file": "obs_2026123113.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T13:00Z",
+   "waktu_wita": "2026-12-31 21:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 21.3,
+   "file": "obs_2026123114.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T14:00Z",
+   "waktu_wita": "2026-12-31 22:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 25.2,
+   "file": "obs_2026123115.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T15:00Z",
+   "waktu_wita": "2026-12-31 23:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 22.8,
+   "file": "obs_2026123116.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T16:00Z",
+   "waktu_wita": "2027-01-01 00:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 11.9,
+   "file": "obs_2026123117.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T17:00Z",
+   "waktu_wita": "2027-01-01 01:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 9.6,
+   "file": "obs_2026123118.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T18:00Z",
+   "waktu_wita": "2027-01-01 02:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 12.4,
+   "file": "obs_2026123119.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T19:00Z",
+   "waktu_wita": "2027-01-01 03:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 15.6,
+   "file": "obs_2026123120.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T20:00Z",
+   "waktu_wita": "2027-01-01 04:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 17.0,
+   "file": "obs_2026123121.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T21:00Z",
+   "waktu_wita": "2027-01-01 05:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 18.9,
+   "file": "obs_2026123122.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T22:00Z",
+   "waktu_wita": "2027-01-01 06:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 15.4,
+   "file": "obs_2026123123.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2026-12-31T23:00Z",
+   "waktu_wita": "2027-01-01 07:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 7.8,
+   "file": "obs_2027010100.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2027-01-01T00:00Z",
+   "waktu_wita": "2027-01-01 08:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 6.0,
+   "file": "obs_2027010101.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2027-01-01T01:00Z",
+   "waktu_wita": "2027-01-01 09:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 5.3,
+   "file": "obs_2027010102.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2027-01-01T02:00Z",
+   "waktu_wita": "2027-01-01 10:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 6.1,
+   "file": "obs_2027010103.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2027-01-01T03:00Z",
+   "waktu_wita": "2027-01-01 11:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 6.3,
+   "file": "obs_2027010104.png",
+   "jenis": "pengamatan",
+   "waktu_utc": "2027-01-01T04:00Z",
+   "waktu_wita": "2027-01-01 12:00",
+   "satuan": "mm/jam"
+  },
+  {
+   "maks_mm_jam": 5.4,
+   "file": "isi_2027010106.png",
+   "jenis": "model",
+   "waktu_utc": "2027-01-01T06:00Z",
+   "waktu_wita": "2027-01-01 14:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 4.0,
+   "file": "isi_2027010109.png",
+   "jenis": "model",
+   "waktu_utc": "2027-01-01T09:00Z",
+   "waktu_wita": "2027-01-01 17:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 10.4,
+   "file": "isi_2027010112.png",
+   "jenis": "model",
+   "waktu_utc": "2027-01-01T12:00Z",
+   "waktu_wita": "2027-01-01 20:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 21.6,
+   "file": "isi_2027010115.png",
+   "jenis": "model",
+   "waktu_utc": "2027-01-01T15:00Z",
+   "waktu_wita": "2027-01-01 23:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 7.9,
+   "file": "isi_2027010118.png",
+   "jenis": "model",
+   "waktu_utc": "2027-01-01T18:00Z",
+   "waktu_wita": "2027-01-02 02:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 13.7,
+   "file": "isi_2027010121.png",
+   "jenis": "model",
+   "waktu_utc": "2027-01-01T21:00Z",
+   "waktu_wita": "2027-01-02 05:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 13.6,
+   "file": "isi_2027010200.png",
+   "jenis": "model",
+   "waktu_utc": "2027-01-02T00:00Z",
+   "waktu_wita": "2027-01-02 08:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 19.2,
+   "file": "isi_2027010203.png",
+   "jenis": "model",
+   "waktu_utc": "2027-01-02T03:00Z",
+   "waktu_wita": "2027-01-02 11:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 6.5,
+   "file": "isi_2027010206.png",
+   "jenis": "model",
+   "waktu_utc": "2027-01-02T06:00Z",
+   "waktu_wita": "2027-01-02 14:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 2.2,
+   "file": "gfs_2027010209.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-02T09:00Z",
+   "waktu_wita": "2027-01-02 17:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 2.2,
+   "file": "gfs_2027010212.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-02T12:00Z",
+   "waktu_wita": "2027-01-02 20:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 1.1,
+   "file": "gfs_2027010215.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-02T15:00Z",
+   "waktu_wita": "2027-01-02 23:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 2.0,
+   "file": "gfs_2027010218.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-02T18:00Z",
+   "waktu_wita": "2027-01-03 02:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 2.0,
+   "file": "gfs_2027010221.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-02T21:00Z",
+   "waktu_wita": "2027-01-03 05:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 2.2,
+   "file": "gfs_2027010300.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-03T00:00Z",
+   "waktu_wita": "2027-01-03 08:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 3.4,
+   "file": "gfs_2027010303.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-03T03:00Z",
+   "waktu_wita": "2027-01-03 11:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 4.1,
+   "file": "gfs_2027010306.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-03T06:00Z",
+   "waktu_wita": "2027-01-03 14:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 3.9,
+   "file": "gfs_2027010309.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-03T09:00Z",
+   "waktu_wita": "2027-01-03 17:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 4.4,
+   "file": "gfs_2027010312.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-03T12:00Z",
+   "waktu_wita": "2027-01-03 20:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 9.0,
+   "file": "gfs_2027010315.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-03T15:00Z",
+   "waktu_wita": "2027-01-03 23:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 12.0,
+   "file": "gfs_2027010318.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-03T18:00Z",
+   "waktu_wita": "2027-01-04 02:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 6.1,
+   "file": "gfs_2027010321.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-03T21:00Z",
+   "waktu_wita": "2027-01-04 05:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 5.4,
+   "file": "gfs_2027010400.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-04T00:00Z",
+   "waktu_wita": "2027-01-04 08:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 3.1,
+   "file": "gfs_2027010403.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-04T03:00Z",
+   "waktu_wita": "2027-01-04 11:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 1.9,
+   "file": "gfs_2027010406.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-04T06:00Z",
+   "waktu_wita": "2027-01-04 14:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 2.5,
+   "file": "gfs_2027010409.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-04T09:00Z",
+   "waktu_wita": "2027-01-04 17:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 2.2,
+   "file": "gfs_2027010412.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-04T12:00Z",
+   "waktu_wita": "2027-01-04 20:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 2.6,
+   "file": "gfs_2027010415.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-04T15:00Z",
+   "waktu_wita": "2027-01-04 23:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 4.0,
+   "file": "gfs_2027010418.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-04T18:00Z",
+   "waktu_wita": "2027-01-05 02:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 3.0,
+   "file": "gfs_2027010421.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-04T21:00Z",
+   "waktu_wita": "2027-01-05 05:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 1.6,
+   "file": "gfs_2027010500.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-05T00:00Z",
+   "waktu_wita": "2027-01-05 08:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 1.6,
+   "file": "gfs_2027010503.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-05T03:00Z",
+   "waktu_wita": "2027-01-05 11:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  },
+  {
+   "maks_mm_jam": 1.0,
+   "file": "gfs_2027010506.png",
+   "jenis": "ramalan",
+   "waktu_utc": "2027-01-05T06:00Z",
+   "waktu_wita": "2027-01-05 14:00",
+   "satuan": "mm/jam (rata-rata 3 jam)"
+  }
+ ]
+}
