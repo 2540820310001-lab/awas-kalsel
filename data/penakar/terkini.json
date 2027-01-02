@@ -1,5 +1,5 @@
 {
- "dibuat": "2027-01-02T06:41+08:00",
+ "dibuat": "2027-01-02T11:20+08:00",
  "ambang_1h": 80.0,
  "ambang_3h": 150.0,
  "pos": [
@@ -8,9 +8,9 @@
    "nama": "PCH BUNTOK",
    "lat": -1.7157,
    "lon": 114.8489,
-   "tanggal": "2027-01-01",
-   "umur_hari": 1,
-   "hujan_1h": 3.0,
+   "tanggal": "2027-01-02",
+   "umur_hari": 0,
+   "hujan_1h": 0.0,
    "hujan_3h": 3.0,
    "lewat_ambang": false
   },
@@ -21,8 +21,8 @@
    "lon": 114.7153,
    "tanggal": "2027-01-02",
    "umur_hari": 0,
-   "hujan_1h": 21.0,
-   "hujan_3h": 100.5,
+   "hujan_1h": 8.5,
+   "hujan_3h": 135.5,
    "lewat_ambang": false
   },
   {
@@ -32,8 +32,8 @@
    "lon": 115.3957,
    "tanggal": "2027-01-02",
    "umur_hari": 0,
-   "hujan_1h": 0.5,
-   "hujan_3h": 3.5,
+   "hujan_1h": 0.0,
+   "hujan_3h": 3.0,
    "lewat_ambang": false
   },
   {
@@ -54,8 +54,8 @@
    "lon": 114.587092,
    "tanggal": "2027-01-02",
    "umur_hari": 0,
-   "hujan_1h": 2.0,
-   "hujan_3h": 24.0,
+   "hujan_1h": 15.5,
+   "hujan_3h": 49.5,
    "lewat_ambang": false
   },
   {
@@ -76,8 +76,8 @@
    "lon": 1147141.0,
    "tanggal": "2027-01-02",
    "umur_hari": 0,
-   "hujan_1h": NaN,
-   "hujan_3h": null,
+   "hujan_1h": 25.5,
+   "hujan_3h": 71.5,
    "lewat_ambang": false
   },
   {
@@ -87,8 +87,8 @@
    "lon": 114.7766,
    "tanggal": "2027-01-02",
    "umur_hari": 0,
-   "hujan_1h": NaN,
-   "hujan_3h": null,
+   "hujan_1h": 5.5,
+   "hujan_3h": 51.0,
    "lewat_ambang": false
   },
   {
@@ -98,8 +98,8 @@
    "lon": 115.4394,
    "tanggal": "2027-01-02",
    "umur_hari": 0,
-   "hujan_1h": 0.5,
-   "hujan_3h": 4.5,
+   "hujan_1h": 0.0,
+   "hujan_3h": 4.0,
    "lewat_ambang": false
   },
   {
@@ -109,8 +109,8 @@
    "lon": 114.90038504716269,
    "tanggal": "2027-01-02",
    "umur_hari": 0,
-   "hujan_1h": 0.5,
-   "hujan_3h": 29.0,
+   "hujan_1h": 0.0,
+   "hujan_3h": 28.5,
    "lewat_ambang": false
   },
   {
@@ -120,8 +120,8 @@
    "lon": 115.1185,
    "tanggal": "2027-01-02",
    "umur_hari": 0,
-   "hujan_1h": 3.5,
-   "hujan_3h": 8.0,
+   "hujan_1h": 0.0,
+   "hujan_3h": 4.5,
    "lewat_ambang": false
   },
   {
@@ -129,8 +129,8 @@
    "nama": "POS AWS TATAKAN",
    "lat": -2.8871,
    "lon": 115.2409,
-   "tanggal": "2027-01-01",
-   "umur_hari": 1,
+   "tanggal": "2027-01-02",
+   "umur_hari": 0,
    "hujan_1h": 0.0,
    "hujan_3h": 0.0,
    "lewat_ambang": false
